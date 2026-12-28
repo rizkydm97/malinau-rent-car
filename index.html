@@ -846,6 +846,16 @@ sw.querySelectorAll("button").forEach(b=>b.className=b.dataset.x==bahasa?"on":""
 new MutationObserver(terapkan).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener("hashchange",terapkan);terapkan();
 })();
 </script>
+<style>.pra{opacity:0;translate:0 40px}.muncul{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}</style>
+<script>
+(()=>{
+if(location.pathname.startsWith('/admin')||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target;io.unobserve(x);
+  x.style.transitionDelay=Math.min(n++,5)*90+'ms';x.classList.add('muncul');x.classList.remove('pra');
+  setTimeout(()=>{x.classList.remove('muncul');x.style.transitionDelay=''},1400)})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('main section:not(.adm)>*:not(dialog):not(script):not(style), footer').forEach(x=>{x.classList.add('pra');io.observe(x)});
+})();
+</script>
 <script src="/config.js"></script>
 <script src="/cloud.js"></script>
 </body></html>
