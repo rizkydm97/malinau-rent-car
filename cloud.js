@@ -26,19 +26,19 @@ function login(){return new Promise(ok=>{
   d.innerHTML='<form style="background:#fff;color:#111;padding:24px;border-radius:12px;width:min(320px,90vw);display:grid;gap:10px"><b>Masuk Admin</b><input type="email" placeholder="Email" required><input type="password" placeholder="Kata sandi" required><button>Masuk</button><small></small></form>';
   document.body.append(d);const f=d.firstChild;
   f.onsubmit=async e=>{e.preventDefault();const[a,b]=f.querySelectorAll('input');
-    if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/is_admin',{})){d.remove();ok()}
+    if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/rental_is_admin',{})){d.remove();ok()}
     else{S=null;sessionStorage.removeItem('sesi');f.querySelector('small').textContent='Email/sandi salah atau bukan admin.'}};
 })}
 
 const terkirim={};
 async function ambilPesanan(){
   if(ADM){
-    const rows=await api('/rest/v1/pesanan?select=data&order=dibuat.asc');
+    const rows=await api('/rest/v1/rental_pesanan?select=data&order=dibuat.asc');
     const l=rows.map(r=>r.data);l.forEach(p=>terkirim[p.kode]=JSON.stringify(p));return l;
   }
   const punya=baca('pesanan').filter(p=>p.kode);
-  for(const p of punya){const s=await api('/rest/v1/rpc/cek_pesanan',{p_kode:p.kode});if(s)Object.assign(p,s);terkirim[p.kode]=JSON.stringify(p)}
-  const j=await api('/rest/v1/rpc/jadwal',{kecuali:punya.map(p=>p.kode)});
+  for(const p of punya){const s=await api('/rest/v1/rpc/rental_cek_pesanan',{p_kode:p.kode});if(s)Object.assign(p,s);terkirim[p.kode]=JSON.stringify(p)}
+  const j=await api('/rest/v1/rpc/rental_jadwal',{kecuali:punya.map(p=>p.kode)});
   return [...punya,...j.map(x=>({...x,nama:'',total:0,luar:1}))];
 }
 
@@ -47,24 +47,24 @@ async function kirim(list){
     if(!p.kode||p.kode=='MP-CONTOH')continue;
     const baru=JSON.stringify(p),lama=terkirim[p.kode];if(baru==lama)continue;terkirim[p.kode]=baru;
     try{
-      if(ADM)await api('/rest/v1/pesanan?on_conflict=kode',{kode:p.kode,data:p},{headers:{Prefer:'resolution=merge-duplicates'}});
-      else if(!lama)await api('/rest/v1/rpc/kirim_pesanan',{p});
+      if(ADM)await api('/rest/v1/rental_pesanan?on_conflict=kode',{kode:p.kode,data:p},{headers:{Prefer:'resolution=merge-duplicates'}});
+      else if(!lama)await api('/rest/v1/rpc/rental_kirim_pesanan',{p});
       else{
-        if(p.status=='Batal')await api('/rest/v1/rpc/batal_pesanan',{p_kode:p.kode});
-        if(p.berkas)await api('/rest/v1/rpc/unggah_berkas',{p_kode:p.kode,p_berkas:p.berkas});
+        if(p.status=='Batal')await api('/rest/v1/rpc/rental_batal_pesanan',{p_kode:p.kode});
+        if(p.berkas)await api('/rest/v1/rpc/rental_unggah_berkas',{p_kode:p.kode,p_berkas:p.berkas});
       }
     }catch(e){terkirim[p.kode]=lama;gagal(e)}
   }
 }
 function simpanKonten(k,v){
   if(!ADM)return;
-  api('/rest/v1/konten?on_conflict=kunci',{kunci:k,nilai:v},{headers:{Prefer:'resolution=merge-duplicates'}}).catch(gagal);
+  api('/rest/v1/rental_konten?on_conflict=kunci',{kunci:k,nilai:v},{headers:{Prefer:'resolution=merge-duplicates'}}).catch(gagal);
 }
 
 try{
-  if(ADM){if(!(S&&await api('/rest/v1/rpc/is_admin',{}).catch(()=>false)))await login();location.hash='admin'}
+  if(ADM){if(!(S&&await api('/rest/v1/rpc/rental_is_admin',{}).catch(()=>false)))await login();location.hash='admin'}
   else if(location.hash=='#admin')history.replaceState(null,'',location.pathname);
-  const k=await api('/rest/v1/konten?select=kunci,nilai');
+  const k=await api('/rest/v1/rental_konten?select=kunci,nilai');
   k.forEach(r=>{if(r.nilai===null)del.call(localStorage,r.kunci);else tulis(r.kunci,r.nilai)});
   if(k.some(r=>r.kunci=='mobil'))tulis('motorContoh','1');
   tulis('pesanan',JSON.stringify(await ambilPesanan()));
@@ -92,7 +92,7 @@ setInterval(async()=>{
 if(!ADM)$('cari').addEventListener('click',async e=>{
   const kode=$('kode').value.trim().toUpperCase();
   if(!kode||P.some(p=>p.kode==kode))return;
-  const s=await api('/rest/v1/rpc/cek_pesanan',{p_kode:kode}).catch(gagal);
+  const s=await api('/rest/v1/rpc/rental_cek_pesanan',{p_kode:kode}).catch(gagal);
   if(s){P.push(s);terkirim[kode]=JSON.stringify(s);$('cari').click()}
 });
 })();
