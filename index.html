@@ -1283,7 +1283,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape")document.querySelecto
 @keyframes pamit{10%,75%{opacity:1}100%{opacity:0}}
 @media(max-width:640px){
 /* beranda: video/foto jadi latar di belakang teks, seperti Tentang Kami */
-header.hero{display:flex;align-items:center;min-height:min(560px,82vh);padding-block:96px 120px;background-position:center}
+header.hero{isolation:isolate;display:flex;align-items:center;min-height:min(560px,82vh);padding-block:96px 120px;background-position:center}
 header.hero .vlatar{position:absolute;inset:0;z-index:0;aspect-ratio:auto}
 header.hero>video{position:absolute;inset:0;z-index:0;height:100%;aspect-ratio:auto}
 header.hero .tirai{z-index:1;background:linear-gradient(90deg,#07182cf2 0%,#07182cb8 45%,#07182c26 100%)}
