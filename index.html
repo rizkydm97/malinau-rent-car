@@ -150,7 +150,7 @@ const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 const simpan=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 M=baca("mobil",M);if(!baca("motorContoh",0)){[["Honda Beat",90000,"beat"],["Honda Vario 160",125000,"vario"],["Yamaha NMAX",175000,"nmax"]].forEach(([n,h,f])=>{if(!M.some(m=>m[0]==n))M.push([n,"Motor",2,h,f])});simpan("mobil",M);simpan("motorContoh",1)}
 const spek=(t,k)=>t=="Motor"?"Motor · Matic":t+" · "+k+" kursi";let P=baca("pesanan",[]);let CFG=baca("atur",{});WA=CFG.wa||WA;
-function jumlahUnit(m){return +m[8]||1}
+function jumlahUnit(m){return +m[9]||+m[8]||1}
 function dipakai(nama,a,b){return P.filter(p=>p.unit==nama&&p.status!="Batal"&&p.status!="Selesai"&&a<p.akhir&&b>p.mulai)}
 function sisaUnit(nama,a,b){const m=M.find(m=>m[0]==nama),l=dipakai(nama,a,b),puncak=Math.max(0,...[a,...l.map(p=>p.mulai).filter(t=>t>a)].map(t=>l.filter(p=>p.mulai<=t&&p.akhir>t).length));return m?jumlahUnit(m)-puncak:0}
 const rp=x=>"Rp "+x.toLocaleString("id-ID"),tgl=x=>x.replace("T"," ");
@@ -182,7 +182,7 @@ function ambil(m){$("unit").value=m[0];sinkron();tutup();$("pesan").scrollIntoVi
 function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span",t,"lbl "+w),el("b",rp(m[3])+"/hari"));return a}
 function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled)b.style.opacity=.4;return b}
 function daftar(balik){let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul);h.style.margin="18px 0 10px";isi.push(h,g)});buka(...isi,tbl(["Tutup",tutup,"in"]))}
-function detail(m,asal){const utama=gbr(m[5]||m[4]+".webp",m[0]),kecilan=el("div","","alat");[...(m[5]?[{t:"Utama",src:m[5]}]:[]),...(m[7]||[])].forEach(g=>kecilan.append(tbl([g.t,()=>utama.replaceChildren(...gbr(g.src,m[0]+" "+g.t).childNodes),"in"])));const a=el("div","","alat");a.append(tombolPilih(m));const d=el("p",m[8]||"Detail mobil belum diisi.");d.style.whiteSpace="pre-line";[utama,kecilan,d,a].forEach((x,i)=>{x.classList.add("muncul");x.style.animationDelay=i*.25+"s"});const kembali=asal?()=>daftar(true):tutup;
+function detail(m,asal){const utama=gbr(m[5]||m[4]+".webp",m[0]),kecilan=el("div","","alat");[...(m[5]?[{t:"Utama",src:m[5]}]:[]),...(m[7]||[])].forEach(g=>kecilan.append(tbl([g.t,()=>utama.replaceChildren(...gbr(g.src,m[0]+" "+g.t).childNodes),"in"])));const a=el("div","","alat");a.append(tombolPilih(m));const d=el("p",m[8]&&isNaN(m[8])?m[8]:"Detail mobil belum diisi.");d.style.whiteSpace="pre-line";[utama,kecilan,d,a].forEach((x,i)=>{x.classList.add("muncul");x.style.animationDelay=i*.25+"s"});const kembali=asal?()=>daftar(true):tutup;
 buka(tbl([asal?"← Kembali ke daftar":"← Kembali",kembali,"in"]),el("h2",m[0]),utama,kecilan,el("p",spek(m[1],m[2])),d,info(m),a);if(asal)mundur=kembali}
 $("bukaMobil").onclick=$("gantiMobil").onclick=daftar;
 const bukaMenu=o=>{$("menu").classList.toggle("buka",o);$("burger").setAttribute("aria-expanded",o)};
@@ -238,12 +238,27 @@ $("kelola").replaceChildren(...M.map((m,i)=>{const r=el("div","","c"),g=el("div"
 if(m[5]){const im=new Image();im.src=m[5];im.alt=m[0];g.append(im)}else g.textContent="Belum ada foto";
 h.type="number";h.value=m[3];h.setAttribute("aria-label","Harga "+m[0]);h.onchange=()=>{if(+h.value>0){m[3]=+h.value;ubah()}};
 file.type="file";file.accept="image/*";file.setAttribute("aria-label","Foto "+m[0]);file.onchange=()=>{const im=new Image(),u=URL.createObjectURL(file.files[0]);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,800/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);m[5]=c.toDataURL("image/webp",.8);URL.revokeObjectURL(u);ubah()};im.src=u};
-x.onclick=()=>{if(M.length<2)return;if(x.textContent=="Hapus mobil")return x.textContent="Yakin hapus?";M.splice(i,1);ubah()};
+x.onclick=()=>{if(M.length<2)return;if(!x.dataset.yakin){x.dataset.yakin=1;x.textContent="Yakin hapus?";setTimeout(()=>{delete x.dataset.yakin;x.textContent="Hapus mobil"},4000);return}M.splice(i,1);ubah()};
+const ed=formEdit(m);
 const pl=el("input","","in wide");pl.value=m[6]||"";pl.placeholder="Nomor polisi";pl.setAttribute("aria-label","Nomor polisi "+m[0]);pl.onchange=()=>{m[6]=pl.value.trim().toUpperCase();ubah()};
-const ds=el("textarea","","in wide");ds.rows=3;ds.placeholder="Detail: transmisi, bahan bakar, AC, bagasi, dll.";ds.value=m[8]||"";ds.setAttribute("aria-label","Detail "+m[0]);ds.onchange=()=>{m[8]=ds.value.trim();ubah()};
+const ds=el("textarea","","in wide");ds.rows=3;ds.placeholder="Detail: transmisi, bahan bakar, AC, bagasi, dll.";ds.value=m[8]&&isNaN(m[8])?m[8]:"";ds.setAttribute("aria-label","Detail "+m[0]);ds.onchange=()=>{if(!m[9]&&+m[8])m[9]=+m[8];m[8]=ds.value.trim();ubah()};
 const gl=el("div","","alat");["Luar","Dalam"].forEach(t=>{const l=el("label","Tambah foto "+t.toLowerCase()),f=el("input","","in wide");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>[...f.files].forEach(x=>kecil(x,src=>{(m[7]=m[7]||[]).push({t,src});ubah()}));l.append(f);gl.append(l)});
-(m[7]||[]).forEach((g,j)=>gl.append(tbl(["Hapus foto "+g.t.toLowerCase()+" "+(j+1),()=>{m[7].splice(j,1);ubah()},"in"])));
-r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · harga per hari:"),h,pl,ds,el("b","Foto utama"),file,gl,x);return r}))}
+(m[7]||[]).forEach((g,j)=>gl.append(yakin("Hapus foto "+g.t.toLowerCase()+" "+(j+1),()=>{m[7].splice(j,1);ubah()})));
+if(m[5])gl.append(yakin("Hapus foto utama",()=>{m[5]="";ubah()}));
+r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · harga per hari:"),h,pl,ds,el("b","Foto utama (pilih file untuk mengganti)"),file,gl,ed,x);return r}))}
+function yakin(teks,aksi){const b=tbl([teks,()=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent="Yakin hapus?";setTimeout(()=>{delete b.dataset.yakin;b.textContent=teks},4000);return}aksi()},"in"]);return b}
+/* draf disimpan terpisah supaya ketikan tidak hilang kalau daftar digambar ulang */
+const draf=new WeakMap();
+function formEdit(m){const d=el("details"),isi=draf.get(m)||{nama:m[0],kat:m[1],kursi:m[2]},n=el("input","","in wide"),k=el("select","","in wide"),s=el("input","","in wide"),info=el("p");
+d.append(el("summary","✏️ Edit nama, kategori, kursi"),n,k,s,tbl(["Simpan perubahan",()=>{const nama=n.value.trim(),lama=m[0];
+if(!nama)return info.textContent="Nama wajib diisi.";if(M.some(x=>x!=m&&x[0].toLowerCase()==nama.toLowerCase()))return info.textContent="Nama itu sudah dipakai.";
+m[0]=nama;m[1]=k.value;m[2]=Math.max(1,Math.floor(+s.value)||m[2]);draf.delete(m);
+if(nama!=lama){const ikut=P.filter(p=>p.unit==lama);ikut.forEach(p=>p.unit=nama);if(ikut.length)simpan("pesanan",P);
+document.querySelectorAll("#unitTabel td:first-child").forEach(t=>{if(t.textContent==lama)t.textContent=nama})}
+ubah();$("cariMobil").dispatchEvent(new Event("input"))}]),info);
+["MPV","SUV","4x4","Motor"].forEach(v=>k.add(new Option(v)));if(![...k.options].some(o=>o.value==isi.kat))k.add(new Option(isi.kat));
+n.value=isi.nama;k.value=isi.kat;s.value=isi.kursi;s.type="number";s.min=1;n.setAttribute("aria-label","Nama kendaraan");k.setAttribute("aria-label","Kategori");s.setAttribute("aria-label","Jumlah kursi");
+d.open=draf.has(m);d.oninput=()=>draf.set(m,{nama:n.value,kat:k.value,kursi:s.value});return d}
 function tbl(a){const b=el("button",a[0],a[2]||"btn");b.type="button";b.onclick=a[1];return b}
 let mundur=null;
 function buka(...isiNya){mundur=null;if(!(history.state&&history.state.l))history.pushState({l:1},"");$("lapis").replaceChildren(el("div","","kertas"));$("lapis").firstChild.append(...isiNya);$("lapis").hidden=false;$("lapis").scrollTop=0}
@@ -353,7 +368,7 @@ return{hari,sopirYa,sewa,sopir,antar,total,dp}}
 const R=n=>"Rp "+Number(n).toLocaleString("id-ID"),buat=(t,a={})=>Object.assign(document.createElement(t),a),stat=p=>!(p.bayar>0)?"Belum bayar":p.bayar<p.total?"DP":"Lunas";
 const tgl2=buat("div",{className:"alat",id:"tglArmada"});["mulai","akhir"].forEach(id=>{const l=buat("label",{textContent:id=="mulai"?"Tanggal mulai ":"Tanggal selesai "}),x=buat("input",{type:"datetime-local",className:"in",id:"c_"+id});l.append(x);tgl2.append(l);
 x.onchange=()=>{$(id).value=x.value;$(id).dispatchEvent(new Event("change",{bubbles:true}))}});$("cariMobil").before(tgl2);
-const saring=()=>{document.querySelectorAll("#daftar button").forEach(b=>{const m=M.find(m=>b.firstChild.textContent==m[0]),ok=kosongKah(m);let t=b.querySelector("em");if(!t){t=buat("em");t.style.cssText="display:block;font-style:normal;font-weight:700";b.append(t)}
+const saring=()=>{document.querySelectorAll("#daftar button").forEach(b=>{const m=M.find(m=>b.firstChild.textContent==m[0]);if(!m)return;const ok=kosongKah(m);let t=b.querySelector("em");if(!t){t=buat("em");t.style.cssText="display:block;font-style:normal;font-weight:700";b.append(t)}
 t.textContent=ok?"● Tersedia":"● Sedang disewa";t.style.color=ok?"#2fa866":"#e0574f"});
 $("kosong").textContent=`Armada: ${M.length} kendaraan, ${M.filter(kosongKah).length} tersedia.`};
 $("daftar").after(buat("p",{id:"kosong"}));new MutationObserver(saring).observe($("daftar"),{childList:true});
@@ -475,7 +490,7 @@ document.querySelector("[data-t=dash]").addEventListener("click",isi);addEventLi
 (()=>{const d=document.createElement("div");d.className="c blk";d.innerHTML="<h3>Jumlah unit tiap mobil</h3>";
 const t=document.createElement("table");t.id="unitTabel";t.innerHTML="<tr><th>Mobil</th><th>Jumlah unit</th></tr>";d.append(t);
 M.forEach(m=>{const r=t.insertRow(),x=document.createElement("input"),w=document.createElement("div");r.insertCell().textContent=m[0];x.type="number";x.min=1;x.value=jumlahUnit(m);x.setAttribute("aria-label","Jumlah unit "+m[0]);
-const ubah=v=>{m[8]=Math.max(1,Math.floor(+v)||1);x.value=m[8];simpan("mobil",M);gambar();$("cariMobil").dispatchEvent(new Event("input"));admin()};x.onchange=()=>ubah(x.value);
+const ubah=v=>{if(!isNaN(m[8]))m[8]="";m[9]=Math.max(1,Math.floor(+v)||1);x.value=m[9];simpan("mobil",M);gambar();$("cariMobil").dispatchEvent(new Event("input"));admin()};x.onchange=()=>ubah(x.value);
 const tmb=(isi,n,label)=>{const b=document.createElement("button");b.type="button";b.textContent=isi;b.setAttribute("aria-label",label+" unit "+m[0]);b.onclick=()=>ubah(+x.value+n);return b};
 w.append(tmb("−",-1,"Kurangi"),x,tmb("+",1,"Tambah"));r.insertCell().append(w)});
 $("kelola").before(d)})();
