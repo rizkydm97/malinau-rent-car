@@ -1062,10 +1062,10 @@ $("tfoto").dataset.s="";gambar();$("cariMobil").dispatchEvent(new Event("input")
 <script type="text/app">
 (()=>{const buat=(t,x)=>Object.assign(document.createElement(t),x),panel=$("isiHal"),hal=$("halTentang");
 let D=baca("profil",{});const biru=hal.querySelector(".biru"),teks=biru.querySelectorAll(".k p"),asal=[...teks].map(x=>x.textContent);
-const jalan=buat("div",{id:"perjalanan",className:"w dua"}),isiJ=buat("div");jalan.style.paddingBlock="56px";jalan.append(buat("h2",{textContent:"Perjalanan Kami"}),isiJ);biru.after(jalan);
+const jalan=buat("div",{id:"perjalanan",className:"w dua"}),isiJ=buat("div");jalan.style.paddingBlock="56px";const kiriJ=buat("div"),ceritaJ=buat("p"),ceritaAsal="Kami melayani sewa mobil dan motor di Malinau untuk urusan dinas, proyek, dan keluarga. Berikut perjalanan kami dari tahun ke tahun.";ceritaJ.style.cssText="margin-top:16px;line-height:1.8;max-width:46ch;white-space:pre-line";kiriJ.append(buat("h2",{textContent:"Perjalanan Kami"}),ceritaJ);jalan.append(kiriJ,isiJ);biru.after(jalan);
 const gb=[...document.querySelectorAll("#layanan .gb")],gbAsal=gb.map(x=>x.style.backgroundImage);
 function tampil(){[D.visi,D.misi].forEach((v,i)=>{const t=v||asal[i];if(teks[i].dataset.t!==t){teks[i].dataset.t=t;teks[i].textContent=t}});
-const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
+const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;ceritaJ.textContent=D.cerita||ceritaAsal;isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
 gb.forEach((x,i)=>x.style.backgroundImage=D["foto"+i]?`url("${D["foto"+i]}")`:gbAsal[i])}
 const info=buat("p");info.setAttribute("role","status");
 function simpanD(){try{localStorage.setItem("profil",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan. Foto terlalu besar."}tampil()}
@@ -1077,6 +1077,7 @@ x.onchange=()=>x.files[0]&&createImageBitmap(x.files[0]).then(g=>{const k=Math.m
 const daftar=buat("div");
 function kelola(){daftar.replaceChildren(...(D.jalan||[]).map((it,i)=>{const r=buat("div",{className:"baris2"});["Tahun","Kejadian"].forEach((n,j)=>{const x=buat("input",{className:"in",placeholder:n,value:it[j]});x.setAttribute("aria-label",n);x.onchange=()=>{it[j]=x.value.trim();simpanD()};r.append(x)});
 r.append(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:e=>{if(e.target.textContent=="Hapus"){e.target.textContent="Yakin hapus?";return}D.jalan.splice(i,1);simpanD();kelola()}}));return r}))}
+const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);
 cJ.append(buat("p",{textContent:"Isi tahun dan ceritanya. Kalau kosong, bagian ini tidak tampil."}),daftar,buat("button",{type:"button",className:"btn",textContent:"+ Tambah tahun",onclick:()=>{(D.jalan=D.jalan||[]).push(["",""]);kelola()}}));
 const lama=[panel.querySelector("select")];lama.push(lama[0].nextElementSibling,lama[0].nextElementSibling.nextElementSibling);cL.append(...lama);
 const latar=[...document.querySelectorAll('#admin [data-p="set"] details')].find(d=>d.textContent.includes("Foto latar atas"));latar.querySelector("summary").textContent="1. Foto atau video latar atas (beranda)";latar.open=false;
