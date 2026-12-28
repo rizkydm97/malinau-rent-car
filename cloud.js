@@ -1,6 +1,6 @@
 (async()=>{
 const C=window.SUPA, ADM=location.pathname.replace(/\/$/,'').endsWith('/admin');
-const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar'];
+const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video'];
 const set=Storage.prototype.setItem, del=Storage.prototype.removeItem;
 const tulis=(k,v)=>{try{set.call(localStorage,k,v)}catch(e){}};
 const baca=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};

@@ -872,6 +872,10 @@ footer::after{content:"Designed & Developed by Rizky Dwi Maulana";display:block;
 #halTentang .biru .k small::before{content:"◆";display:block;margin-bottom:12px;font-size:.7rem}
 #halTentang .biru .k p{margin-top:18px}
 </style>
+<style>.hero .vlatar,.tkepala>.vlatar{position:absolute;inset:0;overflow:hidden}.tkepala>.vlatar{z-index:-2}
+.vlatar.vlatar video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.vlatar.vlatar video.aktif{opacity:1}
+.tkepala:has(>.vlatar)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07182ce6,#07182c80);z-index:-1}
+@media(max-width:640px){.hero .vlatar{position:relative;z-index:1;aspect-ratio:16/9}}</style>
 <script src="/config.js"></script>
 <script src="/cloud.js"></script>
 </body></html>
@@ -970,39 +974,44 @@ const d=buat("details",{className:"lipat",open:true}),isi=buat("div",{className:
 lihatV=buat("video",{muted:true,loop:true,autoplay:true,playsInline:true,controls:true}),
 pilih=buat("input",{type:"file",multiple:true,accept:"image/*,video/mp4,video/webm",className:"in wide"}),hapus=buat("button",{type:"button",className:"in",textContent:"Hapus semua"}),daftarV=buat("div"),info=buat("p");
 pilih.setAttribute("aria-label","Pilih foto atau video latar atas");info.setAttribute("role","status");lihat.style.cssText=lihatV.style.cssText="display:block;width:100%;max-width:520px;border-radius:12px;margin-bottom:12px";
-isi.append(buat("p",{textContent:"Bisa satu foto, atau sampai 5 video (MP4, masing-masing maksimal 50 MB). Video diputar bergantian sesuai urutan. Pakai yang mendatar. Kendaraan atau sopir sebaiknya di sisi kanan, karena sisi kiri tertutup tulisan."}),lihat,lihatV,daftarV,pilih,hapus,info);
+isi.append(buat("p",{textContent:"Bisa satu foto, atau video sebanyak yang dimau (MP4, masing-masing maksimal 50 MB, sebaiknya di bawah 10 MB). Video diputar bergantian sesuai urutan. Pakai yang mendatar. Kendaraan atau sopir sebaiknya di sisi kanan, karena sisi kiri tertutup tulisan."}),lihat,lihatV,daftarV,pilih,hapus,info);
 d.append(buat("summary",{textContent:"Foto latar atas (beranda)"}),isi);(set.querySelector(".petunjuk")||set.firstElementChild).after(d);
-/* video disimpan di IndexedDB karena terlalu besar untuk localStorage */
-const db=()=>new Promise((ok,no)=>{const r=indexedDB.open("malinau",1);r.onupgradeneeded=()=>r.result.createObjectStore("media");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-const media=async(mode,aksi)=>{const x=await db();return new Promise((ok,no)=>{const t=x.transaction("media",mode),r=aksi(t.objectStore("media"));t.oncomplete=()=>{x.close();ok(r.result)};t.onerror=t.onabort=()=>{x.close();no(t.error)}})};
+/* video disimpan di Supabase Storage supaya tampil di semua perangkat */
+const kepalaAuth=()=>{const S=JSON.parse(sessionStorage.getItem("sesi")||"{}");return{apikey:window.SUPA.key,Authorization:"Bearer "+S.access_token}};
+const berkas=p=>window.SUPA.url+"/storage/v1/object/rental-video/"+p;
 let alamat="",contoh=null;
-const pemutar=[],putarDi=(wadah,list)=>{let url="";const vid=buat("video",{muted:true,autoplay:true,playsInline:true,loop:list.length==1,className:"vlatar"});vid.setAttribute("muted","");vid.setAttribute("playsinline","");wadah.prepend(vid);
-const putar=n=>{const i=n%list.length,lama=url;url=URL.createObjectURL(list[i]);vid.src=url;if(lama)URL.revokeObjectURL(lama);vid.onended=()=>putar(i+1);vid.play().catch(()=>{})};putar(0);
-return()=>{vid.onended=null;vid.remove();URL.revokeObjectURL(url)}};
-addEventListener("hashchange",()=>setTimeout(()=>document.querySelectorAll("video.vlatar").forEach(v=>v.play().catch(()=>{}))));
-const ambilVideo=async()=>{const x=await media("readonly",s=>s.get("latar"));return x?[].concat(x):[]};
-const simpanVideo=l=>media("readwrite",s=>l.length?s.put(l,"latar"):s.delete("latar"));
+const pemutar=[],putarDi=(wadah,list)=>{const kotak=buat("div",{className:"vlatar"});
+const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});wadah.prepend(kotak);
+let n=0,aktif=0,pindah=false,mulai=false;
+const ganti=()=>{if(pindah||list.length<2)return;pindah=true;const lama=v[aktif],baru=v[1-aktif];n=(n+1)%list.length;baru.src=list[n].url;
+baru.onplaying=()=>{baru.onplaying=null;baru.classList.add("aktif");lama.classList.remove("aktif");aktif=1-aktif;setTimeout(()=>{lama.pause();pindah=false},1300)};baru.play().catch(()=>{pindah=false})};
+v.forEach(x=>{x.ontimeupdate=()=>{if(x==v[aktif]&&x.duration-x.currentTime<1.4)ganti()};x.onended=()=>{if(x==v[aktif])ganti()};x.onerror=()=>{pindah=false;if(x!=v[aktif])n=n%list.length}});
+const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=v[aktif];if(!mulai){mulai=true;x.src=list[0].url;x.classList.add("aktif")}if(x.paused&&!x.ended)x.play().catch(()=>{})},300);
+return()=>{clearInterval(cek);v.forEach(x=>{x.ontimeupdate=x.onended=x.onplaying=null;x.pause()});kotak.remove()}};
+const ambilVideo=async()=>{try{return JSON.parse(localStorage.getItem("video"))||[]}catch(e){return[]}};
+const simpanVideo=async l=>localStorage.setItem("video",JSON.stringify(l));
+const buang=async l=>{for(const f of l)await fetch(berkas(f.path),{method:"DELETE",headers:kepalaAuth()}).catch(()=>{})};
 async function pasang(){let v="",list=[];try{v=localStorage.getItem("fotoLatar")||""}catch(e){}
 try{list=await ambilVideo()}catch(e){}
 if(contoh===null)contoh=v?"":h.style.backgroundImage;h.style.backgroundImage=v?`url("${v}")`:contoh;if(v)lihat.src=v;
-pemutar.splice(0).forEach(stop=>stop());if(alamat){URL.revokeObjectURL(alamat);alamat=""}lihatV.removeAttribute("src");lihatV.load();
+pemutar.splice(0).forEach(stop=>stop());lihatV.removeAttribute("src");lihatV.load();
 const hal=$("halTentang"),kepala=hal.querySelector(".tkepala");hal.style.setProperty("--foto",h.style.backgroundImage||"none");
-if(list.length){h.querySelectorAll("video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list));alamat=URL.createObjectURL(list[0]);lihatV.src=alamat}
+if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list));lihatV.src=list[0].url}
 daftarV.replaceChildren(...list.map((f,n)=>{const r=buat("div",{className:"baris2"});
-r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo();l.splice(n,1);await simpanVideo(l);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}}));return r}));
+r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}}));return r}));
 lihat.hidden=!v||!!list.length;lihatV.hidden=!list.length;hapus.hidden=!v&&!list.length}
 const bisaDiputar=f=>new Promise(ok=>{const t=buat("video",{muted:true,preload:"auto"}),u=URL.createObjectURL(f),selesai=x=>{URL.revokeObjectURL(u);ok(x)};t.onloadeddata=()=>selesai(t.videoWidth>0);t.onerror=()=>selesai(false);t.src=u});
 pilih.onchange=async()=>{const files=[...pilih.files];if(!files.length)return;info.textContent="Menyimpan…";
 try{const video=files.filter(f=>f.type.startsWith("video/"));
 if(video.length){const list=await ambilVideo(),gagal=[];let baru=0;
-for(const f of video){if(list.length>=5)gagal.push(f.name+" (sudah 5 video)");else if(f.size>50e6)gagal.push(f.name+" (lebih dari 50 MB)");else if(!await bisaDiputar(f))gagal.push(f.name+" (format tidak didukung, ubah ke MP4 H.264)");else{list.push(f);baru++}}
+for(const f of video){if(f.size>50e6)gagal.push(f.name+" (lebih dari 50 MB)");else if(!await bisaDiputar(f))gagal.push(f.name+" (format tidak didukung, ubah ke MP4 H.264)");else{const path=Date.now()+"-"+baru+(f.type=="video/webm"?".webm":".mp4"),r=await fetch(berkas(path),{method:"POST",headers:{...kepalaAuth(),"Content-Type":f.type},body:f});if(!r.ok){gagal.push(f.name+" (gagal diunggah, muat ulang halaman lalu coba lagi)");continue}list.push({name:f.name,path,url:window.SUPA.url+"/storage/v1/object/public/rental-video/"+path});baru++}}
 if(baru){await simpanVideo(list);localStorage.removeItem("fotoLatar");await pasang()}
 info.textContent=(baru?baru+" video ditambahkan. ":"")+(gagal.length?"Tidak masuk: "+gagal.join(", "):"")}
 else{const g=await createImageBitmap(files[0]),k=Math.min(1,1600/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);
-localStorage.setItem("fotoLatar",c.toDataURL("image/jpeg",.78));await simpanVideo([]);await pasang();info.textContent="Foto tersimpan. Buka beranda untuk melihat."}
+localStorage.setItem("fotoLatar",c.toDataURL("image/jpeg",.78));const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas);await pasang();info.textContent="Foto tersimpan. Buka beranda untuk melihat."}
 }catch(e){info.textContent="Gagal menyimpan. Coba file yang lebih kecil."}pilih.value=""};
-hapus.onclick=async()=>{try{localStorage.removeItem("fotoLatar");await simpanVideo([])}catch(e){}await pasang();info.textContent="Foto dan video dihapus."};
-addEventListener("storage",pasang);pasang()})();
+hapus.onclick=async()=>{try{localStorage.removeItem("fotoLatar");const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas)}catch(e){}await pasang();info.textContent="Foto dan video dihapus."};
+addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 </script>
 <style>#halTentang{padding:0}#halTentang .dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:start}#halTentang>.w{padding-block:56px}
 .tkepala{color:#fff;background:linear-gradient(#07182ce0,#07182ce0),var(--foto,none) center/cover,#07182c;padding-block:32px 56px}.tkepala a{color:#cfe2f7}.tkepala h1{white-space:normal;max-width:none;font-size:clamp(2.3rem,5vw,3.8rem);margin:28px 0 16px}.tkepala em{font-style:normal;color:#a9dcff}
