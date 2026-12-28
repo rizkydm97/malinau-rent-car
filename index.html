@@ -259,6 +259,8 @@ ubah();$("cariMobil").dispatchEvent(new Event("input"))}]),info);
 ["MPV","SUV","4x4","Motor"].forEach(v=>k.add(new Option(v)));if(![...k.options].some(o=>o.value==isi.kat))k.add(new Option(isi.kat));
 n.value=isi.nama;k.value=isi.kat;s.value=isi.kursi;s.type="number";s.min=1;n.setAttribute("aria-label","Nama kendaraan");k.setAttribute("aria-label","Kategori");s.setAttribute("aria-label","Jumlah kursi");
 d.open=draf.has(m);d.oninput=()=>draf.set(m,{nama:n.value,kat:k.value,kursi:s.value});return d}
+/* tombol hapus harus ditekan dua kali */
+function dua(b){const aksi=b.onclick,teks=b.textContent;b.onclick=e=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent="Yakin hapus?";setTimeout(()=>{delete b.dataset.yakin;b.textContent=teks},4000);return}delete b.dataset.yakin;b.textContent=teks;return aksi.call(b,e)};return b}
 function tbl(a){const b=el("button",a[0],a[2]||"btn");b.type="button";b.onclick=a[1];return b}
 let mundur=null;
 function buka(...isiNya){mundur=null;if(!(history.state&&history.state.l))history.pushState({l:1},"");$("lapis").replaceChildren(el("div","","kertas"));$("lapis").firstChild.append(...isiNya);$("lapis").hidden=false;$("lapis").scrollTop=0}
@@ -1044,7 +1046,7 @@ pemutar.splice(0).forEach(stop=>stop());lihatV.removeAttribute("src");lihatV.loa
 const hal=$("halTentang"),kepala=hal.querySelector(".tkepala");hal.style.setProperty("--foto",h.style.backgroundImage||"none");
 if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list));lihatV.src=list[0].url}
 daftarV.replaceChildren(...list.map((f,n)=>{const r=buat("div",{className:"baris2"});
-r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}}));return r}));
+r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),dua(buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}})));return r}));
 lihat.hidden=!v||!!list.length;lihatV.hidden=!list.length;hapus.hidden=!v&&!list.length}
 const bisaDiputar=f=>new Promise(ok=>{const t=buat("video",{muted:true,preload:"auto"}),u=URL.createObjectURL(f),selesai=x=>{URL.revokeObjectURL(u);ok(x)};t.onloadeddata=()=>selesai(t.videoWidth>0);t.onerror=()=>selesai(false);t.src=u});
 pilih.onchange=async()=>{const files=[...pilih.files];if(!files.length)return;info.textContent="Menyimpan…";
@@ -1054,9 +1056,11 @@ for(const f of video){if(f.size>50e6)gagal.push(f.name+" (lebih dari 50 MB)");el
 if(baru){await simpanVideo(list);localStorage.removeItem("fotoLatar");await pasang()}
 info.textContent=(baru?baru+" video ditambahkan. ":"")+(gagal.length?"Tidak masuk: "+gagal.join(", "):"")}
 else{const g=await createImageBitmap(files[0]),k=Math.min(1,1600/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);
+if((await ambilVideo()).length&&!confirm("Memasang foto akan menghapus semua video latar. Lanjutkan?")){info.textContent="Dibatalkan, video tetap ada.";pilih.value="";return}
 localStorage.setItem("fotoLatar",c.toDataURL("image/webp",.8));const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas);await pasang();info.textContent="Foto tersimpan. Buka beranda untuk melihat."}
 }catch(e){info.textContent="Gagal menyimpan. Coba file yang lebih kecil."}pilih.value=""};
 hapus.onclick=async()=>{try{localStorage.removeItem("fotoLatar");const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas)}catch(e){}await pasang();info.textContent="Foto dan video dihapus."};
+dua(hapus);
 addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 </script>
 <style>#halTentang{padding:0}#halTentang .dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:start}#halTentang>.w{padding-block:56px}
@@ -1127,13 +1131,13 @@ const info=buat("p");info.setAttribute("role","status");
 function simpanD(){try{localStorage.setItem("profil",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan. Foto terlalu besar."}tampil()}
 const lipat=(judul,buka)=>{const d=buat("details",{className:"lipat",open:!!buka}),c=buat("div",{className:"c"});d.append(buat("summary",{textContent:judul}),c);return[d,c]};
 const [dFoto,cFoto]=lipat("2. Foto Layanan Kami"),[dT,cT]=lipat("3. Tentang Kami: foto, visi, dan misi"),[dJ,cJ]=lipat("4. Tentang Kami: perjalanan kami"),[dL,cL]=lipat("5. Galeri wisata, antar jemput, FAQ, syarat");
-["Foto Sewa Dengan Sopir","Foto Sewa Lepas Kunci"].forEach((n,i)=>{const l=buat("label",{textContent:n}),x=buat("input",{type:"file",accept:"image/*",className:"in"}),h=buat("button",{type:"button",className:"in",textContent:"Hapus foto",onclick:()=>{delete D["foto"+i];simpanD()}});l.append(x);cFoto.append(l,h);
+["Foto Sewa Dengan Sopir","Foto Sewa Lepas Kunci"].forEach((n,i)=>{const l=buat("label",{textContent:n}),x=buat("input",{type:"file",accept:"image/*",className:"in"}),h=buat("button",{type:"button",className:"in",textContent:"Hapus foto",onclick:()=>{delete D["foto"+i];simpanD()}});l.append(x);cFoto.append(l,dua(h));
 x.onchange=()=>x.files[0]&&createImageBitmap(x.files[0]).then(g=>{const k=Math.min(1,900/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);D["foto"+i]=c.toDataURL("image/webp",.8);simpanD()}).catch(()=>info.textContent="Foto tidak bisa dibaca.")});
 [["visi","Visi"],["misi","Misi"]].forEach(([k,n],i)=>{const l=buat("label",{textContent:i?n+" (satu baris = satu poin)":n}),x=buat("textarea",{className:"in",rows:i?4:2,value:D[k]||asal[i]});x.onchange=()=>{D[k]=x.value.trim();simpanD()};l.append(x);cT.append(l)});
 function unggah(kunci,judul,lebar){const lab=buat("label",{textContent:judul}),isi=buat("input",{type:"file",accept:"image/*",className:"in"}),lihat=buat("img",{alt:judul}),status=buat("p"),hapus=buat("button",{type:"button",className:"in",textContent:"Hapus foto",onclick:()=>{delete D[kunci];simpanD();gambar();segar();status.textContent="Foto dihapus."}});
 status.setAttribute("role","status");const segar=()=>{lihat.hidden=hapus.hidden=!D[kunci];if(D[kunci])lihat.src=D[kunci]};
 isi.onchange=()=>isi.files[0]&&createImageBitmap(isi.files[0]).then(g=>{const k=Math.min(1,lebar/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);D[kunci]=c.toDataURL("image/webp",.8);simpanD();gambar();segar();status.textContent=info.textContent=="Tersimpan."?"✓ Foto tersimpan.":info.textContent;isi.value=""}).catch(()=>status.textContent="Foto tidak bisa dibaca. Coba file JPG, PNG, atau WebP.");
-lab.append(isi);cT.append(lab,lihat,status,hapus);segar()}
+lab.append(isi);cT.append(lab,lihat,status,dua(hapus));segar()}
 unggah("fotoTentang","Foto Tentang Kami (tampil di beranda)",900);
 unggah("fotoVisi","Foto latar Visi dan Misi",1600);
 const daftar=buat("div");
