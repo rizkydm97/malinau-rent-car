@@ -140,7 +140,7 @@ table{border-collapse:collapse;font-size:.75rem;width:100%}th,td{border:1px soli
 <div data-p="arm"><h2>Armada</h2><div class="g" id="kelola"></div><div class="c blk"><h3>Tambah mobil</h3><div class="alat"><input class="in" id="bn" placeholder="Nama kendaraan"><select class="in" id="bk" aria-label="Kategori"><option>MPV</option><option>SUV</option><option>4x4</option><option>Motor</option></select><input class="in" id="bs" type="number" min="1" placeholder="Kursi"><input class="in" id="bh" type="number" min="1" placeholder="Harga per hari"><button class="btn" id="tambah">Tambah</button></div></div></div>
 <div data-p="set"><h2>Pengaturan</h2><div class="c"><label>Nomor WhatsApp (62…)<input class="in wide" id="swa"></label><label>Alamat kantor<input class="in wide" id="salamat"></label><label>Tautan Google Maps kantor<input class="in wide" id="smaps"></label><label>Nama penanda tangan rental<input class="in wide" id="swakil"></label><label>Denda terlambat per jam (Rp)<input class="in wide" id="sdenda" type="number" min="0"></label><button class="btn" id="sset">Simpan</button> <span id="sinfo" role="status"></span></div></div></div></section>
 <a class="btn wa" id="wa" href="#pesan">Butuh bantuan?</a>
-<footer>Malinau Prestige Rent Car · Malinau, Kalimantan Utara<br>Contoh tampilan: nama, armada, dan harga belum final.</footer>
+<footer>Malinau Prestige Rent Car · Malinau, Kalimantan Utara</footer>
 <script type="text/app">try{const x=localStorage.getItem("isi");if(x)localStorage.setItem("isi",x.replaceAll('"SIM A yang masih berlaku"','"SIM A (mobil) atau SIM C (motor)"'))}catch(e){}</script>
 <script type="text/app">
 let WA="6280000000000";
@@ -858,6 +858,19 @@ if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const x=e.target;io.unobserve(x);x.classList.add('muncul');x.classList.remove('pra');setTimeout(()=>x.classList.remove('muncul'),900)}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('main section:not(.adm)>*:not(dialog):not(script):not(style), footer').forEach(x=>{const r=x.getBoundingClientRect();if(r.height&&r.top<innerHeight)return;x.classList.add('pra');io.observe(x)});})();
 </script>
+<style>
+#besar{position:fixed;inset:0;margin:auto;height:fit-content;max-height:94vh;overflow:auto;box-sizing:border-box;text-align:center}
+#besar div{max-height:62vh;margin-inline:auto}
+#halTentang .biru{background:radial-gradient(ellipse at 50% 0,#12395f,#06182c 70%);border-block:1px solid #d9b96855}
+#halTentang .biru>.w.dua{display:block;text-align:center;padding-block:72px}
+#halTentang .biru h2::after{content:"";display:block;width:72px;height:2px;margin:18px auto 36px;background:linear-gradient(90deg,transparent,#d9b968,transparent)}
+#halTentang .biru h2+div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+#halTentang .biru .k{margin:0;padding:40px 30px;border:1px solid #d9b96866;border-radius:4px;background:linear-gradient(160deg,#ffffff14,#ffffff05);outline:1px solid #d9b96833;outline-offset:-9px;box-shadow:0 18px 40px #0006;transition:translate .3s,border-color .3s}
+#halTentang .biru .k:hover{translate:0 -4px;border-color:#d9b968}
+#halTentang .biru .k small{display:block;color:#e6c983;letter-spacing:.35em;text-transform:uppercase;font-size:.85rem}
+#halTentang .biru .k small::before{content:"◆";display:block;margin-bottom:12px;font-size:.7rem}
+#halTentang .biru .k p{margin-top:18px}
+</style>
 <script src="/config.js"></script>
 <script src="/cloud.js"></script>
 </body></html>
@@ -994,7 +1007,7 @@ addEventListener("storage",pasang);pasang()})();
 .tkepala{color:#fff;background:linear-gradient(#07182ce0,#07182ce0),var(--foto,none) center/cover,#07182c;padding-block:32px 56px}.tkepala a{color:#cfe2f7}.tkepala h1{white-space:normal;max-width:none;font-size:clamp(2.3rem,5vw,3.8rem);margin:28px 0 16px}.tkepala em{font-style:normal;color:#a9dcff}
 .tkepala .tabel{padding-top:28px}.tkepala .tabel>div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #fff3}.tkepala .tabel b{text-align:right}
 #halTentang h2{font-size:clamp(1.9rem,4vw,2.6rem)}#halTentang .dua p{margin-bottom:16px}
-.biru{background:linear-gradient(140deg,#05508f,#06182c);color:#fff}.biru>.w{padding-block:56px}.biru .k{border:1px solid #fff3;background:#ffffff12;border-radius:16px;padding:24px;margin-bottom:14px}.biru .k p{font:1.5rem/1.35 "DM Serif Display",serif;margin:8px 0 0}</style>
+#halTentang .biru{background:linear-gradient(140deg,#05508f,#06182c);color:#fff}.biru>.w{padding-block:56px}.biru .k{border:1px solid #fff3;background:#ffffff12;border-radius:16px;padding:24px;margin-bottom:14px}.biru .k p{font:1.5rem/1.35 "DM Serif Display",serif;margin:8px 0 0}</style>
 <script type="text/app">
 (()=>{const hal=$("halTentang"),main=document.querySelector("main"),h=document.querySelector("header.hero");let aktif=false;
 function lihat(){const c=location.hash=="#tentang";if(!c&&!aktif){hal.hidden=true;return}aktif=c;
@@ -1065,7 +1078,7 @@ let D=baca("profil",{});const biru=hal.querySelector(".biru"),teks=biru.querySel
 const jalan=buat("div",{id:"perjalanan",className:"w dua"}),isiJ=buat("div");jalan.style.paddingBlock="56px";const kiriJ=buat("div"),ceritaJ=buat("p"),ceritaAsal="Kami melayani sewa mobil dan motor di Malinau untuk urusan dinas, proyek, dan keluarga. Berikut perjalanan kami dari tahun ke tahun.";ceritaJ.style.cssText="margin-top:16px;line-height:1.8;max-width:46ch;white-space:pre-line";kiriJ.append(buat("h2",{textContent:"Perjalanan Kami"}),ceritaJ);jalan.append(kiriJ,isiJ);biru.after(jalan);
 const gb=[...document.querySelectorAll("#layanan .gb")],gbAsal=gb.map(x=>x.style.backgroundImage);
 function tampil(){[D.visi,D.misi].forEach((v,i)=>{const t=v||asal[i];if(teks[i].dataset.t!==t){teks[i].dataset.t=t;teks[i].textContent=t}});
-const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;ceritaJ.textContent=D.cerita||ceritaAsal;isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
+const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;ceritaJ.textContent=D.cerita||ceritaAsal;const ft=document.querySelector("footer");if(D.kaki){ft.style.whiteSpace="pre-line";ft.textContent=D.kaki}isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
 gb.forEach((x,i)=>x.style.backgroundImage=D["foto"+i]?`url("${D["foto"+i]}")`:gbAsal[i])}
 const info=buat("p");info.setAttribute("role","status");
 function simpanD(){try{localStorage.setItem("profil",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan. Foto terlalu besar."}tampil()}
@@ -1077,7 +1090,7 @@ x.onchange=()=>x.files[0]&&createImageBitmap(x.files[0]).then(g=>{const k=Math.m
 const daftar=buat("div");
 function kelola(){daftar.replaceChildren(...(D.jalan||[]).map((it,i)=>{const r=buat("div",{className:"baris2"});["Tahun","Kejadian"].forEach((n,j)=>{const x=buat("input",{className:"in",placeholder:n,value:it[j]});x.setAttribute("aria-label",n);x.onchange=()=>{it[j]=x.value.trim();simpanD()};r.append(x)});
 r.append(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:e=>{if(e.target.textContent=="Hapus"){e.target.textContent="Yakin hapus?";return}D.jalan.splice(i,1);simpanD();kelola()}}));return r}))}
-const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);
+const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);const labK=buat("label",{textContent:"Tulisan paling bawah halaman"}),isiK=buat("textarea",{className:"in wide",rows:2,value:D.kaki||"Malinau Prestige Rent Car · Malinau, Kalimantan Utara"});isiK.onchange=()=>{D.kaki=isiK.value.trim();simpanD()};labK.append(isiK);cT.append(labK);
 cJ.append(buat("p",{textContent:"Isi tahun dan ceritanya. Kalau kosong, bagian ini tidak tampil."}),daftar,buat("button",{type:"button",className:"btn",textContent:"+ Tambah tahun",onclick:()=>{(D.jalan=D.jalan||[]).push(["",""]);kelola()}}));
 const lama=[panel.querySelector("select")];lama.push(lama[0].nextElementSibling,lama[0].nextElementSibling.nextElementSibling);cL.append(...lama);
 const latar=[...document.querySelectorAll('#admin [data-p="set"] details')].find(d=>d.textContent.includes("Foto latar atas"));latar.querySelector("summary").textContent="1. Foto atau video latar atas (beranda)";latar.open=false;
