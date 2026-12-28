@@ -2,7 +2,10 @@
 const C=window.SUPA, ADM=location.pathname.replace(/\/$/,'').endsWith('/admin');
 const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video'];
 const set=Storage.prototype.setItem, del=Storage.prototype.removeItem;
-const tulis=(k,v)=>{try{set.call(localStorage,k,v)}catch(e){}};
+/* kalau penyimpanan browser penuh, isi dari database tetap dipakai dari memori */
+const ambil=Storage.prototype.getItem, mem=new Map();
+const tulis=(k,v)=>{try{set.call(localStorage,k,v);mem.delete(k)}catch(e){mem.set(k,String(v));del.call(localStorage,k)}};
+Storage.prototype.getItem=function(k){return this===localStorage&&mem.has(k)?mem.get(k):ambil.call(this,k)};
 const baca=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
 let S=null; try{S=JSON.parse(sessionStorage.getItem('sesi'))}catch(e){}
 
@@ -37,7 +40,7 @@ async function ambilPesanan(){
     const l=rows.map(r=>r.data);l.forEach(p=>terkirim[p.kode]=JSON.stringify(p));return l;
   }
   const punya=baca('pesanan').filter(p=>p.kode);
-  for(const p of punya){const s=await api('/rest/v1/rpc/rental_cek_pesanan',{p_kode:p.kode});if(s)Object.assign(p,s);terkirim[p.kode]=JSON.stringify(p)}
+  await Promise.all(punya.map(async p=>{const s=await api('/rest/v1/rpc/rental_cek_pesanan',{p_kode:p.kode});if(s)Object.assign(p,s);terkirim[p.kode]=JSON.stringify(p)}));
   const j=await api('/rest/v1/rpc/rental_jadwal',{kecuali:punya.map(p=>p.kode)});
   return [...punya,...j.map(x=>({...x,nama:'',total:0,luar:1}))];
 }
@@ -64,18 +67,19 @@ function simpanKonten(k,v){
 try{
   if(ADM){if(!(S&&await api('/rest/v1/rpc/rental_is_admin',{}).catch(()=>false)))await login();location.hash='admin'}
   else if(location.hash=='#admin')history.replaceState(null,'',location.pathname);
-  const k=await api('/rest/v1/rental_konten?select=kunci,nilai');
-  k.forEach(r=>{if(r.nilai===null)del.call(localStorage,r.kunci);else tulis(r.kunci,r.nilai)});
+  const [k,pesanan]=await Promise.all([api('/rest/v1/rental_konten?select=kunci,nilai'),ambilPesanan()]);
+  k.forEach(r=>{if(r.nilai===null){mem.delete(r.kunci);del.call(localStorage,r.kunci)}else tulis(r.kunci,r.nilai)});
   if(k.some(r=>r.kunci=='mobil'))tulis('motorContoh','1');
-  tulis('pesanan',JSON.stringify(await ambilPesanan()));
+  tulis('pesanan',JSON.stringify(pesanan));
 }catch(e){gagal(e)}
 
 Storage.prototype.setItem=function(k,v){
-  set.call(this,k,v);if(this!==localStorage)return;
+  if(this!==localStorage)return set.call(this,k,v);
+  tulis(k,String(v));
   if(KONTEN.includes(k))simpanKonten(k,String(v));
   if(k=='pesanan')kirim(JSON.parse(v));
 };
-Storage.prototype.removeItem=function(k){del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
+Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
 
 for(const lama of document.querySelectorAll('script[type="text/app"]')){
   const s=document.createElement('script');s.textContent=lama.textContent;lama.replaceWith(s);

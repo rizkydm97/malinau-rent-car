@@ -16,7 +16,7 @@ nav{display:flex;align-items:center;gap:24px;height:78px;font-size:.92rem;font-w
 .logo{font-size:1.5rem;color:var(--blue)}.cc{border:1px solid var(--ln);border-radius:40px;padding:6px 18px;font-size:.8rem;line-height:1.4}
 .menu{margin-left:auto;display:flex;gap:28px}
 @media(max-width:980px){.cc{display:none}nav{gap:14px}.menu{overflow-x:auto;white-space:nowrap;min-width:0;gap:18px}.logo{font-size:1.05rem}nav .btn{display:none}}
-.hero{position:relative;overflow:hidden;color:#fff;background:var(--navy) url(hero.jpg) center/cover;padding-block:84px 150px}
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--navy);padding-block:84px 150px}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tirai{position:absolute;inset:0;background:linear-gradient(90deg,#0b172bee,#0b172b88)}
 .isi{position:relative}.kecil{letter-spacing:.3em;font-size:.8rem;font-weight:700;color:var(--soft)}
@@ -93,7 +93,7 @@ table{border-collapse:collapse;font-size:.75rem;width:100%}th,td{border:1px soli
 @media(max-width:640px){.hero{padding-top:0}.hero video{position:relative;display:block;z-index:1;height:auto;aspect-ratio:16/9}.hero .isi{padding-top:28px}#tentang #tfoto{order:-1}#tentang .baris{gap:20px}}
 </style><style>.logo,.cc{white-space:nowrap}nav .cc{font-size:.75rem;line-height:1.3;padding-block:4px}nav{gap:18px}@media(max-width:1360px){nav .cc{display:none}}
 .hero .kecil{display:none}
-.hero{display:flex;align-items:center;min-height:min(660px,92vh);padding-block:130px 150px;background:#0a1a2e url(hero.jpg) center right/cover}
+.hero{display:flex;align-items:center;min-height:min(660px,92vh);padding-block:130px 150px;background:#0a1a2e center right/cover}
 .hero .tirai{position:absolute;inset:0;background:linear-gradient(90deg,#07182cf2 0%,#07182cb8 45%,#07182c26 100%)}
 .hero .isi{position:relative;z-index:2;width:100%}
 .hero h1{max-width:none;margin:0 0 20px;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.08;letter-spacing:-.01em}
@@ -103,14 +103,14 @@ table{border-collapse:collapse;font-size:.75rem;width:100%}th,td{border:1px soli
 .bar.atas :is(.logo,.cc,.cc b,#burger,#bhs button),.bar.atas .menu:not(.buka) a{color:#fff}
 .bar.atas :is(#burger,#bhs){border-color:#fff6}.bar.atas #bhs button.on{background:#fff;color:#0a1a2e}
 @media(max-width:640px){.hero{display:block;min-height:0;padding-block:110px 110px;background-position:70% center}.hero .tirai{background:#07182cb8}}</style>
-<style>html.muat body{opacity:0}body{transition:opacity .25s}
+<style>html.muat{background:#0a1a2e}html.muat body{opacity:0}html.muat::after{content:"";position:fixed;top:50%;left:50%;width:40px;height:40px;margin:-22px;border:4px solid #fff3;border-top-color:#fff;border-radius:50%;animation:putar .8s linear infinite}@keyframes putar{to{rotate:360deg}}body{transition:opacity .25s}
 .pra{opacity:0;translate:-50px 0}.muncul{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s ease-out}
 @media(prefers-reduced-motion:no-preference){html.siap .hero h1{animation:kiri .9s ease-out both}html.siap .hero h1 span{animation:kiri .9s .35s ease-out both}}
 @keyframes kiri{from{opacity:0;translate:-50px 0}to{opacity:1;translate:0 0}}</style>
-<script>if(!location.pathname.startsWith('/admin')){document.documentElement.classList.add('muat');setTimeout(()=>document.documentElement.classList.remove('muat'),6000);if(!location.hash){history.scrollRestoration='manual'}}</script>
+<script>if(!location.pathname.startsWith('/admin')){document.documentElement.classList.add('muat');setTimeout(()=>document.documentElement.classList.remove('muat'),15000);if(!location.hash){history.scrollRestoration='manual'}}</script>
 </head><body>
 <div class="bar"><nav class="w"><a class="logo" href="#">Malinau Prestige</a><a class="cc" id="cc" href="#pesan">Layanan pelanggan<br><b>Chat WhatsApp</b></a><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><div class="menu" id="menu"><details id="produk"><summary>Produk ▾</summary><div><a href="#pesan" data-pr="Dengan sopir">Mobil dengan sopir</a><a href="#pesan" data-pr="Lepas kunci">Mobil tanpa sopir</a><a href="#pesan" data-pr="Motor">Motor</a><a href="#pesan" data-pr="wa">Sewa bulanan atau proyek</a></div></details><a href="#armada">Armada</a><a href="#tentang">Tentang Kami</a><a href="#layanan">Layanan</a><a href="#antar">Antar Jemput</a><a href="#wisata">Wisata</a><a href="#faq">FAQ</a><a href="#cek">Cek Pesanan</a></div><a class="btn" href="#pesan">Pesan</a></nav></div>
-<header class="hero"><video src="hero.mp4" autoplay muted loop playsinline onerror="this.remove()"></video><div class="tirai"></div>
+<header class="hero"><div class="tirai"></div>
 <div class="isi w"><div class="kecil">SEWA MOBIL & MOTOR MALINAU</div><h1>Kendaraan nyaman untuk <span>dinas dan keluarga</span></h1><p>Sewa mobil dan motor. Mobil bisa dengan sopir, dijemput di bandara, pelabuhan, atau alamat Anda. Lepas kunci, ambil di kantor rental kami.</p><a class="btn" href="#armada">Lihat Armada →</a><a class="btn line" id="chat" href="#pesan">Chat WhatsApp</a></div></header>
 <main>
 <section class="w" id="pesan"><form id="f" novalidate>
@@ -517,7 +517,7 @@ lepas:[...lepas.children].map(l=>[l.textContent]),sopir:[...sopir.children].map(
 let D=baca("isi",{});D={...awal,...D};D.lepas=D.lepas.filter(x=>x[0]!="Kartu Keluarga atau kartu karyawan");
 const nama={wisata:["Galeri wisata",["Nama tempat","Keterangan"]],antar:["Antar jemput",["Lokasi","Tarif atau keterangan"]],faq:["Pertanyaan umum",["Pertanyaan","Jawaban"]],lepas:["Syarat tanpa sopir",["Syarat"]],sopir:["Syarat dengan sopir",["Syarat"]]};
 function tampil(){
-gal.textContent="";D.wisata.forEach(([j,k,img])=>{const f=buat("figure",{tabIndex:0}),c=buat("figcaption");f.style.backgroundImage=img||"linear-gradient(140deg,#14406b,#08182b)";c.append(buat("b",{textContent:j}),buat("span",{textContent:k}));f.append(c);
+gal.textContent="";D.wisata.forEach(([j,k,img])=>{const f=buat("figure",{tabIndex:0}),c=buat("figcaption");f.style.backgroundImage=img&&!img.includes("svg+xml")?img:"linear-gradient(140deg,#14406b,#08182b)";c.append(buat("b",{textContent:j}),buat("span",{textContent:k}));f.append(c);
 f.onclick=()=>{const d=$("besar");d.querySelector("div").style.backgroundImage=f.style.backgroundImage;d.querySelector("p").textContent=j+", "+k;d.showModal()};f.onkeydown=e=>{if(e.key=="Enter")f.click()};gal.append(f)});
 antar.textContent="";D.antar.forEach(([j,k])=>{const c=buat("div",{className:"c"});c.append(buat("h3",{textContent:j}),buat("p",{textContent:k}));antar.append(c)});
 faq.querySelectorAll("details").forEach(x=>x.remove());D.faq.forEach(([j,k])=>{const d=buat("details");d.append(buat("summary",{textContent:j}),buat("p",{textContent:k}));faq.append(d)});
@@ -1064,21 +1064,7 @@ const k=kartu;kartu=p=>{const r=k(p);if(p.antar)r.append(el("p","Antar motor ke:
 </script>
 <script type="text/app">
 /* GAMBAR CONTOH: hapus seluruh blok ini kalau foto asli sudah lengkap */
-(()=>{const data=x=>"data:image/svg+xml,"+encodeURIComponent(x);
-const svg=(isi,latar)=>data(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">${latar||""}${isi}<text x="780" y="482" text-anchor="end" font-family="sans-serif" font-size="24" font-weight="bold" fill="#8aa0b8">CONTOH</text></svg>`);
-const roda=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#111c2b"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#c9d3df"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="#56687f"/>`;
-const mobil=w=>`<path d="M80 345Q75 270 150 255L245 165Q265 148 300 148H505Q550 150 580 180L650 255Q730 265 732 320V345Q732 365 710 365H100Q80 365 80 345Z" fill="${w}" stroke="#44566e" stroke-width="5"/><path d="M270 180H390V252H195ZM412 180H510Q535 182 552 200L605 252H412Z" fill="#23466b"/><rect x="690" y="285" width="40" height="22" rx="8" fill="#e0574f"/><rect x="84" y="285" width="40" height="22" rx="8" fill="#ffd66b"/>${roda(220,365,62)}${roda(595,365,62)}`;
-const motor=w=>`${roda(215,350,72)}${roda(590,350,72)}<path d="M215 350L300 250H430L470 300L560 215L590 350M560 215L535 160H495" fill="none" stroke="#44566e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 255Q300 205 385 228L450 232Q470 320 420 345H310Q300 290 265 255Z" fill="${w}"/><path d="M255 232Q310 208 395 228L385 244H270Z" fill="#111c2b"/>`;
-const alam=(a,b,c)=>`<rect width="800" height="500" fill="${a}"/><circle cx="620" cy="110" r="50" fill="#ffd66b"/><path d="M0 330L190 160L340 300L500 190L800 340V500H0Z" fill="${b}"/><path d="M0 390Q200 320 420 390T800 380V500H0Z" fill="${c}"/>`;
-const warna={MPV:"#f4f6f9",SUV:"#9fb3c8","4x4":"#d9534f",Motor:"#1c82d6"};
-M.forEach(m=>{if(!m[5])m[5]=svg(m[1]=="Motor"?motor(warna.Motor):mobil(warna[m[1]]||"#f4f6f9"))});
-const hero=svg(`<g transform="translate(370 130) scale(.55)">${mobil("#f4f6f9")}</g>`,alam("#1d4a78","#143555","#0c2036"));
-let ada="";try{ada=localStorage.getItem("fotoLatar")}catch(e){}
-if(!ada)document.querySelector("header.hero").style.backgroundImage=`url("${hero}")`;
-const gal=[["#bfe3f5","#4f9a6a","#2f7350"],["#d5ecdf","#2f7a4f","#1c5436"],["#cfe6fa","#6c8f7a","#3f6b55"],["#fbe3c2","#7a9a62","#3c86b4"],["#c9d9f2","#7d8da8","#46566f"]];
-const isiGal=()=>document.querySelectorAll(".gal figure").forEach((x,i)=>{if(!x.style.backgroundImage.includes("data:"))x.style.backgroundImage=`url("${svg("",alam(...gal[i%5]))}")`});
-isiGal();new MutationObserver(isiGal).observe(document.querySelector(".gal"),{childList:true});
-document.querySelectorAll("#layanan .gb").forEach((x,i)=>x.style.backgroundImage=`url("${svg(i?motor("#d9a521"):mobil("#f4f6f9"),'<rect width="800" height="500" fill="#dbe9f8"/><rect y="420" width="800" height="80" fill="#b9cde3"/>')}")`);
+(()=>{M.forEach(m=>{if(String(m[5]).includes("image/svg+xml"))m[5]=""});
 $("tfoto").dataset.s="";gambar();$("cariMobil").dispatchEvent(new Event("input"));admin()})();
 </script>
 <style>#perjalanan .b{display:grid;grid-template-columns:90px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--ln)}#perjalanan .b b{font:1.7rem "DM Serif Display",serif;color:var(--blue)}#perjalanan[hidden]{display:none}
