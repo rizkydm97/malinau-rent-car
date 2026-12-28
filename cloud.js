@@ -1,0 +1,98 @@
+(async()=>{
+const C=window.SUPA, ADM=location.pathname.replace(/\/$/,'').endsWith('/admin');
+const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar'];
+const set=Storage.prototype.setItem, del=Storage.prototype.removeItem;
+const tulis=(k,v)=>{try{set.call(localStorage,k,v)}catch(e){}};
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+let S=null; try{S=JSON.parse(sessionStorage.getItem('sesi'))}catch(e){}
+
+async function api(path,body,opt={},ulang){
+  const r=await fetch(C.url+path,{method:body?'POST':opt.method||'GET',
+    headers:{apikey:C.key,Authorization:'Bearer '+(S?S.access_token:C.key),'Content-Type':'application/json',...opt.headers},
+    body:body&&JSON.stringify(body)});
+  if(r.status==401&&S&&!ulang&&await masuk('refresh_token',{refresh_token:S.refresh_token}))return api(path,body,opt,1);
+  if(!r.ok)throw new Error(await r.text());
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function masuk(tipe,data){
+  const r=await fetch(C.url+'/auth/v1/token?grant_type='+tipe,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)return false;S=await r.json();sessionStorage.setItem('sesi',JSON.stringify(S));return true;
+}
+function pesan(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:999;background:#b3261e;color:#fff;padding:12px;border-radius:8px';document.body.append(d);setTimeout(()=>d.remove(),6000)}
+const gagal=e=>{console.error(e);pesan('Gagal tersambung ke database. Perubahan mungkin belum tersimpan online.')};
+
+function login(){return new Promise(ok=>{
+  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:998;background:#08182b;display:grid;place-items:center';
+  d.innerHTML='<form style="background:#fff;color:#111;padding:24px;border-radius:12px;width:min(320px,90vw);display:grid;gap:10px"><b>Masuk Admin</b><input type="email" placeholder="Email" required><input type="password" placeholder="Kata sandi" required><button>Masuk</button><small></small></form>';
+  document.body.append(d);const f=d.firstChild;
+  f.onsubmit=async e=>{e.preventDefault();const[a,b]=f.querySelectorAll('input');
+    if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/is_admin',{})){d.remove();ok()}
+    else{S=null;sessionStorage.removeItem('sesi');f.querySelector('small').textContent='Email/sandi salah atau bukan admin.'}};
+})}
+
+const terkirim={};
+async function ambilPesanan(){
+  if(ADM){
+    const rows=await api('/rest/v1/pesanan?select=data&order=dibuat.asc');
+    const l=rows.map(r=>r.data);l.forEach(p=>terkirim[p.kode]=JSON.stringify(p));return l;
+  }
+  const punya=baca('pesanan').filter(p=>p.kode);
+  for(const p of punya){const s=await api('/rest/v1/rpc/cek_pesanan',{p_kode:p.kode});if(s)Object.assign(p,s);terkirim[p.kode]=JSON.stringify(p)}
+  const j=await api('/rest/v1/rpc/jadwal',{kecuali:punya.map(p=>p.kode)});
+  return [...punya,...j.map(x=>({...x,nama:'',total:0,luar:1}))];
+}
+
+async function kirim(list){
+  for(const p of list){
+    if(!p.kode||p.kode=='MP-CONTOH')continue;
+    const baru=JSON.stringify(p),lama=terkirim[p.kode];if(baru==lama)continue;terkirim[p.kode]=baru;
+    try{
+      if(ADM)await api('/rest/v1/pesanan?on_conflict=kode',{kode:p.kode,data:p},{headers:{Prefer:'resolution=merge-duplicates'}});
+      else if(!lama)await api('/rest/v1/rpc/kirim_pesanan',{p});
+      else{
+        if(p.status=='Batal')await api('/rest/v1/rpc/batal_pesanan',{p_kode:p.kode});
+        if(p.berkas)await api('/rest/v1/rpc/unggah_berkas',{p_kode:p.kode,p_berkas:p.berkas});
+      }
+    }catch(e){terkirim[p.kode]=lama;gagal(e)}
+  }
+}
+function simpanKonten(k,v){
+  if(!ADM)return;
+  api('/rest/v1/konten?on_conflict=kunci',{kunci:k,nilai:v},{headers:{Prefer:'resolution=merge-duplicates'}}).catch(gagal);
+}
+
+try{
+  if(ADM){if(!(S&&await api('/rest/v1/rpc/is_admin',{}).catch(()=>false)))await login();location.hash='admin'}
+  else if(location.hash=='#admin')history.replaceState(null,'',location.pathname);
+  const k=await api('/rest/v1/konten?select=kunci,nilai');
+  k.forEach(r=>{if(r.nilai===null)del.call(localStorage,r.kunci);else tulis(r.kunci,r.nilai)});
+  if(k.some(r=>r.kunci=='mobil'))tulis('motorContoh','1');
+  tulis('pesanan',JSON.stringify(await ambilPesanan()));
+}catch(e){gagal(e)}
+
+Storage.prototype.setItem=function(k,v){
+  set.call(this,k,v);if(this!==localStorage)return;
+  if(KONTEN.includes(k))simpanKonten(k,String(v));
+  if(k=='pesanan')kirim(JSON.parse(v));
+};
+Storage.prototype.removeItem=function(k){del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
+
+for(const lama of document.querySelectorAll('script[type="text/app"]')){
+  const s=document.createElement('script');s.textContent=lama.textContent;lama.replaceWith(s);
+}
+
+setInterval(async()=>{
+  if(document.hidden)return;
+  try{tulis('pesanan',JSON.stringify(await ambilPesanan()));
+    if(ADM)dispatchEvent(new StorageEvent('storage',{key:'pesanan'}));
+    else{P=JSON.parse(localStorage.getItem('pesanan'))}
+  }catch(e){console.error(e)}
+},30000);
+
+if(!ADM)$('cari').addEventListener('click',async e=>{
+  const kode=$('kode').value.trim().toUpperCase();
+  if(!kode||P.some(p=>p.kode==kode))return;
+  const s=await api('/rest/v1/rpc/cek_pesanan',{p_kode:kode}).catch(gagal);
+  if(s){P.push(s);terkirim[kode]=JSON.stringify(s);$('cari').click()}
+});
+})();
