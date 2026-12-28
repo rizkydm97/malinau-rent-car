@@ -245,12 +245,16 @@ const ds=el("textarea","","in wide");ds.rows=3;ds.placeholder="Detail: transmisi
 const gl=el("div","","alat");["Luar","Dalam"].forEach(t=>{const l=el("label","Tambah foto "+t.toLowerCase()),f=el("input","","in wide");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>[...f.files].forEach(x=>kecil(x,src=>{(m[7]=m[7]||[]).push({t,src});ubah()}));l.append(f);gl.append(l)});
 (m[7]||[]).forEach((g,j)=>gl.append(yakin("Hapus foto "+g.t.toLowerCase()+" "+(j+1),()=>{m[7].splice(j,1);ubah()})));
 if(m[5])gl.append(yakin("Hapus foto utama",()=>{m[5]="";ubah()}));
-r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · harga per hari:"),h,pl,ds,el("b","Foto utama (pilih file untuk mengganti)"),file,gl,ed,x);return r}))}
+const ko=el("details","","kotak"),badan=el("div","","c");ko.append(el("summary","✏️ Edit"),badan);
+badan.append(ed,el("b","Harga per hari"),h,pl,ds,el("b","Foto utama (pilih file untuk mengganti)"),file,gl);kotakkan(ko,"Edit "+m[0]);
+ko.open=terbuka.has(m);ko.ontoggle=()=>{if(!ko.isConnected)return;ko.open?terbuka.add(m):(terbuka.delete(m),gulir.delete(m))};
+badan.onscroll=()=>gulir.set(m,badan.scrollTop);if(ko.open)requestAnimationFrame(()=>badan.scrollTop=gulir.get(m)||0);
+r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · Rp "+Number(m[3]).toLocaleString("id-ID")+"/hari"),ko,x);return r}))}
 function yakin(teks,aksi){const b=tbl([teks,()=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent="Yakin hapus?";setTimeout(()=>{delete b.dataset.yakin;b.textContent=teks},4000);return}aksi()},"in"]);return b}
 /* draf disimpan terpisah supaya ketikan tidak hilang kalau daftar digambar ulang */
 const draf=new WeakMap();
-function formEdit(m){const d=el("details"),isi=draf.get(m)||{nama:m[0],kat:m[1],kursi:m[2]},n=el("input","","in wide"),k=el("select","","in wide"),s=el("input","","in wide"),info=el("p");
-d.append(el("summary","✏️ Edit nama, kategori, kursi"),n,k,s,tbl(["Simpan perubahan",()=>{const nama=n.value.trim(),lama=m[0];
+function formEdit(m){const d=el("div"),isi=draf.get(m)||{nama:m[0],kat:m[1],kursi:m[2]},n=el("input","","in wide"),k=el("select","","in wide"),s=el("input","","in wide"),info=el("p");
+d.append(el("b","Nama, kategori, kursi"),n,k,s,tbl(["Simpan perubahan",()=>{const nama=n.value.trim(),lama=m[0];
 if(!nama)return info.textContent="Nama wajib diisi.";if(M.some(x=>x!=m&&x[0].toLowerCase()==nama.toLowerCase()))return info.textContent="Nama itu sudah dipakai.";
 m[0]=nama;m[1]=k.value;m[2]=Math.max(1,Math.floor(+s.value)||m[2]);draf.delete(m);
 if(nama!=lama){const ikut=P.filter(p=>p.unit==lama);ikut.forEach(p=>p.unit=nama);if(ikut.length)simpan("pesanan",P);
@@ -258,9 +262,12 @@ document.querySelectorAll("#unitTabel td:first-child").forEach(t=>{if(t.textCont
 ubah();$("cariMobil").dispatchEvent(new Event("input"))}]),info);
 ["MPV","SUV","4x4","Motor"].forEach(v=>k.add(new Option(v)));if(![...k.options].some(o=>o.value==isi.kat))k.add(new Option(isi.kat));
 n.value=isi.nama;k.value=isi.kat;s.value=isi.kursi;s.type="number";s.min=1;n.setAttribute("aria-label","Nama kendaraan");k.setAttribute("aria-label","Kategori");s.setAttribute("aria-label","Jumlah kursi");
-d.open=draf.has(m);d.oninput=()=>draf.set(m,{nama:n.value,kat:k.value,kursi:s.value});return d}
+d.oninput=()=>draf.set(m,{nama:n.value,kat:k.value,kursi:s.value});return d}
 /* tombol hapus harus ditekan dua kali */
 function dua(b){const aksi=b.onclick,teks=b.textContent;b.onclick=e=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent="Yakin hapus?";setTimeout(()=>{delete b.dataset.yakin;b.textContent=teks},4000);return}delete b.dataset.yakin;b.textContent=teks;return aksi.call(b,e)};return b}
+/* kotak pop-up: dipakai untuk semua form edit dan tambah */
+const terbuka=new WeakSet(),gulir=new WeakMap();
+function kotakkan(d,judul){d.classList.add("kotak");const k=el("div","","kepala"),t=el("button","✕ Tutup","in");t.type="button";t.onclick=()=>d.open=false;k.append(el("strong",judul),t);d.querySelector(":scope>.c").prepend(k)}
 function tbl(a){const b=el("button",a[0],a[2]||"btn");b.type="button";b.onclick=a[1];return b}
 let mundur=null;
 function buka(...isiNya){mundur=null;if(!(history.state&&history.state.l))history.pushState({l:1},"");$("lapis").replaceChildren(el("div","","kertas"));$("lapis").firstChild.append(...isiNya);$("lapis").hidden=false;$("lapis").scrollTop=0}
@@ -1224,3 +1231,21 @@ links.forEach(a=>{const on=a.getAttribute("href")=="#"+aktif;a.classList.toggle(
 .tkepala>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .tkepala:has(>video)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07182ce6,#07182c80);z-index:-1}</style>
 <style>#halTentang .tkepala{border:0;border-radius:0;white-space:normal;cursor:auto;font-weight:400}</style>
+
+<style>.kotak>summary{list-style:none;cursor:pointer;font-weight:700;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--blue);color:var(--blue)}
+.kotak>summary::-webkit-details-marker{display:none}
+#isiHal .kotak{margin-bottom:12px;border:0;padding:0;background:none}#isiHal .kotak>summary{text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--ln);padding:18px 20px}#isiHal .kotak>summary::after{content:"›";float:right;color:var(--blue);font-size:1.4rem;line-height:1}
+.kotak[open]::before{content:"";position:fixed;inset:0;background:#07182cb3;z-index:1000}
+.kotak[open]>.c{position:fixed;z-index:1001;top:50%;left:50%;translate:-50% -50%;width:min(620px,94vw);max-height:86vh;overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;margin:0;padding:0 20px 20px;background:var(--card);color:var(--tx);border-radius:18px;box-shadow:0 30px 80px #0008;text-align:left}
+.kotak>.c>*{flex-shrink:0}
+.kotak .kepala{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);padding:16px 0 12px;border-bottom:1px solid var(--ln)}.kotak .kepala strong{font-size:1.15rem}
+.kotak .c div:not(.kepala):not(.alat):not(.baris2){display:flex;flex-direction:column;gap:8px}
+#kelola .thumb~h3{margin-top:10px}#kelola>.c>button{margin-top:8px;width:100%}</style>
+<script type="text/app">
+(()=>{document.querySelectorAll("#isiHal details.lipat").forEach(d=>{d.open=false;kotakkan(d,d.querySelector("summary").textContent.replace(/^\d+\.\s*/,""))});
+const lama=$("tambah").closest(".c"),d=el("details"),judul=lama.querySelector("h3");judul.remove();d.append(el("summary","+ Tambah kendaraan"),lama);lama.classList.remove("blk");$("kelola").before(d);kotakkan(d,"Tambah kendaraan");d.style.margin="0 0 16px";
+$("tambah").addEventListener("click",()=>{setTimeout(()=>{if(!$("bn").value)d.open=false})});
+document.addEventListener("toggle",e=>{const x=e.target;if(x.classList.contains("kotak")&&x.open)document.querySelectorAll(".kotak[open]").forEach(y=>{if(y!=x)y.open=false})},true);
+document.addEventListener("click",e=>{if(e.target.matches(".kotak[open]"))e.target.open=false});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")document.querySelectorAll(".kotak[open]").forEach(x=>x.open=false)})})();
+</script>
