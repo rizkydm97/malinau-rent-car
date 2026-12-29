@@ -13,6 +13,6 @@ module.exports = async (req, res) => {
       return res.end(Buffer.from(m[2], 'base64'));
     }
   } catch (e) { console.error(e); }
-  res.writeHead(302, { Location: jenis === 'ikon' ? '/ikon.png' : '/og.jpg' });
+  res.writeHead(302, { Location: jenis === 'ikon' ? '/assets/ikon.png' : '/assets/og.jpg' });
   res.end();
 };

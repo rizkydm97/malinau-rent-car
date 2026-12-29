@@ -82,7 +82,7 @@ Storage.prototype.setItem=function(k,v){
 Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
 
 /* app.js dibagi per bagian (//@@), tiap bagian dijalankan berurutan sebagai skrip sendiri */
-for(const bagian of (await (await fetch('/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
+for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
   const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
 
