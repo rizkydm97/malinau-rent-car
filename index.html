@@ -115,7 +115,7 @@ table{border-collapse:collapse;font-size:.75rem;width:100%}th,td{border:1px soli
 <main>
 <section class="w" id="pesan"><form id="f" novalidate>
 <div class="pilihan"><label><input type="radio" name="jenis" value="Dengan sopir" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7M10 15l2 3 2-3"/></svg><span><b>Dengan Sopir</b><small>Kami jemput, Anda tinggal duduk</small></span></label><label><input type="radio" name="jenis" value="Lepas kunci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span><b>Tanpa Sopir</b><small>Ambil di kantor, bawa sendiri</small></span></label></div>
-<style>#kantor .siap{order:3;flex:1 1 100%;border-top:1px solid var(--ln);padding-top:14px}.siap b{display:block;font-size:1rem}.siap ul{margin:6px 0 0;padding-left:20px;font-size:1rem}.siap li{padding:2px 0}</style><div class="g" id="isian"><div id="kantor" hidden><div><small>PENGAMBILAN &amp; PENGEMBALIAN</small><strong>Kantor Rental Malinau Prestige</strong><span>Alamat lengkap dan jam buka dikonfirmasi admin</span></div><div class="siap"><b>Wajib dibawa saat ambil mobil</b><ul><li>KTP asli</li><li>SIM A yang masih berlaku</li></ul></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Malinau">Petunjuk Arah</a></div><label class="f">NAMA<input id="nama" placeholder="Nama Anda"></label><label class="f">NOMOR WHATSAPP<input id="hp" type="tel" inputmode="numeric" maxlength="14" placeholder="08xxxxxxxxxx" oninput="this.value=this.value.replace(/\D/g,'')"></label><div id="wj"><div class="jdl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><label for="jemput" id="lj">Titik jemput</label></div><div class="chip"><button type="button" data-l="Bandara R.A. Bessing">Bandara</button><button type="button" data-l="Pelabuhan Speedboat Malinau">Pelabuhan</button><button type="button" data-l="">Alamat lain</button></div><div class="cari"><input id="jemput" placeholder="Tulis alamat atau tempel tautan Google Maps"><a id="peta" class="btn" target="_blank" rel="noopener" href="#">Cek di Maps</a></div></div><div class="f">KENDARAAN<button type="button" id="bukaMobil" class="in wide" style="border:0;padding:4px 0;margin:0;text-align:left;font-weight:600;cursor:pointer">Pilih mobil atau motor… ▾</button><button type="button" id="gantiMobil" hidden>Ganti kendaraan</button><select id="unit" hidden><option value="">Pilih mobil…</option></select></div><label class="f">TANGGAL MULAI<input type="datetime-local" id="mulai"></label><label class="f">TANGGAL SELESAI<input type="datetime-local" id="akhir"></label><button class="btn">Pesan Sekarang</button></div><p id="err" role="alert"></p></form></section>
+<style>#kantor .siap{order:3;flex:1 1 100%;border-top:1px solid var(--ln);padding-top:14px}.siap b{display:block;font-size:1rem}.siap ul{margin:6px 0 0;padding-left:20px;font-size:1rem}.siap li{padding:2px 0}</style><div class="g" id="isian"><div id="kantor" hidden><div><small>PENGAMBILAN &amp; PENGEMBALIAN</small><strong>Kantor Rental Malinau Prestige</strong><span>Alamat lengkap dan jam buka dikonfirmasi admin</span></div><div class="siap"><b>Wajib dibawa saat ambil mobil</b><ul><li>KTP asli</li><li>SIM A yang masih berlaku</li></ul></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Malinau">Petunjuk Arah</a></div><label class="f">NAMA<input id="nama" placeholder="Nama Anda"></label><label class="f">NOMOR WHATSAPP<input id="hp" type="tel" inputmode="numeric" maxlength="14" placeholder="08xxxxxxxxxx" oninput="this.value=this.value.replace(/\D/g,'')"></label><div id="wj"><div class="jdl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><label for="jemput" id="lj">Titik jemput</label></div><div class="chip"><button type="button" data-l="Bandara R.A. Bessing">Bandara</button><button type="button" data-l="Pelabuhan Speedboat Malinau">Pelabuhan</button><button type="button" data-l="">Alamat lain</button></div><div class="cari"><input id="jemput" placeholder="Tulis alamat atau tempel tautan Google Maps"><a id="peta" class="btn" target="_blank" rel="noopener" href="#">Cek di Maps</a></div><button type="button" id="lokasiSaya">📍 Pakai lokasi saya sekarang</button><small id="lokasiInfo" role="status"></small></div><div class="f">KENDARAAN<button type="button" id="bukaMobil" class="in wide" style="border:0;padding:4px 0;margin:0;text-align:left;font-weight:600;cursor:pointer">Pilih mobil atau motor… ▾</button><button type="button" id="gantiMobil" hidden>Ganti kendaraan</button><select id="unit" hidden><option value="">Pilih mobil…</option></select></div><label class="f">TANGGAL MULAI<input type="datetime-local" id="mulai"></label><label class="f">TANGGAL SELESAI<input type="datetime-local" id="akhir"></label><button class="btn">Pesan Sekarang</button></div><p id="err" role="alert"></p></form></section>
 <section class="gelap" id="armada"><div class="w"><h2>Armada untuk setiap kebutuhan</h2><div class="pil" id="kat"></div>
 <div class="panggung"><div class="foto" id="foto"></div><div class="bawah"><div><small id="jn"></small><h3 id="nm"></h3><span id="hg"></span></div><div><button class="bulat" id="kiri" aria-label="Sebelumnya">‹</button> <button class="bulat" id="kanan" aria-label="Berikutnya">›</button> <button class="bulat" id="lihat" type="button">Lihat Detail</button> <a class="btn" href="#pesan" id="pilih">Pesan Unit Ini</a></div></div></div><div class="ths" id="ths"></div></div></section>
 <section class="w" id="tentang"><div class="baris"><div><div style="letter-spacing:.3em;font-size:.75rem;font-weight:700;color:var(--blue)">TENTANG KAMI</div><h2 style="margin-top:10px">Teman perjalanan Anda di Bumi Intimung</h2><p>Di Malinau, perjalanan bisa berarti rapat di pusat kota, menjemput tamu di bandara, atau berangkat ke lokasi proyek dengan medan yang berat. Malinau Prestige hadir supaya setiap keperluan itu mendapat mobil atau motor yang sesuai.</p><p style="margin-top:12px;color:var(--mu)">Kami menyewakan mobil dan motor khusus di Malinau, sehingga urusan jemput, serah terima, dan bantuan di jalan ditangani dari dekat.</p></div><div class="timbul" id="tfoto"></div></div><div class="g"><div class="c"><h3>Jelas di awal</h3><p>Biaya, jadwal, dan tanggung jawab tertulis dalam surat perjanjian.</p></div><div class="c"><h3>Kendaraan diperiksa</h3><p>Kondisi mobil maupun motor dicek bersama saat diserahkan dan dikembalikan.</p></div><div class="c"><h3>Sesuai kebutuhan</h3><p>Mobil MPV, SUV, dan double cabin, serta motor matic.</p></div></div></section>
@@ -171,7 +171,12 @@ $("kiri").onclick=()=>{arah=-1;n--;gambar()};$("kanan").onclick=()=>{arah=1;n++;
 let x0=null;$("foto").ontouchstart=e=>x0=e.touches[0].clientX;$("foto").ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)$(d<0?"kanan":"kiri").click()};
 document.querySelectorAll('[name=jenis]').forEach(r=>r.onchange=()=>{atur();geser(["isian"],r.value=="Lepas kunci"?.25:-.25)});
 const KANTOR="Kantor rental, Malinau";
-function peta(){const j=$("jemput").value.trim();$("peta").href=/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)/.test(j)?j:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(j&&j!=KANTOR?j+" Malinau":"Malinau")}
+function peta(){const j=$("jemput").value.trim();$("peta").href=/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)/.test(j)?j:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(j&&j!=KANTOR?(/malinau/i.test(j)?j:j+" Malinau"):"Malinau")}
+$("lokasiSaya").onclick=()=>{const b=$("lokasiSaya"),info=$("lokasiInfo");if(!navigator.geolocation)return info.textContent="Perangkat ini tidak mendukung lokasi. Tempel tautan Google Maps saja.";
+b.disabled=true;info.textContent="Mencari lokasi Anda…";
+navigator.geolocation.getCurrentPosition(p=>{b.disabled=false;if($("jemput").readOnly)return;const c=p.coords;$("jemput").value=`https://www.google.com/maps?q=${c.latitude.toFixed(6)},${c.longitude.toFixed(6)}`;
+$("jemput").dispatchEvent(new Event("input",{bubbles:true}));info.textContent=`Lokasi terpasang (akurasi ±${Math.round(c.accuracy)} m). Ketuk "Cek di Maps" untuk memastikan titiknya.`},
+e=>{b.disabled=false;info.textContent=e.code==1?"Izin lokasi ditolak. Aktifkan izin lokasi di browser, atau tempel tautan Google Maps.":"Lokasi belum terbaca. Coba lagi, atau tempel tautan Google Maps."},{enableHighAccuracy:true,timeout:15000,maximumAge:0})};
 function atur(){const l=$("f").elements.jenis.value=="Lepas kunci",i=$("jemput");i.readOnly=l;if(l)i.value=KANTOR;else if(i.value==KANTOR)i.value="";$("wj").hidden=l;$("kantor").hidden=!l;peta()}
 $("jemput").oninput=peta;atur();
 function kecil(x,jadi){const im=new Image(),u=URL.createObjectURL(x);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,800/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);jadi(c.toDataURL("image/webp",.7))};im.src=u}
@@ -211,7 +216,7 @@ const bentrok=sisaUnit(v("unit"),v("mulai"),v("akhir"))<1;
 if(bentrok)return $("err").textContent="Mobil ini sudah dipesan pada jadwal tersebut.";
 if(!/^(08|628)\d{8,11}$/.test(v("hp")))return $("err").textContent="Nomor WhatsApp tidak valid. Contoh: 081234567890";
 const kode="MP-"+(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase(),hari=Math.ceil((new Date(v("akhir"))-new Date(v("mulai")))/864e5),biaya=rincian(v("unit"),v("mulai"),v("akhir"),document.querySelector("[name=jenis]:checked").value,v("jemput")),total=biaya.total;
-P.push({kode,nama:v("nama"),hp:v("hp"),unit:v("unit"),mulai:v("mulai"),akhir:v("akhir"),total,dp:biaya.dp,jenis:document.querySelector("[name=jenis]:checked").value,status:"Menunggu"});simpan("pesanan",P);admin();
+P.push({kode,nama:v("nama"),hp:v("hp"),unit:v("unit"),mulai:v("mulai"),akhir:v("akhir"),total,dp:biaya.dp,jemput:v("jemput"),jenis:document.querySelector("[name=jenis]:checked").value,status:"Menunggu"});simpan("pesanan",P);admin();
 $("err").textContent="";sukses(P[P.length-1])};
 function el(t,teks,c){const e=document.createElement(t);e.textContent=teks||"";if(c)e.className=c;return e}
 let tab="dash";const ST=["Menunggu","Dikonfirmasi","Jalan","Selesai","Batal"];
@@ -219,7 +224,8 @@ const hariIni=d=>new Date(Date.now()+d*864e5-new Date().getTimezoneOffset()*6e4)
 function kartu(p){const r=el("div","","c blk"),h=el("div","","alat"),sel=el("select","","in");ST.forEach(x=>sel.add(new Option(x)));sel.value=p.status;sel.onchange=()=>{p.status=sel.value;simpan("pesanan",P);admin()};
 h.append(el("b",p.kode),el("span",p.status,"lbl "+p.status),sel);
 if(p.hp){const w=el("a","WhatsApp pelanggan","btn");w.target="_blank";w.href=`https://wa.me/${p.hp.replace(/\D/g,"").replace(/^0/,"62")}?text=${encodeURIComponent(`Halo ${p.nama}, pesanan ${p.kode} (${p.unit}) berstatus: ${p.status}.`)}`;h.append(w)}
-r.append(h,el("p",`${p.nama} · ${p.hp||"-"} · ${p.unit} · ${tgl(p.mulai)} s.d. ${tgl(p.akhir)} · ${rp(p.total)}`));aksi(p,r);return r}
+r.append(h,el("p",`${p.nama} · ${p.hp||"-"} · ${p.unit} · ${tgl(p.mulai)} s.d. ${tgl(p.akhir)} · ${rp(p.total)}`));
+const titik=p.jemput||p.antar;if(titik&&titik!=KANTOR){const a=el("a","📍 Buka titik jemput/antar di Maps","titikMaps");a.target="_blank";a.rel="noopener";a.href=/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)/.test(titik)?titik:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(titik+" Malinau");r.append(el("p","Titik: "+titik),a)}aksi(p,r);return r}
 function isi(id,list,kosong){$(id).replaceChildren(...list);if(!list.length)$(id).append(el("p",kosong,"note"))}
 function admin(){
 document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!=tab);document.querySelectorAll("[data-t]").forEach(x=>x.className=x.dataset.t==tab?"on":"");
@@ -785,6 +791,7 @@ Bandara|Airport
 Pelabuhan|Port
 Alamat lain|Other address
 Cek di Maps|Check on Maps
+📍 Pakai lokasi saya sekarang|📍 Use my current location
 Nama Anda|Your name
 Tulis alamat atau tempel tautan Google Maps|Type an address or paste a Google Maps link
 Cari mobil, misalnya Avanza, SUV, atau 7 kursi|Search cars, e.g. Avanza, SUV or 7 seats
@@ -947,6 +954,28 @@ footer::after{content:"Designed & Developed by Rizky Dwi Maulana";display:block;
 #halTentang#halTentang .biru .k+.k p span::before{content:"✓";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#e6c36f;color:#06305f;display:grid;place-items:center;font:800 1rem sans-serif}</style>
 <script src="/config.js"></script>
 <script src="/cloud.js"></script>
+<style>
+/* tanggal di HP (iPhone) tidak boleh melewati layar */
+input[type=datetime-local],input[type=month]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:48px;line-height:1.4}
+input[type=datetime-local]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
+#tglArmada,#tglArmada label,#isian>.f,#sedia .alat>label{min-width:0;max-width:100%}
+/* titik jemput */
+#lokasiSaya{width:100%;min-height:48px;margin-top:8px;border:2px solid var(--blue);border-radius:12px;background:var(--card);color:var(--blue);font:700 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#lokasiSaya:disabled{opacity:.6}#jemput[readonly]~*,.cari:has(#jemput[readonly])~#lokasiSaya{display:none}#lokasiInfo{display:block;margin-top:6px}
+.titikMaps{display:inline-block;font-weight:700;color:var(--blue);padding:8px 0}
+/* admin */
+#tabK[hidden]{display:none}
+.isiadm{min-width:0}.isiadm>p.note{display:none}
+.isiadm [data-p]>h2{margin:0 0 4px}
+#admin .petunjuk{margin:0 0 16px}
+body.diadmin footer{display:none}
+#ring.g{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#pesanan:not(:has(>:not(.lain)))::after{content:"Belum ada pesanan di tab ini.";color:var(--mu)}
+@media(max-width:800px){#admin.adm aside{grid-template-columns:repeat(2,minmax(0,1fr))!important}#admin.adm aside button,#admin.adm aside a{white-space:normal;min-width:0;min-height:44px}#admin.adm aside a{grid-column:1/-1}}
+.isiadm .c{min-width:0;overflow-wrap:anywhere}
+.isiadm .alat{flex-wrap:wrap}
+@media(min-width:801px){.adm{align-items:start;padding-top:24px}.adm aside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto}.adm aside button,.adm aside a{white-space:nowrap;flex-shrink:0}.adm{grid-template-columns:220px minmax(0,1fr)}}
+</style>
 </body></html>
 
 <script type="text/app">
@@ -1009,9 +1038,11 @@ const u=t.nodeValue.replace(/Motor(,| ·) 2 kursi/g,"Motor$1 matic").replace(/\b
 (()=>{let J="Mobil";const isi=document.querySelector("#admin .isiadm"),bar=el("div");bar.id="tabK";
 ["Mobil","Motor"].forEach(v=>{const t=tbl([v,()=>{J=v;pisah()},""]);t.dataset.v=v;bar.append(t)});isi.prepend(bar);
 const nama=motor=>M.filter(m=>(m[1]=="Motor")==motor).map(m=>m[0]);
-function pisah(){const ini=nama(J=="Motor"),lain=nama(J!="Motor");
+function pisah(){const pakai=["cek","order","kal","arm"].includes(tab);bar.hidden=!pakai;
+if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),t=h&&(h.querySelector(":scope>.petunjuk")||h.querySelector(":scope>h2"));if(t&&t.nextElementSibling!=bar)t.after(bar)}
+const ini=nama(J=="Motor"),lain=pakai?nama(J!="Motor"):[];
 isi.querySelectorAll("#kelola>*,tr,#pesanan>*,#dekat>*,details .alat,li").forEach(e=>{const t=e.textContent+" "+[...e.querySelectorAll("input")].map(x=>x.value).join(" ");e.classList.toggle("lain",lain.some(n=>t.includes(n))&&!ini.some(n=>t.includes(n)))});
-bar.querySelectorAll("button").forEach(b=>b.className=b.dataset.v==J?"on":"");
+bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length,t=b.dataset.v+(tab=="order"&&j?` (${j} baru)`:"");if(b.textContent!=t)b.textContent=t});
 const k=$("bk");[...k.options].forEach(o=>o.hidden=o.disabled=(o.value=="Motor")!=(J=="Motor"));if(k.selectedOptions[0].disabled)k.value=J=="Motor"?"Motor":"MPV";
 $("bs").hidden=J=="Motor";if(J=="Motor")$("bs").value=2;else if($("bs").value=="2")$("bs").value=""}
 new MutationObserver(pisah).observe(isi,{childList:true,subtree:true});pisah()})();
@@ -1131,7 +1162,7 @@ else if(dulu){l.textContent="Titik jemput";atur()}dulu=d}
 const motor=p=>(M.find(m=>m[0]==p.unit)||[])[1]=="Motor";
 const wa=linkWA;linkWA=p=>{if(!motor(p))return wa(p);if(p.antar===undefined){p.antar=antar?$("jemput").value.trim():"";simpan("pesanan",P)}
 let u=wa(p).replace(encodeURIComponent("\nMobil: "),encodeURIComponent("\nMotor: "));return u+(p.antar?encodeURIComponent("\nMotor diantar ke: "+p.antar):"")};
-const k=kartu;kartu=p=>{const r=k(p);if(p.antar)r.append(el("p","Antar motor ke: "+p.antar));return r};admin()})();
+const k=kartu;kartu=p=>{const r=k(p);if(p.antar&&!p.jemput)r.append(el("p","Antar motor ke: "+p.antar));return r};admin()})();
 </script>
 <script type="text/app">
 /* GAMBAR CONTOH: hapus seluruh blok ini kalau foto asli sudah lengkap */
