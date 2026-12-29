@@ -829,13 +829,7 @@ Bukti transfer|Transfer proof
 Foto KTP (lepas kunci)|ID card photo (self-drive)
 Foto SIM (lepas kunci)|Licence photo (self-drive)
 Gagal menyimpan. Coba foto lain.|Could not save. Try another photo.
-Isi kode booking yang benar dulu.|Enter a valid booking code first.
-Rental Mobil & Motor|Car & Motorbike Rental
-Dengan Sopir|With Driver
-Antar Jemput Bandara|Airport Transfer
-Antar Jemput Pelabuhan|Harbour Transfer
-Wisata Malinau|Malinau Sightseeing
-Bantuan WhatsApp|WhatsApp Support`.split("\n").map(x=>x.split("|")).concat(Object.values(DESK)));
+Isi kode booking yang benar dulu.|Enter a valid booking code first.`.split("\n").map(x=>x.split("|")).concat(Object.values(DESK)));
 const POLA=[[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
 const ubahKata=s=>{const t=s.trim();if(!t)return s;let e=EN[t]||(baca("terjemah",{})||{})[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
 const simpanAttr=new WeakMap();
@@ -1244,39 +1238,12 @@ setInterval(jalan,4000);jalan()})();
 /* tombol silang di semua kotak yang muncul, supaya gampang ditutup */
 (()=>{const gaya=document.createElement("style");
 gaya.textContent='.xtutup{width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:700 1.1rem/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003;display:grid;place-items:center}'
-+'.xbar{position:sticky;top:-24px;z-index:6;display:flex;justify-content:flex-end;margin:-28px -28px 8px;padding:12px;background:var(--card);border-radius:18px 18px 0 0}'
-+'@media(max-width:640px){.xbar{margin:-16px -16px 8px}}#lapis .xbar~#saringK{top:40px!important;box-shadow:none!important}'
++'#lapis>.xtutup{position:fixed;z-index:30;top:calc(32px + env(safe-area-inset-top,0px));right:max(16px,calc(50vw - 348px))}#lapis .kertas{padding-top:64px}'
 +'dialog>.xtutup{position:absolute;top:8px;right:8px;z-index:30}dialog[open]{padding-top:56px!important}';
 document.head.append(gaya);
 const silang=aksi=>{const b=document.createElement("button");b.type="button";b.className="xtutup noprint";b.textContent="✕";b.setAttribute("aria-label","Tutup");b.onclick=e=>{e.stopPropagation();aksi()};return b};
 function pasang(){const lapis=document.getElementById("lapis");
-/* X punya baris sendiri supaya tidak menimpa isi; halaman detail (penuh) sudah punya tombol Kembali */
-const kertas=lapis.firstElementChild;
-if(kertas&&lapis.className!="penuh"&&!kertas.querySelector(":scope>.xbar")){const bar=document.createElement("div");bar.className="xbar noprint";bar.append(silang(()=>{lapis.hidden=true}));kertas.prepend(bar)}
+/* ditaruh di akhir kotak, karena kode lain memakai tombol pertama sebagai tombol Kembali */
+if(lapis.firstElementChild&&!lapis.querySelector(":scope>.xtutup"))lapis.append(silang(()=>{lapis.hidden=true}));
 document.querySelectorAll("dialog").forEach(d=>{if(!d.querySelector(":scope>.xtutup"))d.append(silang(()=>{if(d.dispatchEvent(new Event("cancel",{cancelable:true})))d.close()}))})}
 new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});pasang()})();
-
-//@@
-/* desain armada: judul besar di kiri foto, panah di deretan kendaraan, tab aktif di halaman detail */
-(()=>{const panggung=document.querySelector("#armada .panggung"),ths=$("ths");if(!panggung||!ths)return;
-const DS={Motor:"Motor matic yang irit dan praktis untuk keliling kota.",MPV:"MPV tiga baris yang nyaman untuk keluarga dan perjalanan dinas.",SUV:"SUV tangguh dan lega untuk tamu penting dan perjalanan jauh.","4x4":"Penggerak 4x4 untuk lokasi proyek dan medan berat."};
-const sorot=el("div","","sorot"),lbl=el("span","","lbl"),judul=el("h3"),ket=el("p");sorot.append(lbl,judul,ket);panggung.prepend(sorot);
-let lalu="";
-const isi=()=>{const m=M.find(m=>m[0]==$("nm").textContent);if(!m||m[0]==lalu)return;lalu=m[0];lbl.textContent=m[1];judul.textContent=m[0];ket.textContent=DS[m[1]]||DS.MPV};
-new MutationObserver(isi).observe($("nm"),{childList:true,characterData:true,subtree:true});isi();
-const deret=el("div","","deret");ths.before(deret);
-const panah=(teks,kelas,arahnya,nama)=>{const b=el("button",teks,"bulat "+kelas);b.type="button";b.setAttribute("aria-label",nama);b.onclick=()=>ths.scrollBy({left:arahnya*ths.clientWidth*.8,behavior:"smooth"});return b};
-deret.append(panah("‹","mundur",-1,"Geser daftar ke kiri"),ths,panah("›","maju",1,"Geser daftar ke kanan"));
-$("lapis").addEventListener("click",e=>{const b=e.target.closest(".db>.alat button");if(b)[...b.parentNode.children].forEach(x=>x.className=x==b?"btn":"in")});
-new MutationObserver(()=>{const b=$("lapis").querySelector(".db>.alat:first-of-type button");if(b&&!b.parentNode.querySelector(".btn"))b.className="btn"}).observe($("lapis"),{childList:true})})();
-
-//@@
-/* tinggi tengah foto, dipakai CSS untuk menaruh panah di HP */
-(()=>{const p=document.querySelector("#armada .panggung"),f=$("foto");if(!p||!f||!window.ResizeObserver)return;
-const ukur=()=>p.style.setProperty("--tengah-foto",f.offsetTop+f.offsetHeight/2+"px"),o=new ResizeObserver(ukur);o.observe(p);o.observe(f);ukur()})();
-
-//@@
-/* deretan kartu ringkas di bagian Layanan */
-(()=>{const s=$("layanan");if(!s)return;const d=el("div","","kartulayanan");[["pesan", "Rental Mobil & Motor", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2016v-4l2-5h12l2%205v4zM4%2012h16M7%2016v2M17%2016v2%27/%3E%3C/svg%3E\")"], ["layanan", "Dengan Sopir", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M4%2021c0-4%204-7%208-7s8%203%208%207%27/%3E%3C/svg%3E\")"], ["antar", "Antar Jemput Bandara", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%203%203%2010.500l7%203%203%207z%27/%3E%3C/svg%3E\")"], ["antar", "Antar Jemput Pelabuhan", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2015h18l-2.500%205h-13zM7%2015V9h10v6M12%209V4%27/%3E%3C/svg%3E\")"], ["wisata", "Wisata Malinau", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%278%27%20width%3D%2718%27%20height%3D%2712%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M9%208V5h6v3%27/%3E%3C/svg%3E\")"], ["wa", "Bantuan WhatsApp", "url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230b62b8%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2020l1.3-4A8.5%208.5%200%201%201%208%2018.700z%27/%3E%3Cpath%20d%3D%27M9%209c0%203%203%206%206%206%27/%3E%3C/svg%3E\")"]].forEach(([t,teks,gbrIkon])=>{const a=el("a"),i=el("i"),b=el("span",teks);i.style.backgroundImage=gbrIkon;i.setAttribute("aria-hidden","true");
-if(t=="wa"){a.href="https://wa.me/"+WA;a.target="_blank";a.rel="noopener"}else a.href="#"+t;a.append(i,b);d.append(a)});
-s.querySelector("h2").after(d)})();
