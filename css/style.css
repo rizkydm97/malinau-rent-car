@@ -460,3 +460,32 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 .db>.alat:last-child .lbl.Menunggu{background:#fff1d6;color:#8a5a00;padding:8px 16px}
 .db>.alat:last-child .lbl::before{content:"● "}
 #armada #daftar{margin-top:18px}
+/* tanda sudah dipilih */
+#isian>.f.sudah:has(#bukaMobil){border:2px solid #1f9d57;border-radius:14px;padding:10px;background:#1f9d5712}
+.f.sudah #bukaMobil::before{content:"✓ "}
+.f.sudah::after{content:"✓ Sudah dipilih";display:block;margin-top:6px;color:#1f9d57;font:700 .8rem "Plus Jakarta Sans",sans-serif}
+#isian>.f.sudah:not(:has(#bukaMobil)){border-color:#1f9d57;box-shadow:0 0 0 1px #1f9d57}
+.c.dipilih{outline:3px solid #1f9d57}
+/* pemilih tanggal */
+.tombol-tgl{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:2px solid var(--blue);border-radius:12px;background:transparent;color:inherit;font:600 .95rem "Plus Jakarta Sans",sans-serif;text-align:left;cursor:pointer}
+.tombol-tgl.terisi{border-color:#1f9d57}
+.pilih-tgl{width:min(360px,94vw);border:0;border-radius:18px;padding:16px;background:var(--card);color:var(--tx);font-family:"Plus Jakarta Sans",sans-serif}
+.pilih-tgl::backdrop{background:#000a}
+.pilih-tgl h3{margin:0 0 8px}
+.pilih-tgl .nav{display:flex;justify-content:space-between;align-items:center}
+.pilih-tgl .nav button{width:44px;height:40px}
+.pilih-tgl .hari{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0;text-align:center}
+.pilih-tgl .hari button{min-width:0;width:100%;margin:0;padding:0;height:40px;border:0;border-radius:8px;background:#0b72c91a;color:inherit;cursor:pointer}
+.pilih-tgl .hari button.on{background:var(--blue);color:#fff;font-weight:700}
+.pilih-tgl .hari button:disabled{background:none;opacity:.25;cursor:default}
+.pilih-tgl .jam{display:flex;gap:8px;align-items:center}
+.pilih-tgl select{flex:1;min-height:44px}
+.pilih-tgl .catatan{font-size:.82rem;margin:8px 0}
+.pilih-tgl .aksi{display:flex;gap:8px}
+.pilih-tgl .aksi button{flex:1;min-height:46px}
+/* kotak kode booking */
+.kertas h1.kodebesar{overflow-wrap:anywhere;font-size:clamp(1.1rem,5.4vw,2rem);margin:6px 0}
+.kartukode{display:block;width:100%;height:auto;border-radius:12px;margin:10px 0}
+.ingat{border:2px solid #d9a521;border-radius:12px;padding:12px;margin:10px 0;font-weight:700}
+.kertas>.wakirim{display:block;text-align:center;margin:12px 0;background:#128c4a}
+.kertas>.wakirim.kunci{opacity:.4;pointer-events:none}
