@@ -607,3 +607,39 @@ main #antar::before{background-image:linear-gradient(90deg,#edf5ff calc(100% - m
 #tabH{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#0b72c91a;font-weight:700}
 #admin .btn,#admin .in{min-height:44px}
 @media(max-width:800px){#admin.adm aside .grup{display:none}#admin.adm aside{gap:4px;padding:6px;grid-template-columns:repeat(4,1fr)}#admin.adm aside button,#admin.adm aside a{padding:8px 2px;font-size:.75rem}#ring h3{font-size:1.4rem}}
+
+/* antar jemput: foto tidak ditarik, tepi bawah memudar */
+main #antar::before{background-image:linear-gradient(transparent 70%,#f3f8ff),linear-gradient(90deg,#edf5ff calc(100% - min(68vw,1200px)),#edf5ff00 calc(100% - min(68vw,1200px) + 220px)),url(/assets/latar-antar2.webp),linear-gradient(#eaf4ff,#f8fbff);background-position:center,center,right top,center;background-size:auto,auto,min(68vw,1200px) auto,auto;background-repeat:no-repeat}
+@media(max-width:700px){main #antar::before{background:url(/assets/latar-antar2.webp) right top/100% auto no-repeat,#eef6ff}}
+/* galeri wisata sesuai contoh */
+main #wisata{padding-bottom:130px}
+main #wisata::before,main #wisata::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+main #wisata::before{top:0;right:calc(50% - 50vw);width:min(70vw,1100px);aspect-ratio:1172/470;background:url(/assets/galeri-jembatan.webp) center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+main #wisata::after{bottom:0;left:calc(50% - 50vw);width:100vw;height:130px;background:url(/assets/galeri-ombak.webp) center bottom/100% 100% no-repeat}
+main #wisata>p.sub{margin-bottom:34px}main #wisata>p.sub::after{content:"";display:block;width:72px;height:5px;margin-top:16px;background:#0b63d1}
+#wisata .gal{grid-template-columns:1.7fr 1fr 1fr;grid-auto-rows:230px;gap:18px}
+#wisata .gal figure{position:relative;grid-area:auto;border:4px solid #fff;box-shadow:0 8px 24px #0b4a9a26;background-position:center}
+#wisata .gal figure:first-child{grid-row:span 2}
+#wisata .gal figcaption{position:relative;padding:40px 60px 14px 46px;background:linear-gradient(transparent,#06152fe6)}
+#wisata .gal figcaption::before{content:"";position:absolute;left:14px;bottom:24px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' fill-rule='evenodd' d='M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z'/%3E%3C/svg%3E") center/contain no-repeat}
+#wisata .gal figure::after{content:"→";position:absolute;right:14px;bottom:18px;width:36px;height:36px;box-sizing:border-box;border:2px solid #fffc;border-radius:50%;display:grid;place-items:center}
+@media(max-width:800px){#wisata .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px}#wisata .gal figure:first-child{grid-row:auto;grid-column:1/-1}main #wisata::before{width:100vw;opacity:.5}}
+@media(max-width:480px){#wisata .gal{grid-template-columns:1fr;grid-auto-rows:190px}}
+/* popup foto */
+#foto2{width:min(1040px,calc(100% - 24px),calc(150dvh - 180px));max-height:96dvh;box-sizing:border-box;padding:18px 18px 22px;border:0;border-radius:20px;background:#fff url(/assets/galeri-ombak.webp) center bottom/100% 34px no-repeat;color:#0d2250}
+#foto2::backdrop{background:#0a1d42b3}
+#foto2 .bingkai{position:relative}#foto2 .gbr{aspect-ratio:16/9;border-radius:14px;background:#e8f1fc center/cover}
+#foto2 button{cursor:pointer;border:0}
+#foto2 .x{display:block;margin:-8px -8px 6px auto;width:44px;height:44px;border-radius:50%;background:#fff;color:#0d2250;font-size:1.8rem;box-shadow:0 4px 14px #0003}
+#foto2 .nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;background:#0d2f6e;color:#fff;font-size:2rem;line-height:1}
+#foto2 .kiri{left:10px}#foto2 .kanan{right:10px}
+#foto2 .bawah2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 10px 14px}
+#foto2 .bawah2>div{position:relative;flex:1;padding-left:48px;border-right:1px solid #d9e6f7}
+#foto2 .bawah2>div::before{content:"";position:absolute;left:4px;top:8px;width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230b6fd6' fill-rule='evenodd' d='M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z'/%3E%3C/svg%3E") center/contain no-repeat}
+#foto2 h3{margin:0;font-family:"Source Serif 4",Georgia,serif}#foto2 p{margin:2px 0 0;color:#3d4f73}
+#foto2 .bawah2 .btn{border-radius:40px;background:#0b6fd6;color:#fff;padding:12px 28px}
+main #wisata::before{aspect-ratio:1172/310;width:min(62vw,940px)}
+#foto2{padding-bottom:40px}#foto2 .bawah2{padding-bottom:0}
+@media(max-width:800px){main #wisata::before{width:100vw}}
+#foto2>.xtutup,#tanyaWA>.xtutup{display:none!important}
+#foto2{padding:18px 18px 52px}#foto2 .x{position:absolute;top:6px;right:6px;margin:0;z-index:2}

@@ -770,7 +770,7 @@ Kota Malinau|Malinau Town
 KTP asli dan SIM yang masih berlaku: SIM A untuk mobil, SIM C untuk motor. Syarat tambahan dikonfirmasi admin.|Original ID card and a valid licence: SIM A for cars, SIM C for motorbikes. Any extra requirements are confirmed by admin.
 Bisa ditanyakan lewat WhatsApp untuk penawaran harga.|Ask us on WhatsApp for a quote.
 Cara bayar dan uang muka dikonfirmasi admin.|Payment method and deposit are confirmed by admin.
-Persyaratan masih contoh dan perlu disesuaikan dengan aturan rental.|These requirements are examples and need to match the rental rules.
+Ada pertanyaan soal persyaratan? Hubungi admin lewat WhatsApp sebelum memesan.|Questions about the requirements? Contact our admin on WhatsApp before booking.
 Masukkan kode booking (diawali MP-) untuk melihat status, jadwal, dan perkiraan biaya.|Enter your booking code (starts with MP-) to see status, schedule and estimated cost.
 Contoh tampilan: nama, armada, dan harga belum final.|Sample page: names, fleet and prices are not final.
 Kode tidak ditemukan. Periksa kembali kode booking Anda.|Code not found. Please check your booking code.
@@ -1520,3 +1520,13 @@ const siap=()=>[...ring.children].forEach(c=>{c.tabIndex=0;c.setAttribute("role"
 ring.addEventListener("click",e=>{const i=[...ring.children].findIndex(c=>c.contains(e.target));if(i>=0)ke(...tuju[i])});
 ring.addEventListener("keydown",e=>{if(e.key=="Enter")e.target.click()});
 new MutationObserver(siap).observe(ring,{childList:true});siap()})();
+
+/* popup galeri wisata sesuai contoh desain */
+(()=>{const d=document.createElement("dialog");d.id="foto2";
+d.innerHTML='<button type="button" class="x" aria-label="Tutup">×</button><div class="bingkai"><div class="gbr" role="img"></div><button type="button" class="nav kiri" aria-label="Foto sebelumnya">‹</button><button type="button" class="nav kanan" aria-label="Foto berikutnya">›</button></div><div class="bawah2"><div><h3></h3><p></p></div><button type="button" class="btn">Tutup ×</button></div>';
+document.body.append(d);let i=0;const semua=()=>[...document.querySelectorAll(".gal figure")],q=s=>d.querySelector(s);
+const tampil=n=>{const l=semua();i=(n+l.length)%l.length;const f=l[i];q(".gbr").style.backgroundImage=f.style.backgroundImage;q(".gbr").setAttribute("aria-label",f.querySelector("b").textContent);q("h3").textContent=f.querySelector("b").textContent;q("p").textContent=f.querySelector("span").textContent};
+const buka=e=>{const f=e.target.closest(".gal figure");if(!f||f.querySelector("[contenteditable]")||(e.type=="keydown"&&e.key!="Enter"&&e.key!=" "))return;e.preventDefault();e.stopPropagation();tampil(semua().indexOf(f));d.showModal()};
+document.addEventListener("click",buka,true);document.addEventListener("keydown",buka,true);
+q(".kiri").onclick=()=>tampil(i-1);q(".kanan").onclick=()=>tampil(i+1);q(".x").onclick=q(".bawah2 .btn").onclick=()=>d.close();
+d.onclick=e=>{if(e.target==d)d.close()};d.onkeydown=e=>{if(e.key=="ArrowLeft")tampil(i-1);if(e.key=="ArrowRight")tampil(i+1)}})();
