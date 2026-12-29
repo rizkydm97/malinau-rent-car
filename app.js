@@ -758,18 +758,30 @@ e=>{saya.disabled=false;info.textContent=e.code==1?"Izin lokasi ditolak. Aktifka
 info.setAttribute("role","status");info.style.cssText="display:block;margin-bottom:8px";
 aksi.append(saya,pakai,tbl(["Batal",tutupPeta,"in"]));const cari=el("div","","petaCari"),kata=el("input","","in"),hasilCari=el("div","","petaHasil");
 kata.type="search";kata.placeholder="Cari bandara, hotel, jalan…";kata.enterKeyHint="search";kata.setAttribute("aria-label","Cari tempat");
-const cariTempat=async()=>{const q=kata.value.trim();if(!q||tombolCari.disabled)return;tombolCari.disabled=true;hasilCari.replaceChildren();info.textContent="Mencari…";
-try{const minta=async b=>{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&countrycodes=id&accept-language=id&viewbox=116,4,117.3,3&bounded="+b+"&q="+encodeURIComponent(q));if(!r.ok)throw 0;return r.json()};
-let h=await minta(1);if(!h.length){await new Promise(ok=>setTimeout(ok,1100));h=await minta(0)}
-if(!d.isConnected)return;info.textContent=h.length?"Pilih salah satu hasil.":"Tidak ketemu. Coba kata lain atau ketuk peta.";
-hasilCari.append(...h.map(x=>tbl([x.display_name,()=>{const t=L.latLng(+x.lat,+x.lon);taruh(t);peta.setView(t,17);hasilCari.replaceChildren();info.textContent="Geser pin kalau kurang pas."},"in"])))}
-catch(e){info.textContent="Pencarian gagal. Periksa internet, lalu coba lagi."}tombolCari.disabled=false};
+/* saran saat mengetik (Photon), dan semua tempat sejenis untuk kata kategori (Overpass) */
+const PUSAT=[3.5806,116.6394],titikCari=L.layerGroup(),JENIS={cafe:'amenity=cafe',kafe:'amenity=cafe',"warung kopi":'amenity=cafe',restoran:'amenity~"restaurant|fast_food"',"rumah makan":'amenity~"restaurant|fast_food"',hotel:'tourism~"hotel|guest_house"',penginapan:'tourism~"hotel|guest_house"',atm:'amenity=atm',bank:'amenity=bank',spbu:'amenity=fuel',"rumah sakit":'amenity=hospital',apotek:'amenity=pharmacy',masjid:'amenity=place_of_worship][religion=muslim',gereja:'amenity=place_of_worship][religion=christian'};
+let urut=0,tunda;
+const pergi=(lat,lon)=>{const t=L.latLng(lat,lon);taruh(t);peta.setView(t,17);hasilCari.replaceChildren();info.textContent="Geser pin kalau kurang pas."};
+const daftar=h=>hasilCari.replaceChildren(...h.map(x=>tbl([x.nama,()=>pergi(x.lat,x.lon),"in"])));
+const photon=async q=>{const r=await fetch(`https://photon.komoot.io/api/?limit=6&lat=${PUSAT[0]}&lon=${PUSAT[1]}&bbox=115.3,2,117.6,4.3&q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;
+return (await r.json()).features.map(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates;return{lat,lon,nama:[p.name||p.street,p.name&&p.street,p.district,p.city||p.county].filter(Boolean).join(", ")}}).filter(x=>x.nama)};
+const sejenis=async j=>{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:new URLSearchParams({data:`[out:json][timeout:20];nwr[${j}](around:15000,${PUSAT});out center 40;`})});if(!r.ok)throw 0;
+return (await r.json()).elements.map(e=>({lat:e.lat??e.center.lat,lon:e.lon??e.center.lon,nama:(e.tags&&e.tags.name)||"Tanpa nama"}))};
+const jalankan=async lengkap=>{clearTimeout(tunda);const q=kata.value.trim(),no=++urut,j=lengkap&&Object.hasOwn(JENIS,q.toLowerCase())&&JENIS[q.toLowerCase()];
+titikCari.clearLayers();if(q.length<3){hasilCari.replaceChildren();return}info.textContent="Mencari…";
+try{const h=await(j?sejenis(j):photon(q));if(no!=urut||!d.isConnected)return;daftar(h);
+info.textContent=h.length?(j?`${h.length} tempat ditemukan. Ketuk titik biru atau pilih dari daftar.`:"Pilih salah satu hasil."):"Belum ada di peta gratis ini. Coba kata lain atau ketuk peta.";
+if(j&&h.length){titikCari.addTo(peta);h.forEach(x=>L.circleMarker([x.lat,x.lon],{radius:9,color:"#fff",weight:2,fillColor:"#0b74c9",fillOpacity:1,bubblingMouseEvents:false}).bindTooltip(document.createTextNode(x.nama).textContent.replace(/[<>&]/g,"")).on("click",()=>pergi(x.lat,x.lon)).addTo(titikCari));peta.fitBounds(h.map(x=>[x.lat,x.lon]),{maxZoom:16,padding:[30,30]})}}
+catch(e){if(no==urut)info.textContent="Pencarian gagal. Periksa internet, lalu coba lagi."}};
+const cariTempat=()=>jalankan(true);
+kata.oninput=()=>{clearTimeout(tunda);urut++;tunda=setTimeout(()=>jalankan(false),450)};
 const tombolCari=tbl(["Cari",cariTempat]);kata.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();cariTempat()}};cari.append(kata,tombolCari);
 d.append(el("strong","Cari tempat atau ketuk peta"),cari,hasilCari,area,info,aksi);d.oncancel=e=>{e.preventDefault();tutupPeta()};document.body.append(d);d.showModal();
 peta=L.map(area).setView(ada?[+ada[1],+ada[2]]:[3.5806,116.6394],ada?17:14);
 const jalan=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(peta);
 const satelit=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:17,attribution:"Citra © Esri, Maxar, Earthstar Geographics"});
-L.control.layers({"Peta":jalan,"Satelit":satelit},null,{collapsed:false}).addTo(peta);
+const esri=n=>L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Reference/${n}/MapServer/tile/{z}/{y}/{x}`,{maxZoom:19,maxNativeZoom:17});
+L.control.layers({"Peta":jalan,"Satelit":L.layerGroup([satelit,esri("World_Transportation"),esri("World_Boundaries_and_Places")])},null,{collapsed:false}).addTo(peta);
 const taruh=p=>{titik=p;pakai.disabled=false;if(pin)return pin.setLatLng(p);
 pin=L.marker(p,{draggable:true,icon:L.divIcon({className:"pinTitik",html:"📍",iconSize:[36,36],iconAnchor:[18,34]})}).addTo(peta);pin.on("dragend",()=>titik=pin.getLatLng().wrap())};
 if(ada)taruh(L.latLng(+ada[1],+ada[2]));peta.on("click",e=>taruh(e.latlng.wrap()))};
@@ -924,9 +936,22 @@ dua(hapus);
 addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 //@@
 (()=>{const hal=$("halTentang"),main=document.querySelector("main"),h=document.querySelector("header.hero");let aktif=false;
-function lihat(){const c=location.hash=="#tentang";if(!c&&!aktif){hal.hidden=true;return}aktif=c;
-if(c){[...main.children].forEach(x=>x.hidden=x!=hal);h.hidden=true;try{const v=localStorage.getItem("fotoLatar");if(v)hal.style.setProperty("--foto",`url("${v}")`)}catch(e){}$("waTentang").href="https://wa.me/"+WA;scrollTo(0,0)}
-else{hal.hidden=true;const cek=location.hash=="#cek",adm=location.hash=="#admin";[...main.children].forEach(x=>{if(x!=hal&&x.tagName=="SECTION")x.hidden=cek?x.id!="cek":x.id=="cek"});h.hidden=cek||adm;const t=!cek&&!adm&&$(location.hash.slice(1));t&&t.scrollIntoView()}}
+/* menu yang dibuka sebagai halaman sendiri: [judul, kalimat pembuka] */
+const HAL={
+layanan:["Pilih cara berkendara yang pas","Dengan sopir atau lepas kunci, untuk urusan dinas, keluarga, maupun proyek di Malinau."],
+antar:["Dijemput begitu Anda tiba","Kami antar jemput dari bandara, pelabuhan, atau alamat Anda. Tarif dikonfirmasi admin."],
+wisata:["Jelajahi Bumi Intimung","Lihat tempat menarik di Malinau, lalu berangkat dengan kendaraan yang sesuai."],
+faq:["Ada yang ingin ditanyakan?","Jawaban singkat soal syarat dan cara sewa. Kalau belum terjawab, chat kami lewat WhatsApp."]};
+const spanduk=document.createElement("div");spanduk.id="spanduk";spanduk.hidden=true;
+spanduk.innerHTML='<div class="w"><p><a href="#beranda">Beranda</a></p><h1></h1><p></p></div>';main.prepend(spanduk);
+const foto=()=>{try{const v=localStorage.getItem("fotoLatar")||(JSON.parse(localStorage.getItem("posterVideo"))||{}).g;return v?`url("${v}")`:"none"}catch(e){return "none"}};
+function lihat(){const id=location.hash.slice(1),c=id=="tentang",isi=Object.hasOwn(HAL,id)?HAL[id]:null;
+if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi;
+if(aktif){[...main.children].forEach(x=>x.hidden=!(c?x==hal:x==spanduk||x.id==id));h.hidden=true;
+if(c){hal.style.setProperty("--foto",foto());$("waTentang").href="https://wa.me/"+WA}
+else{spanduk.style.setProperty("--foto",foto());spanduk.querySelector("h1").textContent=isi[0];spanduk.querySelector("h1+p").textContent=isi[1]}
+scrollTo(0,0)}
+else{hal.hidden=true;const cek=id=="cek",adm=id=="admin";[...main.children].forEach(x=>{if(x!=hal&&x.tagName=="SECTION")x.hidden=cek?x.id!="cek":x.id=="cek"});h.hidden=cek||adm;const t=!cek&&!adm&&id&&$(id);t&&t.scrollIntoView()}}
 addEventListener("hashchange",lihat);lihat()})();
 //@@
 (()=>{const d=$("produk");d.querySelector("summary").addEventListener("click",e=>e.stopPropagation());
