@@ -969,6 +969,9 @@ footer::after{content:"Designed & Developed by Rizky Dwi Maulana";display:block;
 .terbang{position:fixed;z-index:30;margin:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 22px #0007)}.dh .pijak.mbl .thumb{box-sizing:border-box;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:0 8% 5%}
 .dh .pijak.mbl .thumb img{object-position:50% 100%}
 .dh .pijak.mbl::after{left:0;right:0;height:28%}
+.dh .pijak.geser{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.dh .pijak.geser:active{cursor:grabbing}
+.dh .pijak.geser img{pointer-events:none;-webkit-user-drag:none}
+.petunjukGeser{position:absolute;left:0;right:0;bottom:-26px;text-align:center;color:#a9bdd6;transition:opacity .3s}
 .dh .remah .btn.kbl{display:inline-block;width:auto;margin:0;flex:none}
 </style>
 <script type="text/app">
@@ -1001,11 +1004,25 @@ const k=dari.width/ke.width,dx=dari.left+dari.width/2-(ke.left+ke.width/2),dy=da
 document.body.append(g);
 g.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:`translate(${dx/2}px,${dy/2-60}px) scale(${(k+1)/2*1.05}) rotate(${balik?3:-3}deg)`,offset:.5},{transform:"none"}],
 {duration:balik?520:680,easing:"cubic-bezier(.22,.85,.3,1)",fill:"forwards"}).onfinish=()=>{selesai();g.remove()}}
+/* geser kanan-kiri: 4 foto luar atau lebih = putar keliling, kurang dari itu = miring halus seperti 3D */
+function bisaGeser(m,kotak){const area=kotak.parentElement,luar=[...(m[5]?[m[5]]:[]),...(m[7]||[]).filter(g=>g.t=="Luar").map(g=>g.src)],keliling=luar.length>=4;
+area.classList.add("geser");const petunjuk=el("small",document.documentElement.lang=="en"?"‹ Drag to rotate ›":"‹ Geser untuk memutar ›","petunjukGeser");area.append(petunjuk);
+const bingkai=keliling?luar.map(src=>{const g=new Image();g.src=src;return g}):[];
+let x0=null,a0=0,sudut=0,n0=0,n=0,anim=null;
+const pasang=a=>{sudut=a;kotak.style.transform=a?`perspective(900px) rotateY(${a}deg)`:""};
+const tampil=i=>{n=((i%luar.length)+luar.length)%luar.length;const g=bingkai[n],img=kotak.querySelector("img");if(img&&g.complete&&g.naturalWidth)img.src=m[1]=="Motor"?g.src:pangkas(g).src};
+area.onpointerdown=e=>{if(e.button)return;if(anim)anim.cancel();x0=e.clientX;a0=sudut;n0=n;kotak.style.transition="";area.setPointerCapture(e.pointerId)};
+area.onpointermove=e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>8)petunjuk.style.opacity=0;
+if(keliling)tampil(n0-Math.round(d/45));else pasang(Math.max(-24,Math.min(24,a0+d/6)))};
+area.onpointerup=area.onpointercancel=()=>{if(x0===null)return;x0=null;if(!keliling){kotak.style.transition="transform .6s cubic-bezier(.22,.85,.3,1)";pasang(0)}};
+/* goyang pelan sekali sebagai tanda bisa digeser */
+if(!keliling&&!diam.matches)anim=kotak.animate([0,-14,11,0].map(a=>({transform:`perspective(900px) rotateY(${a}deg)`})),{duration:1500,delay:750,easing:"ease-in-out"})}
 const lama=detail;detail=(m,asal)=>{const img=$("foto").querySelector("img"),ada=img&&img.alt==m[0]&&img.complete&&img.naturalWidth,r=ada&&img.getBoundingClientRect(),dari=ada&&diBeranda(img),p=ada&&pangkas(img);
 lama(m,asal);
 const kotak=$("lapis").querySelector(".thumb");
 if(m[1]!="Motor"){kotak.parentElement.classList.add("mbl");const ganti=g=>{if(g&&g.complete&&g.naturalWidth){const q=pangkas(g);if(q.src!=g.getAttribute("src"))g.src=q.src}};
 kotak.addEventListener("load",e=>ganti(e.target),true);ganti(kotak.querySelector("img"))}
+bisaGeser(m,kotak);
 if(asal||diam.matches||!r||!r.width||r.bottom<0||r.top>innerHeight)return;
 const bentuk=m[1]=="Motor"?{src:img.src,w:img.naturalWidth,h:img.naturalHeight}:p;
 const asli=m[1]=="Motor"?muat(r,img.naturalWidth,img.naturalHeight):dari;
