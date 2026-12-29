@@ -1,3 +1,6 @@
+/* pesan WhatsApp admin ke pelanggan, mengikuti tahap pesanan */
+function pesanPelanggan(p){const awal=`Halo ${p.nama}, ini admin Malinau Prestige. Pesanan ${p.kode} (${p.unit}) `,w=x=>x.replace("T"," ");
+return awal+({Menunggu:`sudah kami terima. Jadwal ${w(p.mulai)} sampai ${w(p.akhir)}. Mohon konfirmasi dan kirim uang muka.`,Dikonfirmasi:`sedang diproses. Kendaraan disiapkan untuk ${w(p.mulai)}. Mohon siapkan KTP${p.jenis=="Dengan sopir"?"":" dan SIM"}.`,Jalan:`sedang disewa. Batas pengembalian ${w(p.akhir)}.`,Selesai:`sudah selesai, kendaraan sudah kami terima. Terima kasih!`,Batal:`dibatalkan. Silakan hubungi kami jika ingin memesan lagi.`}[p.status]||"")}
 try{const x=localStorage.getItem("isi");if(x)localStorage.setItem("isi",x.replaceAll('"SIM A yang masih berlaku"','"SIM A (mobil) atau SIM C (motor)"'))}catch(e){}
 //@@
 let WA="6280000000000";
@@ -1227,7 +1230,7 @@ for(const [kunci,judul,L,T,tipe] of [["og","Foto saat link dibagikan (mendatar, 
 const label=document.createElement("label"),masuk=document.createElement("input"),lihat=document.createElement("img"),info=document.createElement("small"),hapus=document.createElement("button");
 label.textContent=judul;label.style.cssText="display:block;margin-top:14px";masuk.type="file";masuk.accept="image/*";masuk.className="in";label.append(document.createElement("br"),masuk);
 lihat.alt="Pratinjau "+judul;lihat.style.cssText="display:block;margin:8px 0;max-width:"+(kunci=="og"?"320px":"64px");
-const tampil=()=>{const v=localStorage.getItem(kunci);lihat.hidden=kunci=="logo"&&!v;lihat.src=v||(kunci=="og"?"/assets/og.jpg":"/assets/ikon.png");if(kunci=="logo")setTimeout(pasangLogo)};let L2,T2;
+const tampil=()=>{const v=localStorage.getItem(kunci);lihat.hidden=kunci=="logo"&&!v;lihat.src=v||(kunci=="og"?"/assets/og.jpg":"/assets/ikon.png");if(kunci=="logo")setTimeout(()=>window.pasangLogo&&pasangLogo())};let L2,T2;
 hapus.type="button";hapus.className="btn";hapus.textContent="Pakai gambar bawaan";hapus.onclick=()=>{localStorage.removeItem(kunci);tampil();info.textContent=" Kembali ke bawaan."};
 masuk.onchange=()=>{const f=masuk.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
 im.onload=()=>{const c=document.createElement("canvas");if(kunci=="logo"){const k=Math.min(1,L/im.width,T/im.height);L2=Math.round(im.width*k);T2=Math.round(im.height*k)}else{L2=L;T2=T}c.width=L2;c.height=T2;const g=c.getContext("2d");
@@ -1482,9 +1485,6 @@ const asli=admin;admin=()=>{asli();tanda()};
 adm.querySelector("aside").addEventListener("click",()=>setTimeout(tanda));addEventListener("hashchange",()=>setTimeout(admin));
 admin()})();
 
-/* pesan WhatsApp admin ke pelanggan, mengikuti tahap pesanan */
-function pesanPelanggan(p){const awal=`Halo ${p.nama}, ini admin Malinau Prestige. Pesanan ${p.kode} (${p.unit}) `,w=x=>x.replace("T"," ");
-return awal+({Menunggu:`sudah kami terima. Jadwal ${w(p.mulai)} sampai ${w(p.akhir)}. Mohon konfirmasi dan kirim uang muka.`,Dikonfirmasi:`sedang diproses. Kendaraan disiapkan untuk ${w(p.mulai)}. Mohon siapkan KTP${p.jenis=="Dengan sopir"?"":" dan SIM"}.`,Jalan:`sedang disewa. Batas pengembalian ${w(p.akhir)}.`,Selesai:`sudah selesai, kendaraan sudah kami terima. Terima kasih!`,Batal:`dibatalkan. Silakan hubungi kami jika ingin memesan lagi.`}[p.status]||"")}
 /* chat admin: pelanggan pilih kebutuhan, pesan tersusun otomatis */
 (()=>{const BUTUH=[["Mobil dengan sopir","saya ingin sewa mobil dengan sopir.","Alamat jemput dan tujuan"],["Mobil lepas kunci","saya ingin sewa mobil lepas kunci.","Mobil yang diinginkan"],["Sewa motor","saya ingin sewa motor.","Ambil di kantor atau diantar ke mana"],["Antar jemput","saya butuh layanan antar jemput.","Lokasi jemput dan tujuan"],["Tanya pesanan","saya ingin menanyakan pesanan saya.","Kode booking (MP-...)"],["Bulanan atau proyek","saya ingin menanyakan sewa bulanan atau proyek.","Jumlah unit dan lama sewa"]];
 const d=document.createElement("dialog");d.id="tanyaWA";
@@ -1530,3 +1530,22 @@ const buka=e=>{const f=e.target.closest(".gal figure");if(!f||f.querySelector("[
 document.addEventListener("click",buka,true);document.addEventListener("keydown",buka,true);
 q(".kiri").onclick=()=>tampil(i-1);q(".kanan").onclick=()=>tampil(i+1);q(".x").onclick=q(".bawah2 .btn").onclick=()=>d.close();
 d.onclick=e=>{if(e.target==d)d.close()};d.onkeydown=e=>{if(e.key=="ArrowLeft")tampil(i-1);if(e.key=="ArrowRight")tampil(i+1)}})();
+
+/* isian kosong: beri peringatan di tempatnya dan arahkan ke sana */
+(()=>{const g=id=>document.getElementById(id),form=g("f");if(!form)return;
+const isi=id=>g(id).value.trim(),kotak=id=>id=="unit"?g("bukaMobil").parentElement:id=="jemput"?g("wj"):g(id).closest("label");
+const CEK={unit:()=>!isi("unit")?"Pilih kendaraan dulu.":isi("mulai")&&isi("akhir")&&sisaUnit(isi("unit"),isi("mulai"),isi("akhir"))<1?"Sudah dipesan pada jadwal ini. Pilih kendaraan atau tanggal lain.":"",
+nama:()=>isi("nama")?"":"Isi nama Anda.",
+hp:()=>/^(08|628)\d{8,11}$/.test(isi("hp"))?"":"Isi nomor WhatsApp, contoh 081234567890.",
+jemput:()=>isi("jemput")?"":"Tentukan titik jemput atau antar.",
+mulai:()=>!isi("mulai")?"Pilih tanggal dan jam mulai.":isi("akhir")&&new Date(isi("mulai"))<Date.now()-6e5?cekJadwal(isi("mulai"),isi("akhir")):"",
+akhir:()=>!isi("akhir")?"Pilih tanggal dan jam selesai.":isi("mulai")&&new Date(isi("akhir"))<sehari(isi("mulai"))?"Sewa minimal 1 hari.":""};
+const tanda=(id,t)=>{const k=kotak(id);let s=k.querySelector(":scope>.salah");k.classList.toggle("kurang-isi",!!t);
+if(!t){s&&s.remove();return}if(!s){s=document.createElement("small");s.className="salah";s.setAttribute("role","alert");k.append(s)}if(s.textContent!=t)s.textContent=t};
+document.addEventListener("submit",e=>{if(e.target!=form)return;
+const salah=Object.keys(CEK).filter(id=>{const t=CEK[id]();tanda(id,t);return t}).sort((a,b)=>kotak(a).compareDocumentPosition(kotak(b))&4?-1:1);
+if(!salah.length)return;e.preventDefault();e.stopPropagation();
+g("err").textContent="Masih ada "+salah.length+" isian yang perlu dilengkapi.";
+const k=kotak(salah[0]);k.scrollIntoView({behavior:"smooth",block:"center"});(k.querySelector("input:not([type=hidden]),button")||k).focus({preventScroll:true})},true);
+["input","change","click"].forEach(ev=>form.addEventListener(ev,()=>setTimeout(()=>{const l=form.querySelectorAll(".kurang-isi");if(!l.length)return;
+Object.keys(CEK).forEach(id=>{if(kotak(id).classList.contains("kurang-isi"))tanda(id,CEK[id]())});if(!form.querySelector(".kurang-isi"))g("err").textContent=""},60)))})();

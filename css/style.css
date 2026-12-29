@@ -646,3 +646,10 @@ main #wisata::before{aspect-ratio:1172/310;width:min(62vw,940px)}
 #admin aside a{display:none!important}
 .bar.atas .logo::after{color:#fff}
 #tanyaWA form{float:none;position:absolute;top:8px;right:8px;margin:0}#tanyaWA h3{margin-right:44px}
+/* peringatan isian */
+#f .kurang-isi{outline:2px solid #c62828;outline-offset:2px;border-radius:12px}
+#f .salah{display:block;width:100%;grid-column:1/-1;margin-top:6px;color:#c62828;font-weight:700;font-size:.85rem;text-transform:none;letter-spacing:0}
+/* sambungan antar bagian menyatu */
+main #syarat,main #antar,main #wisata{margin-block:0;border:0;background:#f3f8ff;box-shadow:0 0 0 100vmax #f3f8ff}
+main #syarat::before,main #antar::before{-webkit-mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 110px),transparent);mask:linear-gradient(transparent,#000 90px,#000 calc(100% - 110px),transparent)}
+main #wisata::before{-webkit-mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 35%,#000 65%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-composite:intersect}
