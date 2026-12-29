@@ -1,6 +1,6 @@
 (async()=>{
 const C=window.SUPA, ADM=location.pathname.replace(/\/$/,'').endsWith('/admin');
-const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video'];
+const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video','og','ikon'];
 const set=Storage.prototype.setItem, del=Storage.prototype.removeItem;
 /* kalau penyimpanan browser penuh, isi dari database tetap dipakai dari memori */
 const ambil=Storage.prototype.getItem, mem=new Map();
@@ -81,8 +81,9 @@ Storage.prototype.setItem=function(k,v){
 };
 Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
 
-for(const lama of document.querySelectorAll('script[type="text/app"]')){
-  const s=document.createElement('script');s.textContent=lama.textContent;lama.replaceWith(s);
+/* app.js dibagi per bagian (//@@), tiap bagian dijalankan berurutan sebagai skrip sendiri */
+for(const bagian of (await (await fetch('/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
+  const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
 
 setInterval(async()=>{
