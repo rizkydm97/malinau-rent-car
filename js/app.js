@@ -1233,3 +1233,17 @@ async function jalan(){if(sibuk||Date.now()<jeda)return;const l=daftar();if(!l.l
 try{for(const t of l){const h=[];for(const q of potong(t))h.push(await satu(q));const c=baca("terjemah",{});c[t]=h.join(" ");simpan("terjemah",c)}kabar("Terjemahan Inggris tersimpan.")}
 catch(e){jeda=Date.now()+36e5;kabar("Terjemahan otomatis gagal (bisa karena batas harian). Dicoba lagi nanti.")}sibuk=false}
 setInterval(jalan,4000);jalan()})();
+
+//@@
+/* tombol silang di semua kotak yang muncul, supaya gampang ditutup */
+(()=>{const gaya=document.createElement("style");
+gaya.textContent='.xtutup{width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:700 1.1rem/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003;display:grid;place-items:center}'
++'#lapis>.xtutup{position:fixed;z-index:30;top:calc(32px + env(safe-area-inset-top,0px));right:max(16px,calc(50vw - 348px))}#lapis .kertas{padding-top:64px}'
++'dialog>.xtutup{position:absolute;top:8px;right:8px;z-index:30}dialog[open]{padding-top:56px!important}';
+document.head.append(gaya);
+const silang=aksi=>{const b=document.createElement("button");b.type="button";b.className="xtutup noprint";b.textContent="✕";b.setAttribute("aria-label","Tutup");b.onclick=e=>{e.stopPropagation();aksi()};return b};
+function pasang(){const lapis=document.getElementById("lapis");
+/* ditaruh di akhir kotak, karena kode lain memakai tombol pertama sebagai tombol Kembali */
+if(lapis.firstElementChild&&!lapis.querySelector(":scope>.xtutup"))lapis.append(silang(()=>{lapis.hidden=true}));
+document.querySelectorAll("dialog").forEach(d=>{if(!d.querySelector(":scope>.xtutup"))d.append(silang(()=>{if(d.dispatchEvent(new Event("cancel",{cancelable:true})))d.close()}))})}
+new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});pasang()})();
