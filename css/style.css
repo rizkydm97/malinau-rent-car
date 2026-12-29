@@ -643,3 +643,6 @@ main #wisata::before{aspect-ratio:1172/310;width:min(62vw,940px)}
 @media(max-width:800px){main #wisata::before{width:100vw}}
 #foto2>.xtutup,#tanyaWA>.xtutup{display:none!important}
 #foto2{padding:18px 18px 52px}#foto2 .x{position:absolute;top:6px;right:6px;margin:0;z-index:2}
+#admin aside a{display:none!important}
+.bar.atas .logo::after{color:#fff}
+#tanyaWA form{float:none;position:absolute;top:8px;right:8px;margin:0}#tanyaWA h3{margin-right:44px}
