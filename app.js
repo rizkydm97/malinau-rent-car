@@ -433,8 +433,26 @@ if(!D.faqTambah){["Bagaimana aturan BBM?","Berapa denda kalau terlambat mengemba
 const testi=buat("section",{className:"w",id:"testimoni"}),kisiT=buat("div",{className:"g"});testi.append(buat("h2",{textContent:"Testimoni Pelanggan"}),kisiT);faq.before(testi);
 document.head.append(buat("style",{textContent:"#testimoni.kosong{display:none}#testimoni img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:12px}"}));D.lepas=D.lepas.filter(x=>x[0]!="Kartu Keluarga atau kartu karyawan");
 const nama={testimoni:["Testimoni pelanggan",["Nama pelanggan","Cerita pelanggan"]],wisata:["Galeri wisata",["Nama tempat","Keterangan"]],antar:["Antar jemput",["Lokasi","Tarif atau keterangan"]],faq:["Pertanyaan umum",["Pertanyaan","Jawaban"]],lepas:["Syarat tanpa sopir",["Syarat"]],sopir:["Syarat dengan sopir",["Syarat"]]};
-function tampil(){
-testi.classList.toggle("kosong",!D.testimoni.length);kisiT.replaceChildren(...D.testimoni.map(([j,k,img])=>{const c=buat("div",{className:"c"});if(img)c.append(buat("img",{src:img.slice(5,-2),alt:"Foto "+j,loading:"lazy"}));c.append(buat("h3",{textContent:j}),buat("p",{textContent:k||""}));return c}));
+/* form testimoni: kiriman masuk ke antrean, tampil setelah disetujui admin */
+const api=(q,o={})=>{let sesi=null;try{sesi=JSON.parse(sessionStorage.getItem("sesi"))}catch(e){}
+return fetch(window.SUPA.url+"/rest/v1/rental_testimoni"+q,{...o,headers:{apikey:window.SUPA.key,Authorization:"Bearer "+(sesi?sesi.access_token:window.SUPA.key),"Content-Type":"application/json",Prefer:"return=minimal"}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return o.method?null:r.json()})};
+const tulis=buat("details",{id:"tulisTesti"}),ft=buat("form",{className:"c"}),tn=buat("input",{className:"in wide",required:true,maxLength:60}),tc=buat("textarea",{className:"in wide",required:true,maxLength:600,rows:4}),tf=buat("input",{type:"file",accept:"image/*",className:"in wide"}),tz=buat("input",{type:"checkbox",required:true}),tk=buat("button",{className:"btn",textContent:"Kirim testimoni"}),ts=buat("p");ts.setAttribute("role","status");
+[["Nama Anda",tn],["Cerita Anda",tc],["Foto (boleh dikosongkan)",tf]].forEach(([t,x])=>{const l=buat("label");l.style.display="block";l.append(buat("span",{textContent:t}),x);ft.append(l)});
+const lz=buat("label");lz.style.cssText="display:flex;gap:8px;align-items:flex-start;margin:10px 0";lz.append(tz,buat("span",{textContent:"Saya setuju nama, cerita, dan foto ini ditampilkan di situs."}));ft.append(lz,tk,ts);
+tulis.append(buat("summary",{textContent:"✍️ Tulis testimoni"}),ft);testi.append(tulis);
+const kecilkan=async f=>{const g=await createImageBitmap(f),k=Math.min(1,700/Math.max(g.width,g.height)),c=buat("canvas",{width:g.width*k,height:g.height*k}),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)};
+ft.onsubmit=async e=>{e.preventDefault();if(!tn.value.trim()||!tc.value.trim()){ts.textContent="Isi nama dan cerita dulu.";return}tk.disabled=true;ts.textContent="Mengirim…";
+try{const foto=tf.files[0]?await kecilkan(tf.files[0]):null;await api("",{method:"POST",body:JSON.stringify({nama:tn.value.trim(),cerita:tc.value.trim(),foto})});ft.reset();ts.textContent="Terima kasih. Testimoni tampil setelah disetujui admin."}
+catch(x){ts.textContent="Belum terkirim. Coba lagi nanti."}tk.disabled=false};
+const antrean=buat("div");
+async function muatKiriman(){antrean.textContent="Memuat kiriman pelanggan…";
+try{const l=await api("?select=*&order=dibuat.asc");antrean.replaceChildren(buat("h3",{textContent:"Menunggu persetujuan ("+l.length+")"}),...l.map(t=>{const c=buat("div",{className:"c"});c.style.marginBottom="10px";
+if(t.foto){const i=buat("img",{src:t.foto,alt:"Foto "+t.nama});i.style.maxWidth="160px";c.append(i)}
+const hapus=()=>api("?id=eq."+t.id,{method:"DELETE"}).then(muatKiriman);
+const ok=buat("button",{type:"button",className:"btn",textContent:"Setujui",onclick:async()=>{ok.disabled=true;D.testimoni.push([t.nama,t.cerita,t.foto?`url("${t.foto}")`:""]);simpanIsi();await hapus().catch(()=>ok.textContent="Gagal, muat ulang halaman");kelola()}});
+c.append(buat("b",{textContent:t.nama}),buat("p",{textContent:t.cerita}),ok,dua(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:()=>hapus().catch(()=>{})})));return c}))}
+catch(e){antrean.textContent="Kiriman belum bisa dimuat. Pastikan testimoni.sql sudah dijalankan di Supabase, lalu muat ulang halaman."}}
+function tampil(){kisiT.replaceChildren(...D.testimoni.map(([j,k,img])=>{const c=buat("div",{className:"c"});if(img)c.append(buat("img",{src:img.slice(5,-2),alt:"Foto "+j,loading:"lazy"}));c.append(buat("h3",{textContent:j}),buat("p",{textContent:k||""}));return c}));
 gal.textContent="";D.wisata.forEach(([j,k,img])=>{const f=buat("figure",{tabIndex:0}),c=buat("figcaption");f.style.backgroundImage=img&&!img.includes("svg+xml")?img:"linear-gradient(140deg,#14406b,#08182b)";c.append(buat("b",{textContent:j}),buat("span",{textContent:k}));f.append(c);
 f.onclick=()=>{const d=$("besar");d.querySelector("div").style.backgroundImage=f.style.backgroundImage;d.querySelector("p").textContent=j+", "+k;d.showModal()};f.onkeydown=e=>{if(e.key=="Enter")f.click()};gal.append(f)});
 antar.textContent="";D.antar.forEach(([j,k])=>{const c=buat("div",{className:"c"});c.append(buat("h3",{textContent:j}),buat("p",{textContent:k}));antar.append(c)});
@@ -448,7 +466,7 @@ panel.append(buat("h2",{textContent:"📝 Isi Halaman"}),buat("p",{className:"pe
 pilih.value="wisata";
 function simpanIsi(){try{localStorage.setItem("isi",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan, foto mungkin terlalu banyak."}tampil()}
 const foto900=async f=>{const g=await createImageBitmap(f),s=Math.min(1,900/Math.max(g.width,g.height)),c=buat("canvas",{width:g.width*s,height:g.height*s});c.getContext("2d").drawImage(g,0,0,c.width,c.height);return `url("${c.toDataURL("image/webp",.8)}")`};
-function kelola(){const k=pilih.value;kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"||k=="testimoni"?foto900:null})}
+function kelola(){const k=pilih.value;daftar.before(antrean);antrean.hidden=k!="testimoni";if(k=="testimoni"&&location.pathname.replace(/\/$/,"").endsWith("/admin"))muatKiriman();kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"||k=="testimoni"?foto900:null})}
 window.kotakUbin=function kotakUbin(wadah,o){const kisi=buat("div",{className:"ubin"}),satu=o.kolom.length==1;
 const popup=i=>{const lama=i>=0?o.list()[i]:null,d=buat("dialog",{className:"popisi"}),info=buat("p");info.setAttribute("role","status");
 d.append(buat("strong",{className:"judul",textContent:(lama?"Edit ":"Tambah ")+o.judul}));
@@ -751,6 +769,17 @@ Belum terunduh, tangkap layar saja|Download failed, please take a screenshot
 Pembayaran dan berkas|Payment and documents
 Berkas dikirim ke admin.|Your file has been sent to the admin.
 Testimoni Pelanggan|Customer Testimonials
+✍️ Tulis testimoni|✍️ Write a testimonial
+Nama Anda|Your name
+Cerita Anda|Your story
+Foto (boleh dikosongkan)|Photo (optional)
+Saya setuju nama, cerita, dan foto ini ditampilkan di situs.|I agree to have this name, story and photo shown on the website.
+Kirim testimoni|Send testimonial
+Mengirim…|Sending…
+Terima kasih. Testimoni tampil setelah disetujui admin.|Thank you. It will appear after the admin approves it.
+Belum terkirim. Coba lagi nanti.|Not sent. Please try again later.
+Pesan kendaraan Anda|Book your vehicle
+Isi data, pilih kendaraan dan tanggal, lalu kirim pesanan.|Fill in your details, choose a vehicle and dates, then send your booking.
 Biaya dan pembayaran|Fees and payment
 Uang muka|Deposit
 Biaya sopir per hari|Driver fee per day
@@ -1019,6 +1048,7 @@ addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 (()=>{const hal=$("halTentang"),main=document.querySelector("main"),h=document.querySelector("header.hero");let aktif=false;
 /* menu yang dibuka sebagai halaman sendiri: [judul, kalimat pembuka] */
 const HAL={
+pesan:["Pesan kendaraan Anda","Isi data, pilih kendaraan dan tanggal, lalu kirim pesanan."],
 armada:["Kendaraan siap jalan","Pilih tanggal, lalu cari mobil atau motor yang sesuai dengan keperluan Anda."],
 layanan:["Pilih cara berkendara yang pas","Dengan sopir atau lepas kunci, untuk urusan dinas, keluarga, maupun proyek di Malinau."],
 antar:["Dijemput begitu Anda tiba","Kami antar jemput dari bandara, pelabuhan, atau alamat Anda. Tarif dikonfirmasi admin."],
@@ -1033,7 +1063,7 @@ const set=document.querySelector('#admin [data-p="set"]');
 if(set){const kartu=document.createElement("div");kartu.className="c blk";
 kartu.innerHTML='<h3>Teks banner halaman</h3><label>Halaman<select class="in wide"></select></label><label>Judul<input class="in wide" maxlength="60"></label><label>Kalimat pembuka<textarea class="in wide" rows="3" maxlength="200"></textarea></label><button type="button" class="btn">Simpan teks</button> <small role="status"></small>';
 const pilih=kartu.querySelector("select"),judul=kartu.querySelector("input"),kalimat=kartu.querySelector("textarea"),status=kartu.querySelector("small");
-for(const [k,n] of [["armada","Armada"],["layanan","Layanan"],["antar","Antar Jemput"],["wisata","Wisata"],["faq","FAQ"]])pilih.add(new Option(n,k));
+for(const [k,n] of [["pesan","Pesan"],["armada","Armada"],["layanan","Layanan"],["antar","Antar Jemput"],["wisata","Wisata"],["faq","FAQ"]])pilih.add(new Option(n,k));
 const muat=()=>{[judul.value,kalimat.value]=teksHal(pilih.value);status.textContent=""};pilih.onchange=muat;muat();
 kartu.querySelector("button").onclick=()=>{const semua=tersimpan();semua[pilih.value]=[judul.value.trim(),kalimat.value.trim()];localStorage.setItem("spanduk",JSON.stringify(semua));muat();status.textContent="Disimpan. Kolom kosong kembali ke teks bawaan."};
 set.append(kartu)}
