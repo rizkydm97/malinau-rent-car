@@ -430,29 +430,38 @@ lepas:[...lepas.children].map(l=>[l.textContent]),sopir:[...sopir.children].map(
 awal.testimoni=[];let D=baca("isi",{});D={...awal,...D};
 /* pertanyaan tambahan dimasukkan sekali; setelah admin menyimpan, yang dihapus tidak muncul lagi */
 if(!D.faqTambah){["Bagaimana aturan BBM?","Berapa denda kalau terlambat mengembalikan?","Bagaimana kalau pesanan dibatalkan?","Jaminan apa yang diminta?","Apakah boleh dibawa ke luar kota?"].forEach(q=>{if(!D.faq.some(x=>x[0]==q))D.faq=[...D.faq,[q,"Silakan tanyakan ke admin lewat WhatsApp."]]});D.faqTambah=1}
-const testi=buat("section",{className:"w",id:"testimoni"}),kisiT=buat("div",{className:"g"});testi.append(buat("h2",{textContent:"Testimoni Pelanggan"}),kisiT);faq.before(testi);
+const testi=buat("section",{className:"w",id:"testimoni"}),kisiT=buat("div",{className:"g"});const kepalaT=buat("div",{className:"tkep"}),judulT=buat("div"),mobilT=buat("img",{src:"/testimoni-mobil.webp",alt:"Armada Malinau Prestige"});
+judulT.append(buat("h2",{textContent:"Testimoni Pelanggan"}),buat("p",{textContent:"Terima kasih atas kepercayaan Anda menggunakan layanan rental mobil kami."}));kepalaT.append(judulT,mobilT);testi.append(kepalaT,kisiT);faq.before(testi);
+const bintang=n=>{n=Math.min(5,Math.max(0,parseInt(n)||0));const s=buat("span",{className:"bintang",textContent:"★".repeat(n)+"☆".repeat(5-n)});s.setAttribute("role","img");s.setAttribute("aria-label",n+" dari 5 bintang");s.hidden=!n;return s};
+document.querySelector('#menu a[href="#faq"]').before(buat("a",{href:"#testimoni",textContent:"Testimoni"}));
 document.head.append(buat("style",{textContent:"#testimoni.kosong{display:none}#testimoni img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:12px}"}));D.lepas=D.lepas.filter(x=>x[0]!="Kartu Keluarga atau kartu karyawan");
 const nama={testimoni:["Testimoni pelanggan",["Nama pelanggan","Cerita pelanggan"]],wisata:["Galeri wisata",["Nama tempat","Keterangan"]],antar:["Antar jemput",["Lokasi","Tarif atau keterangan"]],faq:["Pertanyaan umum",["Pertanyaan","Jawaban"]],lepas:["Syarat tanpa sopir",["Syarat"]],sopir:["Syarat dengan sopir",["Syarat"]]};
 /* form testimoni: kiriman masuk ke antrean, tampil setelah disetujui admin */
 const api=(q,o={})=>{let sesi=null;try{sesi=JSON.parse(sessionStorage.getItem("sesi"))}catch(e){}
 return fetch(window.SUPA.url+"/rest/v1/rental_testimoni"+q,{...o,headers:{apikey:window.SUPA.key,Authorization:"Bearer "+(sesi?sesi.access_token:window.SUPA.key),"Content-Type":"application/json",Prefer:"return=minimal"}}).then(async r=>{if(!r.ok)throw new Error(await r.text());return o.method?null:r.json()})};
-const tulis=buat("details",{id:"tulisTesti"}),ft=buat("form",{className:"c"}),tn=buat("input",{className:"in wide",required:true,maxLength:60}),tc=buat("textarea",{className:"in wide",required:true,maxLength:600,rows:4}),tf=buat("input",{type:"file",accept:"image/*",className:"in wide"}),tz=buat("input",{type:"checkbox",required:true}),tk=buat("button",{className:"btn",textContent:"Kirim testimoni"}),ts=buat("p");ts.setAttribute("role","status");
-[["Nama Anda",tn],["Cerita Anda",tc],["Foto (boleh dikosongkan)",tf]].forEach(([t,x])=>{const l=buat("label");l.style.display="block";l.append(buat("span",{textContent:t}),x);ft.append(l)});
-const lz=buat("label");lz.style.cssText="display:flex;gap:8px;align-items:flex-start;margin:10px 0";lz.append(tz,buat("span",{textContent:"Saya setuju nama, cerita, dan foto ini ditampilkan di situs."}));ft.append(lz,tk,ts);
-tulis.append(buat("summary",{textContent:"✍️ Tulis testimoni"}),ft);testi.append(tulis);
+const tulis=buat("div",{id:"tulisTesti",className:"c"}),ft=buat("form"),tn=buat("input",{className:"in wide",required:true,maxLength:60,placeholder:"Masukkan nama Anda..."}),tc=buat("textarea",{className:"in wide",required:true,maxLength:600,rows:4,placeholder:"Ceritakan pengalaman atau kesan Anda di sini..."}),tf=buat("input",{type:"file",accept:"image/*",className:"in wide"}),tz=buat("input",{type:"checkbox",required:true}),tk=buat("button",{className:"btn",textContent:"Kirim testimoni"}),ts=buat("p");ts.setAttribute("role","status");
+const rb=buat("fieldset",{className:"pilihbintang"}),deret=buat("div");rb.append(buat("legend",{textContent:"Rating Anda"}),deret);
+/* urutan 5..1 lalu dibalik lewat CSS, supaya bintang di kiri ikut menyala */
+for(let n=5;n>0;n--){const r=buat("input",{type:"radio",name:"rating",id:"bt"+n,value:n,required:true}),l=buat("label",{htmlFor:"bt"+n,textContent:"★",title:n+" bintang"});r.setAttribute("aria-label",n+" bintang");deret.append(r,l)}
+const lab=(t,x)=>{const l=buat("label",{className:"isian"});l.append(buat("span",{textContent:t}),x);return l};
+const baris=buat("div",{className:"duakolom"});baris.append(lab("Nama Anda",tn),rb);
+const lz=buat("label",{className:"setuju"});lz.append(tz,buat("span",{textContent:"Saya setuju nama, cerita, dan foto ini ditampilkan di situs."}));
+ft.append(baris,lab("Cerita Anda",tc),lab("Foto (boleh dikosongkan)",tf),lz,tk,ts);
+tulis.append(buat("h3",{textContent:"Tulis Testimoni"}),ft);testi.append(tulis);
 const kecilkan=async f=>{const g=await createImageBitmap(f),k=Math.min(1,700/Math.max(g.width,g.height)),c=buat("canvas",{width:g.width*k,height:g.height*k}),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)};
 ft.onsubmit=async e=>{e.preventDefault();if(!tn.value.trim()||!tc.value.trim()){ts.textContent="Isi nama dan cerita dulu.";return}tk.disabled=true;ts.textContent="Mengirim…";
-try{const foto=tf.files[0]?await kecilkan(tf.files[0]):null;await api("",{method:"POST",body:JSON.stringify({nama:tn.value.trim(),cerita:tc.value.trim(),foto})});ft.reset();ts.textContent="Terima kasih. Testimoni tampil setelah disetujui admin."}
+try{const foto=tf.files[0]?await kecilkan(tf.files[0]):null;await api("",{method:"POST",body:JSON.stringify({nama:tn.value.trim(),cerita:tc.value.trim(),foto,rating:Number(new FormData(ft).get("rating"))})});ft.reset();ts.textContent="Terima kasih. Testimoni Anda sudah tampil.";ambilKiriman().catch(()=>{})}
 catch(x){ts.textContent="Belum terkirim. Coba lagi nanti."}tk.disabled=false};
 const antrean=buat("div");
+/* kiriman pelanggan langsung tampil; admin bisa menghapusnya */
+let kiriman=[];
+const ambilKiriman=async()=>{kiriman=await api("?select=*&order=dibuat.desc&limit=100");tampil()};
 async function muatKiriman(){antrean.textContent="Memuat kiriman pelanggan…";
-try{const l=await api("?select=*&order=dibuat.asc");antrean.replaceChildren(buat("h3",{textContent:"Menunggu persetujuan ("+l.length+")"}),...l.map(t=>{const c=buat("div",{className:"c"});c.style.marginBottom="10px";
-if(t.foto){const i=buat("img",{src:t.foto,alt:"Foto "+t.nama});i.style.maxWidth="160px";c.append(i)}
-const hapus=()=>api("?id=eq."+t.id,{method:"DELETE"}).then(muatKiriman);
-const ok=buat("button",{type:"button",className:"btn",textContent:"Setujui",onclick:async()=>{ok.disabled=true;D.testimoni.push([t.nama,t.cerita,t.foto?`url("${t.foto}")`:""]);simpanIsi();await hapus().catch(()=>ok.textContent="Gagal, muat ulang halaman");kelola()}});
-c.append(buat("b",{textContent:t.nama}),buat("p",{textContent:t.cerita}),ok,dua(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:()=>hapus().catch(()=>{})})));return c}))}
-catch(e){antrean.textContent="Kiriman belum bisa dimuat. Pastikan testimoni.sql sudah dijalankan di Supabase, lalu muat ulang halaman."}}
-function tampil(){kisiT.replaceChildren(...D.testimoni.map(([j,k,img])=>{const c=buat("div",{className:"c"});if(img)c.append(buat("img",{src:img.slice(5,-2),alt:"Foto "+j,loading:"lazy"}));c.append(buat("h3",{textContent:j}),buat("p",{textContent:k||""}));return c}));
+try{const l=await api("?select=*&order=dibuat.desc&limit=100");antrean.replaceChildren(buat("h3",{textContent:"Kiriman pelanggan ("+l.length+")"}),...l.map(t=>{const c=buat("div",{className:"c"});c.style.marginBottom="10px";
+const hapus=()=>api("?id=eq."+t.id,{method:"DELETE"}).then(()=>{muatKiriman();ambilKiriman()});
+c.append(buat("b",{textContent:t.nama+" "}),bintang(t.rating),buat("p",{textContent:t.cerita}));if(t.foto)c.append(buat("img",{src:t.foto,alt:"Foto "+t.nama,className:"fototesti"}));c.append(dua(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:()=>hapus().catch(()=>{})})));return c}))}
+catch(e){antrean.textContent="Kiriman belum bisa dimuat. Pastikan langsung.sql sudah dijalankan di Supabase, lalu muat ulang halaman."}}
+function tampil(){kisiT.replaceChildren(...[...kiriman.map(t=>[t.nama,t.cerita,t.foto?`url("${t.foto}")`:"",t.rating]),...D.testimoni].map(([j,k,img,r])=>{const c=buat("div",{className:"c ulasan"}),isi=buat("div");isi.append(buat("h3",{textContent:j}),buat("p",{textContent:k||""}));if(img)isi.append(buat("img",{src:img.slice(5,-2),alt:"Foto "+j,className:"fototesti",loading:"lazy"}));c.append(buat("span",{className:"avatar",textContent:(j||"?").trim().charAt(0).toUpperCase()}),isi,bintang(r));return c}));
 gal.textContent="";D.wisata.forEach(([j,k,img])=>{const f=buat("figure",{tabIndex:0}),c=buat("figcaption");f.style.backgroundImage=img&&!img.includes("svg+xml")?img:"linear-gradient(140deg,#14406b,#08182b)";c.append(buat("b",{textContent:j}),buat("span",{textContent:k}));f.append(c);
 f.onclick=()=>{const d=$("besar");d.querySelector("div").style.backgroundImage=f.style.backgroundImage;d.querySelector("p").textContent=j+", "+k;d.showModal()};f.onkeydown=e=>{if(e.key=="Enter")f.click()};gal.append(f)});
 antar.textContent="";D.antar.forEach(([j,k])=>{const c=buat("div",{className:"c"});c.append(buat("h3",{textContent:j}),buat("p",{textContent:k}));antar.append(c)});
@@ -466,15 +475,17 @@ panel.append(buat("h2",{textContent:"📝 Isi Halaman"}),buat("p",{className:"pe
 pilih.value="wisata";
 function simpanIsi(){try{localStorage.setItem("isi",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan, foto mungkin terlalu banyak."}tampil()}
 const foto900=async f=>{const g=await createImageBitmap(f),s=Math.min(1,900/Math.max(g.width,g.height)),c=buat("canvas",{width:g.width*s,height:g.height*s});c.getContext("2d").drawImage(g,0,0,c.width,c.height);return `url("${c.toDataURL("image/webp",.8)}")`};
-function kelola(){const k=pilih.value;daftar.before(antrean);antrean.hidden=k!="testimoni";if(k=="testimoni"&&location.pathname.replace(/\/$/,"").endsWith("/admin"))muatKiriman();kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"||k=="testimoni"?foto900:null})}
+function kelola(){const k=pilih.value;daftar.before(antrean);antrean.hidden=k!="testimoni";if(k=="testimoni"&&location.pathname.replace(/\/$/,"").endsWith("/admin"))muatKiriman();kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"||k=="testimoni"?foto900:null,bintang:k=="testimoni"})}
 window.kotakUbin=function kotakUbin(wadah,o){const kisi=buat("div",{className:"ubin"}),satu=o.kolom.length==1;
 const popup=i=>{const lama=i>=0?o.list()[i]:null,d=buat("dialog",{className:"popisi"}),info=buat("p");info.setAttribute("role","status");
 d.append(buat("strong",{className:"judul",textContent:(lama?"Edit ":"Tambah ")+o.judul}));
 const isian=o.kolom.map((n,j)=>{const l=buat("label",{textContent:n}),x=buat(n=="Tahun"||n=="Nama tempat"||n=="Lokasi"||n=="Nama pelanggan"?"input":"textarea",{className:"in",value:lama?lama[j]:""});if(x.tagName=="TEXTAREA")x.rows=3;l.append(x);d.append(l);return x});
+let pilihBintang;if(o.bintang){const l=buat("label",{textContent:"Bintang"});pilihBintang=buat("select",{className:"in"});pilihBintang.add(new Option("Tanpa bintang",""));for(let n=5;n>0;n--)pilihBintang.add(new Option("★".repeat(n),n));pilihBintang.value=lama?lama[3]||"":"5";l.append(pilihBintang);d.append(l)}
 let pilihFoto;if(o.foto){const l=buat("label",{textContent:lama?"Ganti foto":"Foto"});pilihFoto=buat("input",{type:"file",accept:"image/*",className:"in"});l.append(pilihFoto);d.append(l)}
 const aksi=buat("div",{className:"aksi"}),tutup=()=>{d.close();d.remove()};
 const ok=buat("button",{type:"button",className:"btn",textContent:"Simpan",onclick:async()=>{const v=isian.map(x=>x.value.trim());if(!v[0])return info.textContent=o.kolom[0]+" wajib diisi.";
 if(o.foto){v[2]=lama?lama[2]:"";if(pilihFoto.files[0])try{v[2]=await o.foto(pilihFoto.files[0])}catch(e){return info.textContent="Foto tidak bisa dibaca."}}
+if(o.bintang)v[3]=pilihBintang.value;
 if(lama)o.list()[i]=v;else o.list().push(v);tutup();o.simpan();kotakUbin(wadah,o)}});
 aksi.append(ok);
 if(lama)aksi.append(dua(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:()=>{o.list().splice(i,1);tutup();o.simpan();kotakUbin(wadah,o)}})));
@@ -489,7 +500,7 @@ pilih.onchange=()=>{info.textContent="";kelola()};
 document.querySelector("#admin .isiadm").append(panel);
 const tmb=buat("button",{type:"button",textContent:"📝 Isi Halaman",onclick:()=>{tab="isi";admin();kelola()}});tmb.dataset.t="isi";
 document.querySelector("#admin [data-t=set]").before(tmb);
-tampil();kelola()})();
+tampil();kelola();ambilKiriman().catch(console.error)})();
 //@@
 async function unduhPdf(d,tombol){tombol.textContent="Membuat PDF…";
 try{const nama=((d.querySelector("h2")?.textContent||"dokumen")+" "+(d.querySelector(".no")?.textContent.match(/MP-\w+/)?.[0]||"")).trim().replace(/[^\w]+/g,"-")+".pdf";
@@ -769,6 +780,12 @@ Belum terunduh, tangkap layar saja|Download failed, please take a screenshot
 Pembayaran dan berkas|Payment and documents
 Berkas dikirim ke admin.|Your file has been sent to the admin.
 Testimoni Pelanggan|Customer Testimonials
+Testimoni|Testimonials
+Terima kasih atas kepercayaan Anda menggunakan layanan rental mobil kami.|Thank you for trusting our car rental service.
+Tulis Testimoni|Write a Testimonial
+Rating Anda|Your rating
+Masukkan nama Anda...|Enter your name...
+Ceritakan pengalaman atau kesan Anda di sini...|Tell us about your experience here...
 ✍️ Tulis testimoni|✍️ Write a testimonial
 Nama Anda|Your name
 Cerita Anda|Your story
@@ -776,7 +793,7 @@ Foto (boleh dikosongkan)|Photo (optional)
 Saya setuju nama, cerita, dan foto ini ditampilkan di situs.|I agree to have this name, story and photo shown on the website.
 Kirim testimoni|Send testimonial
 Mengirim…|Sending…
-Terima kasih. Testimoni tampil setelah disetujui admin.|Thank you. It will appear after the admin approves it.
+Terima kasih. Testimoni Anda sudah tampil.|Thank you. Your testimonial is now live.
 Belum terkirim. Coba lagi nanti.|Not sent. Please try again later.
 Pesan kendaraan Anda|Book your vehicle
 Isi data, pilih kendaraan dan tanggal, lalu kirim pesanan.|Fill in your details, choose a vehicle and dates, then send your booking.
@@ -1048,6 +1065,7 @@ addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 (()=>{const hal=$("halTentang"),main=document.querySelector("main"),h=document.querySelector("header.hero");let aktif=false;
 /* menu yang dibuka sebagai halaman sendiri: [judul, kalimat pembuka] */
 const HAL={
+testimoni:["Testimoni Pelanggan",""],
 pesan:["Pesan kendaraan Anda","Isi data, pilih kendaraan dan tanggal, lalu kirim pesanan."],
 armada:["Kendaraan siap jalan","Pilih tanggal, lalu cari mobil atau motor yang sesuai dengan keperluan Anda."],
 layanan:["Pilih cara berkendara yang pas","Dengan sopir atau lepas kunci, untuk urusan dinas, keluarga, maupun proyek di Malinau."],
@@ -1068,8 +1086,8 @@ const muat=()=>{[judul.value,kalimat.value]=teksHal(pilih.value);status.textCont
 kartu.querySelector("button").onclick=()=>{const semua=tersimpan();semua[pilih.value]=[judul.value.trim(),kalimat.value.trim()];localStorage.setItem("spanduk",JSON.stringify(semua));muat();status.textContent="Disimpan. Kolom kosong kembali ke teks bawaan."};
 set.append(kartu)}
 function lihat(){const id=location.hash.slice(1),c=id=="tentang",isi=Object.hasOwn(HAL,id)?teksHal(id):null;
-if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi;spanduk.classList.toggle("tanpa",id=="armada");
-if(aktif){[...main.children].forEach(x=>x.hidden=!(c?x==hal:x==spanduk||x.id==id));h.hidden=true;
+if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi||id=="testimoni";spanduk.classList.toggle("tanpa",id=="armada");
+if(aktif){[...main.children].forEach(x=>x.hidden=!(c?x==hal:x==spanduk&&id!="testimoni"||x.id==id));h.hidden=true;
 if(c){hal.style.setProperty("--foto",foto());$("waTentang").href="https://wa.me/"+WA}
 else{spanduk.style.setProperty("--foto",foto());spanduk.querySelector("h1").textContent=isi[0];spanduk.querySelector("h1+p").textContent=isi[1]}
 scrollTo(0,0)}
@@ -1131,7 +1149,7 @@ const daftar=buat("div");
 function kelola(){kotakUbin(daftar,{judul:"Perjalanan",kolom:["Tahun","Kejadian"],list:()=>D.jalan=D.jalan||[],simpan:simpanD})}
 const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);const labK=buat("label",{textContent:"Tulisan paling bawah halaman"}),isiK=buat("textarea",{className:"in wide",rows:2,value:D.kaki||"Malinau Prestige Rent Car · Malinau, Kalimantan Utara"});isiK.onchange=()=>{D.kaki=isiK.value.trim();simpanD()};labK.append(isiK);cT.append(labK);
 cJ.append(buat("p",{textContent:"Isi tahun dan ceritanya. Kalau kosong, bagian ini tidak tampil."}),daftar);
-const lama=[panel.querySelector("select")];lama.push(lama[0].nextElementSibling,lama[0].nextElementSibling.nextElementSibling);cL.append(...lama);
+const lama=[panel.querySelector("select")];for(let x=lama[0].nextElementSibling;x&&x.tagName!="DETAILS";x=x.nextElementSibling)lama.push(x);cL.append(...lama);
 const latar=[...document.querySelectorAll('#admin [data-p="set"] details')].find(d=>d.textContent.includes("Foto latar atas"));latar.querySelector("summary").textContent="1. Foto atau video latar atas (beranda)";latar.open=false;
 panel.querySelector(".petunjuk").textContent="Ketuk bagian yang mau diisi.";panel.append(info,latar,dFoto,dT,dJ,dL);
 kelola();tampil()})();
