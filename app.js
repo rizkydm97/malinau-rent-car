@@ -40,7 +40,7 @@ function kecil(x,jadi){const im=new Image(),u=URL.createObjectURL(x);im.onload=(
 function sinkron(){const u=M.find(m=>m[0]==$("unit").value);if(u)V=u[1]=="Motor"?"Motor":"Mobil";$("bukaMobil").textContent=$("unit").value||"Pilih mobil atau motor… ▾";$("bukaMobil").classList.toggle("terisi",!!$("unit").value);$("gantiMobil").hidden=!$("unit").value}
 function cekSedia(m){const a=$("mulai").value,b=$("akhir").value;if(!a||!b||b<=a)return["Isi tanggal untuk cek",""];return sisaUnit(m[0],a,b)<1?["Tidak tersedia","Menunggu"]:["Tersedia","Selesai"]}
 function gbr(src,alt){const d=el("div","","thumb");if(src){const i=new Image();i.alt=alt;i.onerror=()=>d.textContent="Belum ada foto";i.src=src;d.append(i)}else d.textContent="Belum ada foto";return d}
-function ambil(m){$("unit").value=m[0];sinkron();tutup();$("pesan").scrollIntoView()}
+function ambil(m){$("unit").value=m[0];sinkron();tutup();location.hash="pesan";$("pesan").scrollIntoView()}
 function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span",t,"lbl "+w),el("b",rp(m[3])+"/hari"));return a}
 function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled)b.style.opacity=.4;return b}
 function daftar(balik){let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul);h.style.margin="18px 0 10px";isi.push(h,g)});buka(...isi,tbl(["Tutup",tutup,"in"]))}
@@ -897,6 +897,9 @@ d.append(buat("summary",{textContent:"Foto latar atas (beranda)"}),isi);(set.que
 const kepalaAuth=()=>{const S=JSON.parse(sessionStorage.getItem("sesi")||"{}");return{apikey:window.SUPA.key,Authorization:"Bearer "+S.access_token}};
 const berkas=p=>window.SUPA.url+"/storage/v1/object/rental-video/"+p;
 let alamat="",contoh=null;
+/* banner halaman menu, dibuat di sini supaya bisa diisi video latar yang sama dengan Tentang Kami */
+const spanduk=document.createElement("div");spanduk.id="spanduk";spanduk.className="tkepala";spanduk.hidden=true;
+spanduk.innerHTML='<div class="w"><p><a href="#beranda">Beranda</a></p><h1></h1><p></p></div>';document.querySelector("main").prepend(spanduk);
 const pemutar=[],putarDi=(wadah,list)=>{const kotak=buat("div",{className:"vlatar"});
 const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});
 const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(awalan.dataset.u==list[0].url){v[0].replaceWith(awalan);v[0]=awalan;awalan.autoplay=false}window.videoAwal=null;induk.remove()}
@@ -916,7 +919,7 @@ try{list=await ambilVideo()}catch(e){}
 if(contoh===null)contoh=v?"":h.style.backgroundImage;h.style.backgroundImage=v?`url("${v}")`:contoh;if(v)lihat.src=v;
 pemutar.splice(0).forEach(stop=>stop());lihatV.removeAttribute("src");lihatV.load();
 const hal=$("halTentang"),kepala=hal.querySelector(".tkepala");hal.style.setProperty("--foto",h.style.backgroundImage||"none");
-if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list));lihatV.src=list[0].url}
+if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list),putarDi($("spanduk"),list));lihatV.src=list[0].url}
 daftarV.replaceChildren(...list.map((f,n)=>{const r=buat("div",{className:"baris2"});
 r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),dua(buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}})));return r}));
 lihat.hidden=!v||!!list.length;lihatV.hidden=!list.length;hapus.hidden=!v&&!list.length}
@@ -938,15 +941,15 @@ addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
 (()=>{const hal=$("halTentang"),main=document.querySelector("main"),h=document.querySelector("header.hero");let aktif=false;
 /* menu yang dibuka sebagai halaman sendiri: [judul, kalimat pembuka] */
 const HAL={
+armada:["Kendaraan siap jalan","Pilih tanggal, lalu cari mobil atau motor yang sesuai dengan keperluan Anda."],
 layanan:["Pilih cara berkendara yang pas","Dengan sopir atau lepas kunci, untuk urusan dinas, keluarga, maupun proyek di Malinau."],
 antar:["Dijemput begitu Anda tiba","Kami antar jemput dari bandara, pelabuhan, atau alamat Anda. Tarif dikonfirmasi admin."],
 wisata:["Jelajahi Bumi Intimung","Lihat tempat menarik di Malinau, lalu berangkat dengan kendaraan yang sesuai."],
 faq:["Ada yang ingin ditanyakan?","Jawaban singkat soal syarat dan cara sewa. Kalau belum terjawab, chat kami lewat WhatsApp."]};
-const spanduk=document.createElement("div");spanduk.id="spanduk";spanduk.hidden=true;
-spanduk.innerHTML='<div class="w"><p><a href="#beranda">Beranda</a></p><h1></h1><p></p></div>';main.prepend(spanduk);
+const spanduk=$("spanduk");
 const foto=()=>{try{const v=localStorage.getItem("fotoLatar")||(JSON.parse(localStorage.getItem("posterVideo"))||{}).g;return v?`url("${v}")`:"none"}catch(e){return "none"}};
 function lihat(){const id=location.hash.slice(1),c=id=="tentang",isi=Object.hasOwn(HAL,id)?HAL[id]:null;
-if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi;
+if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi;spanduk.classList.toggle("tanpa",id=="armada");
 if(aktif){[...main.children].forEach(x=>x.hidden=!(c?x==hal:x==spanduk||x.id==id));h.hidden=true;
 if(c){hal.style.setProperty("--foto",foto());$("waTentang").href="https://wa.me/"+WA}
 else{spanduk.style.setProperty("--foto",foto());spanduk.querySelector("h1").textContent=isi[0];spanduk.querySelector("h1+p").textContent=isi[1]}

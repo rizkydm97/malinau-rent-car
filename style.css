@@ -336,3 +336,4 @@ header.hero .btn{display:inline-block;margin:0 8px 8px 0;padding:10px 18px;font-
 #spanduk{background:linear-gradient(90deg,#07182cf0,#07182c80),var(--foto,none) center/cover,#07182c;color:#fff;padding:32px 0 56px}
 #spanduk a{color:#fff}#spanduk h1{max-width:14ch;margin:20px 0 14px;font:400 clamp(2.2rem,5vw,3rem)/1.15 "DM Serif Display",serif}#spanduk h1+p{max-width:52ch}
 .petaHasil{max-height:28dvh;overflow:auto}.petaPilih .leaflet-control-layers-list{padding:0;margin:0}.petaPilih .leaflet-control-layers label{display:flex;gap:6px;align-items:center;margin:0}.petaPilih .leaflet-control-layers input{min-height:0;width:auto}
+#spanduk{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0}#spanduk.tanpa{background:#07182c;padding-bottom:24px}#spanduk.tanpa>.vlatar,#spanduk.tanpa::after{display:none}
