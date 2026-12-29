@@ -751,10 +751,20 @@ const d=el("dialog","","petaPilih"),area=el("div","","petaArea"),aksi=el("div","
 let titik=null,pin=null,peta;
 const pakai=tbl(["Pakai titik ini",()=>{$("jemput").value=`https://www.google.com/maps?q=${titik.lat.toFixed(6)},${titik.lng.toFixed(6)}`;$("jemput").dispatchEvent(new Event("input",{bubbles:true}));$("lokasiInfo").textContent='Titik terpasang. Ketuk "Cek di Maps" untuk memastikan.';tutupPeta()}]);
 const tutupPeta=()=>{peta.remove();d.close();d.remove()};pakai.disabled=true;
-const info=el("small",""),saya=tbl(["📍 Titik saya",()=>{if(!navigator.geolocation)return info.textContent="Perangkat ini tidak mendukung lokasi.";
-saya.disabled=true;info.textContent="Mencari lokasi Anda…";
-navigator.geolocation.getCurrentPosition(p=>{if(!d.isConnected)return;saya.disabled=false;const t=L.latLng(p.coords.latitude,p.coords.longitude);taruh(t);peta.setView(t,17);info.textContent=`Akurasi ±${Math.round(p.coords.accuracy)} m. Geser pin kalau kurang pas.`},
-e=>{saya.disabled=false;info.textContent=e.code==1?"Izin lokasi ditolak. Aktifkan di pengaturan browser.":"Lokasi belum terbaca. Coba lagi."},{enableHighAccuracy:true,timeout:15000})},"in"]);
+const info=el("small",""),saya=tbl(["📍 Titik saya",()=>cariSaya(),"in"]);
+/* pantau GPS sampai 20 detik dan pakai pembacaan paling akurat; berhenti kalau pengguna memilih sendiri */
+let pantau=null,waktu,lingkar=null;
+const henti=()=>{if(pantau!==null)navigator.geolocation.clearWatch(pantau);pantau=null;clearTimeout(waktu);saya.disabled=false};
+const cariSaya=()=>{if(!navigator.geolocation)return info.textContent="Perangkat ini tidak mendukung lokasi.";
+henti();saya.disabled=true;info.textContent="Mencari lokasi Anda…";let terbaik=Infinity;
+const selesai=()=>{henti();info.textContent=terbaik==Infinity?"Lokasi belum terbaca. Cari tempat atau ketuk peta.":terbaik>100?`Lokasi masih kasar (±${Math.round(terbaik)} m). Geser pin ke posisi yang benar.`:`Akurasi ±${Math.round(terbaik)} m. Geser pin kalau kurang pas.`};
+pantau=navigator.geolocation.watchPosition(p=>{if(!d.isConnected)return henti();const m=p.coords.accuracy;if(m>=terbaik)return;terbaik=m;
+const t=L.latLng(p.coords.latitude,p.coords.longitude);taruh(t);peta.setView(t,m>1000?14:m>200?16:18);
+if(lingkar)lingkar.remove();lingkar=L.circle(t,{radius:m,weight:1,interactive:false}).addTo(peta);
+info.textContent=`Menajamkan lokasi… (±${Math.round(m)} m)`;if(m<=20)selesai()},
+e=>{if(e.code==1){henti();info.textContent="Izin lokasi ditolak. Aktifkan di pengaturan browser."}},{enableHighAccuracy:true,maximumAge:0});
+waktu=setTimeout(selesai,20000)};
+d.addEventListener("close",henti);
 info.setAttribute("role","status");info.style.cssText="display:block;margin-bottom:8px";
 aksi.append(saya,pakai,tbl(["Batal",tutupPeta,"in"]));const cari=el("div","","petaCari"),kata=el("input","","in"),hasilCari=el("div","","petaHasil");
 kata.type="search";kata.placeholder="Cari bandara, hotel, jalan…";kata.enterKeyHint="search";kata.setAttribute("aria-label","Cari tempat");
@@ -784,7 +794,9 @@ const esri=n=>L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/
 L.control.layers({"Peta":jalan,"Satelit":L.layerGroup([satelit,esri("World_Transportation"),esri("World_Boundaries_and_Places")])},null,{collapsed:false}).addTo(peta);
 const taruh=p=>{titik=p;pakai.disabled=false;if(pin)return pin.setLatLng(p);
 pin=L.marker(p,{draggable:true,icon:L.divIcon({className:"pinTitik",html:"📍",iconSize:[36,36],iconAnchor:[18,34]})}).addTo(peta);pin.on("dragend",()=>titik=pin.getLatLng().wrap())};
-if(ada)taruh(L.latLng(+ada[1],+ada[2]));peta.on("click",e=>taruh(e.latlng.wrap()))};
+if(ada)taruh(L.latLng(+ada[1],+ada[2]));peta.on("click",e=>taruh(e.latlng.wrap()));
+[area,cari,hasilCari].forEach(x=>["pointerdown","keydown"].forEach(n=>x.addEventListener(n,()=>{if(pantau!==null){henti();info.textContent="Ketuk peta atau geser pin ke titik yang benar."}},true)));
+if(!ada)cariSaya()};
 ["click","change"].forEach(e=>document.addEventListener(e,()=>setTimeout(lok,80)));lok();
 /* foto kendaraan terbang ke kotak detail, dan kembali saat ditutup (gaya sushi conveyor) */
 const diam=matchMedia("(prefers-reduced-motion: reduce)");
@@ -899,7 +911,7 @@ const berkas=p=>window.SUPA.url+"/storage/v1/object/rental-video/"+p;
 let alamat="",contoh=null;
 /* banner halaman menu, dibuat di sini supaya bisa diisi video latar yang sama dengan Tentang Kami */
 const spanduk=document.createElement("div");spanduk.id="spanduk";spanduk.className="tkepala";spanduk.hidden=true;
-spanduk.innerHTML='<div class="w"><p><a href="#beranda">Beranda</a></p><h1></h1><p></p></div>';document.querySelector("main").prepend(spanduk);
+spanduk.innerHTML='<div class="w"><p><a href="#beranda">← Kembali ke Beranda</a></p><h1></h1><p></p></div>';document.querySelector("main").prepend(spanduk);
 const pemutar=[],putarDi=(wadah,list)=>{const kotak=buat("div",{className:"vlatar"});
 const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});
 const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(awalan.dataset.u==list[0].url){v[0].replaceWith(awalan);v[0]=awalan;awalan.autoplay=false}window.videoAwal=null;induk.remove()}
@@ -948,7 +960,18 @@ wisata:["Jelajahi Bumi Intimung","Lihat tempat menarik di Malinau, lalu berangka
 faq:["Ada yang ingin ditanyakan?","Jawaban singkat soal syarat dan cara sewa. Kalau belum terjawab, chat kami lewat WhatsApp."]};
 const spanduk=$("spanduk");
 const foto=()=>{try{const v=localStorage.getItem("fotoLatar")||(JSON.parse(localStorage.getItem("posterVideo"))||{}).g;return v?`url("${v}")`:"none"}catch(e){return "none"}};
-function lihat(){const id=location.hash.slice(1),c=id=="tentang",isi=Object.hasOwn(HAL,id)?HAL[id]:null;
+const tersimpan=()=>{try{return JSON.parse(localStorage.getItem("spanduk"))||{}}catch(e){return {}}};
+const teksHal=id=>{const t=tersimpan()[id]||[];return[t[0]||HAL[id][0],t[1]||HAL[id][1]]};
+hal.querySelector(".tkepala p a").textContent="← Kembali ke Beranda";
+const set=document.querySelector('#admin [data-p="set"]');
+if(set){const kartu=document.createElement("div");kartu.className="c blk";
+kartu.innerHTML='<h3>Teks banner halaman</h3><label>Halaman<select class="in wide"></select></label><label>Judul<input class="in wide" maxlength="60"></label><label>Kalimat pembuka<textarea class="in wide" rows="3" maxlength="200"></textarea></label><button type="button" class="btn">Simpan teks</button> <small role="status"></small>';
+const pilih=kartu.querySelector("select"),judul=kartu.querySelector("input"),kalimat=kartu.querySelector("textarea"),status=kartu.querySelector("small");
+for(const [k,n] of [["armada","Armada"],["layanan","Layanan"],["antar","Antar Jemput"],["wisata","Wisata"],["faq","FAQ"]])pilih.add(new Option(n,k));
+const muat=()=>{[judul.value,kalimat.value]=teksHal(pilih.value);status.textContent=""};pilih.onchange=muat;muat();
+kartu.querySelector("button").onclick=()=>{const semua=tersimpan();semua[pilih.value]=[judul.value.trim(),kalimat.value.trim()];localStorage.setItem("spanduk",JSON.stringify(semua));muat();status.textContent="Disimpan. Kolom kosong kembali ke teks bawaan."};
+set.append(kartu)}
+function lihat(){const id=location.hash.slice(1),c=id=="tentang",isi=Object.hasOwn(HAL,id)?teksHal(id):null;
 if(!c&&!isi&&!aktif){hal.hidden=true;return}aktif=c||!!isi;spanduk.hidden=!isi;spanduk.classList.toggle("tanpa",id=="armada");
 if(aktif){[...main.children].forEach(x=>x.hidden=!(c?x==hal:x==spanduk||x.id==id));h.hidden=true;
 if(c){hal.style.setProperty("--foto",foto());$("waTentang").href="https://wa.me/"+WA}
