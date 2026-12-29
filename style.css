@@ -338,3 +338,4 @@ header.hero .btn{display:inline-block;margin:0 8px 8px 0;padding:10px 18px;font-
 .petaHasil{max-height:28dvh;overflow:auto}.petaPilih .leaflet-control-layers-list{padding:0;margin:0}.petaPilih .leaflet-control-layers label{display:flex;gap:6px;align-items:center;margin:0}.petaPilih .leaflet-control-layers input{min-height:0;width:auto}
 #spanduk{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0}#spanduk.tanpa{background:#07182c;padding-bottom:24px}#spanduk.tanpa>.vlatar,#spanduk.tanpa::after{display:none}
 #spanduk p a,#halTentang .tkepala p a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:999px;background:#07182c99;color:#fff;font-weight:700;text-decoration:none}#spanduk p a:hover,#halTentang .tkepala p a:hover{background:#fff;color:#07182c}
+#spanduk{white-space:normal;cursor:auto;font-weight:400;text-align:left}
