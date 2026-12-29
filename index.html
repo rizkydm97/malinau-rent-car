@@ -14,7 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
 
-<script>if(!location.pathname.startsWith('/admin')){document.documentElement.classList.add('muat');setTimeout(()=>document.documentElement.classList.remove('muat'),15000);if(!location.hash){history.scrollRestoration='manual'}}</script>
+<style>.adm-muat :is(.bar,header,main,footer,#wa){display:none!important}.adm-muat body::before{content:"Memuat admin…";position:fixed;inset:0;display:grid;place-items:center;font:600 1rem system-ui,sans-serif;color:#6b7a90}</style>
+<script>if(location.pathname.startsWith('/admin')){document.documentElement.classList.add('adm-muat');setTimeout(()=>document.documentElement.classList.remove('adm-muat'),15000)}
+if(!location.pathname.startsWith('/admin')){document.documentElement.classList.add('muat');setTimeout(()=>document.documentElement.classList.remove('muat'),15000);if(!location.hash){history.scrollRestoration='manual'}}</script>
 </head><body>
 <div class="bar"><nav class="w"><a class="logo" href="#">Malinau Prestige</a><a class="cc" id="cc" href="#pesan">Layanan pelanggan<br><b>Chat WhatsApp</b></a><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><div class="menu" id="menu"><details id="produk"><summary>Produk ▾</summary><div><a href="#pesan" data-pr="Dengan sopir">Mobil dengan sopir</a><a href="#pesan" data-pr="Lepas kunci">Mobil tanpa sopir</a><a href="#pesan" data-pr="Motor">Motor</a><a href="#pesan" data-pr="wa">Sewa bulanan atau proyek</a></div></details><a href="#armada">Armada</a><a href="#tentang">Tentang Kami</a><a href="#layanan">Layanan</a><a href="#antar">Antar Jemput</a><a href="#wisata">Wisata</a><a href="#faq">FAQ</a><a href="#cek">Cek Pesanan</a></div><a class="btn" href="#pesan">Pesan</a></nav></div>
 <header class="hero"><div class="tirai"></div>
