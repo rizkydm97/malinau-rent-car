@@ -59,7 +59,7 @@ function detail(m,asal){const utama=gbr(m[5]||m[4]+".webp",m[0]),kecilan=el("div
 buka(tbl([asal?"← Kembali ke daftar":"← Kembali",kembali,"in"]),el("h2",m[0]),utama,kecilan,el("p",spek(m[1],m[2])),d,info(m),a);if(asal)mundur=kembali}
 $("bukaMobil").onclick=$("gantiMobil").onclick=daftar;
 const bukaMenu=o=>{$("menu").classList.toggle("buka",o);$("burger").setAttribute("aria-expanded",o)};
-$("burger").onclick=()=>bukaMenu(!$("menu").classList.contains("buka"));$("menu").onclick=()=>bukaMenu(false);
+$("burger").onclick=()=>bukaMenu(!$("menu").classList.contains("buka"));$("menu").onclick=()=>bukaMenu(false);document.querySelector(".bar nav>a.btn").addEventListener("click",()=>bukaMenu(false));addEventListener("hashchange",()=>bukaMenu(false));
 $("walk").onclick=()=>{const f=el("form","","langsung");f.noValidate=true;
 const isian=(id,t,tipe)=>{const l=el("label",t),i=el("input","","in wide");i.id=id;i.type=tipe||"text";l.append(i);f.append(l);return i};
 const nm=isian("wn","Nama penyewa"),hp=isian("wh","Nomor WhatsApp","tel"),nik=isian("wk","NIK"),al=isian("wa2","Alamat"),a=isian("wm","Mulai","datetime-local"),b=isian("ws","Selesai","datetime-local");
@@ -204,7 +204,7 @@ $("contoh").onclick=()=>{let p=P.find(p=>p.kode=="MP-CONTOH");if(!p){p={kode:"MP
 addEventListener("hashchange",rute);admin();rute();
 //@@
 (()=>{
-const q=Object.assign(document.createElement("input"),{id:"cariMobil",className:"in",type:"search",placeholder:"Cari mobil atau motor, misalnya Avanza atau NMAX"});
+const q=Object.assign(document.createElement("input"),{id:"cariMobil",className:"in",type:"search",placeholder:"Cari mobil atau motor"});
 q.setAttribute("aria-label","Cari kendaraan");
 const d=Object.assign(document.createElement("div"),{id:"daftar"});
 $("kat").before(q);$("ths").after(d);
@@ -627,7 +627,7 @@ Pilih Kendaraan|Choose a Vehicle
 Cari nama mobil atau motor|Search car or motorbike name
 ← Kembali ke daftar|← Back to list
 Pilih mobil atau motor… ▾|Choose a car or motorbike… ▾
-Cari mobil atau motor, misalnya Avanza atau NMAX|Search cars or motorbikes, e.g. Avanza or NMAX
+Cari mobil atau motor|Search cars or motorbikes
 Cari kendaraan|Search vehicles
 Kendaraan tidak ditemukan. Coba kata lain.|No vehicles found. Try another word.
 Detail mobil belum diisi.|No car details yet.

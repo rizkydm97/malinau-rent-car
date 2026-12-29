@@ -339,3 +339,25 @@ header.hero .btn{display:inline-block;margin:0 8px 8px 0;padding:10px 18px;font-
 #spanduk{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0}#spanduk.tanpa{background:#07182c;padding-bottom:24px}#spanduk.tanpa>.vlatar,#spanduk.tanpa::after{display:none}
 #spanduk p a,#halTentang .tkepala p a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:999px;background:#07182c99;color:#fff;font-weight:700;text-decoration:none}#spanduk p a:hover,#halTentang .tkepala p a:hover{background:#fff;color:#07182c}
 #spanduk{white-space:normal;cursor:auto;font-weight:400;text-align:left}
+
+/* HP dan tablet: tombol Pesan, menu garis 3, dan tombol pilih kendaraan */
+@media(max-width:1180px){
+.bar nav{gap:8px}
+.bar nav>a.btn{display:inline-flex;align-items:center;margin-left:0;padding:8px 14px;font-size:.85rem;min-height:40px;white-space:nowrap}
+.bar nav>.logo{margin-right:auto}
+.bar nav>#bhs{margin-left:0}
+html:has(#menu.buka){overflow:hidden}
+.menu.buka{height:calc(100vh - 100%);height:calc(100dvh - 100%);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start}
+.menu.buka>*{flex-shrink:0}
+html:has(#menu.buka) #wa{display:none}
+}
+@media(max-width:400px){
+.bar nav{gap:6px;padding-inline:10px}
+.bar .logo{font-size:.9rem}
+.bar nav>a.btn{padding:8px 10px}
+.bar #bhs button{padding-inline:7px}
+}
+@media(max-width:640px){
+#isian>.f:has(#bukaMobil){border:0;padding:0}
+#bukaMobil,#bukaMobil.terisi{min-height:52px;margin-top:6px!important;padding:12px 16px!important;text-align:center!important;border:0!important;border-radius:12px;background:var(--blue)!important;color:#fff!important}
+}
