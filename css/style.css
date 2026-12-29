@@ -382,8 +382,6 @@ html:has(#menu.buka) #wa{display:none}
 #armada #foto{grid-area:foto;min-width:0}
 #armada #foto::after{left:8%;right:8%;bottom:0;height:15%;filter:none;background:radial-gradient(ellipse,#fff 40%,#cfe4fc 70%);box-shadow:0 9px 0 #b9d5f5,0 18px 26px #5b93d055}
 #armada #foto img{filter:drop-shadow(0 16px 14px #16345c44)}
-.deret{position:relative;margin-top:18px}
-#armada .deret .ths{margin-top:0;padding-block:4px 12px;scroll-behavior:smooth}
 @media(max-width:860px){#armada .panggung{grid-template-columns:minmax(0,1fr);grid-template-areas:"judul" "foto" "harga" "tombol"}#armada .bawah>div:last-child{justify-self:stretch;justify-content:center}}
 
 /* ===== Halaman detail: panggung biru tua + kartu "Tentang" ===== */
@@ -461,3 +459,4 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 .db>.alat:last-child .lbl.Selesai{background:#e3f6ec;color:#17784a;padding:8px 16px}
 .db>.alat:last-child .lbl.Menunggu{background:#fff1d6;color:#8a5a00;padding:8px 16px}
 .db>.alat:last-child .lbl::before{content:"● "}
+#armada #daftar{margin-top:18px}

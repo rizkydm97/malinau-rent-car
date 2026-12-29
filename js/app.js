@@ -1264,10 +1264,10 @@ const sorot=el("div","","sorot"),lbl=el("span","","lbl"),judul=el("h3"),ket=el("
 let lalu="";
 const isi=()=>{const m=M.find(m=>m[0]==$("nm").textContent);if(!m||m[0]==lalu)return;lalu=m[0];lbl.textContent=m[1];judul.textContent=m[0];ket.textContent=DS[m[1]]||DS.MPV};
 new MutationObserver(isi).observe($("nm"),{childList:true,characterData:true,subtree:true});isi();
-const deret=el("div","","deret");ths.before(deret);deret.append(ths);
-/* deretan ikut bergeser ke kendaraan yang sedang tampil */
-const ikut=()=>{const b=ths.querySelector(".on");if(b)ths.scrollTo({left:b.offsetLeft-(ths.clientWidth-b.offsetWidth)/2,behavior:"instant"})};
-new MutationObserver(ikut).observe(ths,{childList:true});ikut();
+/* deretan foto (#daftar) ikut bergeser ke kendaraan yang sedang tampil */
+const ikut=()=>requestAnimationFrame(()=>{const d=$("daftar");if(!d)return;const b=[...d.children].find(b=>b.firstChild&&b.firstChild.textContent==$("nm").textContent);if(!b)return;
+const r=d.getBoundingClientRect(),c=b.getBoundingClientRect();d.scrollTo({left:d.scrollLeft+c.left-r.left-(d.clientWidth-c.width)/2,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+new MutationObserver(ikut).observe($("nm"),{childList:true,characterData:true,subtree:true});ikut();
 $("lapis").addEventListener("click",e=>{const b=e.target.closest(".db>.alat button");if(b)[...b.parentNode.children].forEach(x=>x.className=x==b?"btn":"in")});
 new MutationObserver(()=>{const b=$("lapis").querySelector(".db>.alat:first-of-type button");if(b&&!b.parentNode.querySelector(".btn"))b.className="btn"}).observe($("lapis"),{childList:true})})();
 
