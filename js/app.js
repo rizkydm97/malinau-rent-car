@@ -1625,16 +1625,18 @@ muat()})();
 const baca=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
 const tautan=(k,v)=>!v?"":/^https?:\/\//i.test(v)?v:/^(www\.)?[\w-]+\.(com|be)\//i.test(v)?"https://"+v:SOS[k][1]+encodeURIComponent(v.replace(/^@/,""));
 function isi(){const s=baca("sosmed"),a=baca("atur"),no=a.wa||"",kaki=document.querySelector("footer.kaki");
-kaki.querySelectorAll("[data-s]").forEach(x=>{const u=tautan(x.dataset.s,s[x.dataset.s]);x.hidden=!u;if(u)x.href=u});
+kaki.querySelectorAll("[data-s]").forEach(x=>{const u=tautan(x.dataset.s,s[x.dataset.s]);if(u){x.href=u;x.target="_blank";x.removeAttribute("role")}else{x.href="#";x.removeAttribute("target");x.setAttribute("role","button")}});
 $("kakiAlamat").textContent=a.alamat||"Malinau, Kalimantan Utara";$("kakiWa").href="https://wa.me/"+(no||WA);
 const baris=(id,teks,href)=>{const li=$(id),x=li.querySelector("a");li.hidden=!teks;x.textContent=teks;x.href=href};
 const lokal=no.replace(/^62/,"0");baris("kakiTelp",lokal.replace(/(\d{4})(?=\d)/g,"$1 "),"tel:+"+no);baris("kakiEmail",s.email||"","mailto:"+(s.email||""))}
 isi();addEventListener("hashchange",isi);addEventListener("click",()=>setTimeout(isi));
+const notif=document.createElement("div");notif.setAttribute("role","status");notif.style.cssText="position:fixed;left:50%;bottom:84px;translate:-50% 0;z-index:999;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:30px;border:1px solid #c99748;background:#001b41;color:#fff;font-weight:700;text-align:center;box-shadow:0 8px 24px #0006";let jeda;
+document.querySelectorAll("footer [data-s]").forEach(x=>x.addEventListener("click",e=>{if(x.getAttribute("role")!="button")return;e.preventDefault();notif.textContent=x.getAttribute("aria-label")+" belum tersedia. Silakan hubungi kami lewat WhatsApp.";document.body.append(notif);clearTimeout(jeda);jeda=setTimeout(()=>notif.remove(),3000)}));
 document.querySelectorAll("[data-kaki]").forEach(x=>x.addEventListener("click",e=>{e.preventDefault();document.querySelector('#produk [data-pr="'+x.dataset.kaki+'"]').click()}));
 
 const set=document.querySelector('#admin [data-p="set"]');if(!set)return;
 const kotak=document.createElement("details");kotak.className="lipat";
-kotak.innerHTML='<summary>Sosial media dan email (bagian bawah halaman)</summary><div class="c"><p>Isi tautan lengkap atau nama akun. Ikon yang dikosongkan tidak ditampilkan.</p></div>';
+kotak.innerHTML='<summary>Sosial media dan email (bagian bawah halaman)</summary><div class="c"><p>Isi tautan lengkap atau nama akun. Ikon yang belum diisi tetap tampil, dan pengunjung mendapat pemberitahuan saat menekannya.</p></div>';
 const c=kotak.lastElementChild,isian={},awal=baca("sosmed");
 for(const [k,n] of [...Object.entries(SOS).map(([k,v])=>[k,v[0]]),["email","Email"]]){const l=document.createElement("label"),i=document.createElement("input");l.textContent=n;i.className="in wide";i.type=k=="email"?"email":"text";i.value=awal[k]||"";l.append(i);c.append(l);isian[k]=i}
 const b=document.createElement("button"),info=document.createElement("p");b.type="button";b.className="btn";b.textContent="Simpan";info.setAttribute("role","status");
