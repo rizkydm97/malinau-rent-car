@@ -1174,9 +1174,14 @@ kelola();tampil()})();
 /* penanda menu: bagian yang sedang dilihat */
 (()=>{const links=[...document.querySelectorAll(".menu>a")];
 /* cara dan syarat tidak punya menu sendiri, ikut Layanan */
-const peta={armada:"armada",tentang:"tentang",layanan:"layanan",cara:"layanan",syarat:"layanan",antar:"antar",wisata:"wisata",faq:"faq"};
+const peta={armada:"armada",tentang:"tentang",layanan:"layanan",cara:"layanan",syarat:"layanan",antar:"antar",wisata:"wisata",testimoni:"testimoni",faq:"faq"};
+const produk=document.querySelector("#produk>summary");
+const gaya=document.createElement("style");gaya.textContent="#produk>summary.aktif{color:var(--blue);text-decoration:underline;text-underline-offset:10px;text-decoration-thickness:3px}.bar.atas .menu:not(.buka) #produk>summary.aktif{color:#a9dcff}";document.head.append(gaya);
 function tandai(){const h=location.hash.slice(1);let aktif="";
+produk.classList.toggle("aktif",h=="pesan");
 if(h=="cek"||h=="admin"||h=="tentang")aktif=h;
+/* halaman menu yang berdiri sendiri: langsung tandai sesuai halamannya */
+else if(document.querySelector("header.hero").hidden&&peta[h])aktif=peta[h];
 else{const batas=document.querySelector(".bar").offsetHeight+120;
 Object.keys(peta).forEach(id=>{const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<=batas)aktif=peta[id]});
 const f=document.getElementById("faq");if(f.offsetParent&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)aktif="faq"}
