@@ -1238,12 +1238,14 @@ setInterval(jalan,4000);jalan()})();
 /* tombol silang di semua kotak yang muncul, supaya gampang ditutup */
 (()=>{const gaya=document.createElement("style");
 gaya.textContent='.xtutup{width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:700 1.1rem/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003;display:grid;place-items:center}'
-+'#lapis>.xtutup{position:fixed;z-index:30;top:calc(32px + env(safe-area-inset-top,0px));right:max(16px,calc(50vw - 348px))}#lapis .kertas{padding-top:64px}'
++'.xbar{position:sticky;top:-24px;z-index:6;display:flex;justify-content:flex-end;margin:-28px -28px 8px;padding:12px;background:var(--card);border-radius:18px 18px 0 0}'
++'@media(max-width:640px){.xbar{margin:-16px -16px 8px}}#lapis .xbar~#saringK{top:40px!important;box-shadow:none!important}'
 +'dialog>.xtutup{position:absolute;top:8px;right:8px;z-index:30}dialog[open]{padding-top:56px!important}';
 document.head.append(gaya);
 const silang=aksi=>{const b=document.createElement("button");b.type="button";b.className="xtutup noprint";b.textContent="✕";b.setAttribute("aria-label","Tutup");b.onclick=e=>{e.stopPropagation();aksi()};return b};
 function pasang(){const lapis=document.getElementById("lapis");
-/* ditaruh di akhir kotak, karena kode lain memakai tombol pertama sebagai tombol Kembali */
-if(lapis.firstElementChild&&!lapis.querySelector(":scope>.xtutup"))lapis.append(silang(()=>{lapis.hidden=true}));
+/* X punya baris sendiri supaya tidak menimpa isi; halaman detail (penuh) sudah punya tombol Kembali */
+const kertas=lapis.firstElementChild;
+if(kertas&&lapis.className!="penuh"&&!kertas.querySelector(":scope>.xbar")){const bar=document.createElement("div");bar.className="xbar noprint";bar.append(silang(()=>{lapis.hidden=true}));kertas.prepend(bar)}
 document.querySelectorAll("dialog").forEach(d=>{if(!d.querySelector(":scope>.xtutup"))d.append(silang(()=>{if(d.dispatchEvent(new Event("cancel",{cancelable:true})))d.close()}))})}
 new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});pasang()})();
