@@ -890,7 +890,7 @@ buka:{clipPath:'inset(0 100% 0 0)'},putar:{opacity:0,rotate:'-5deg',translate:'0
 /* [elemen, gerakan (bergantian), jeda antar elemen dalam ms] */
 const aturan=[
 ['main section:not(.adm) h2',['buka'],0],
-['#tentang .baris>div:first-child>:not(h2)',['kiri'],120],['#tfoto',['kanan'],0],
+['#tentang .baris>div:first-child>:not(h2):not(a)',['kiri'],120],['#tfoto',['kanan'],0],
 ['#layanan .gb',['kiri','kanan'],0],['#layanan .baris>div:not(.gb)',['kanan','kiri'],0],
 ['#cara .alur li',['balik'],140],['#syarat .c',['kiri','kanan'],0],
 ['#antar .c',['putar'],130],['.gal figure',['besar'],90],['#faq details',['kanan'],90],
@@ -1155,6 +1155,8 @@ document.addEventListener("click",e=>{if(!d.contains(e.target))d.open=false})})(
 //@@
 (()=>{const t=$("tentang"),kiri=t.querySelector(".baris>div"),p=kiri.querySelectorAll("p"),kartu=t.querySelector(".g"),hal=$("halTentang");
 const tmb=Object.assign(document.createElement("a"),{className:"btn",href:"#tentang",textContent:"Lihat selengkapnya"});tmb.style.marginTop="18px";
+/* tetap terbuka walau alamat sudah #tentang */
+tmb.addEventListener("click",e=>{e.preventDefault();if(location.hash=="#tentang")dispatchEvent(new HashChangeEvent("hashchange"));else location.hash="tentang"});
 p[1].hidden=true;kiri.append(tmb);
 hal.querySelector(".biru").before(kartu);kartu.classList.add("w");kartu.style.paddingBottom="56px";
 hal.querySelectorAll(":scope>.w.dua p").forEach((x,i)=>{if(i<2&&p[i])x.innerHTML=p[i].innerHTML});
