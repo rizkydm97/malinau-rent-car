@@ -384,9 +384,7 @@ html:has(#menu.buka) #wa{display:none}
 #armada #foto img{filter:drop-shadow(0 16px 14px #16345c44)}
 .deret{position:relative;margin-top:18px}
 #armada .deret .ths{margin-top:0;padding-block:4px 12px;scroll-behavior:smooth}
-#armada .deret>button{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;padding:0;box-shadow:0 6px 16px #1d4f8c33;background:#fff;color:var(--blue);font-size:1.3rem}
-#armada .deret>.mundur{left:-20px}#armada .deret>.maju{right:-20px}
-@media(max-width:860px){#armada .panggung{grid-template-columns:minmax(0,1fr);grid-template-areas:"judul" "foto" "harga" "tombol"}#armada .bawah>div:last-child{justify-self:stretch;justify-content:center}#armada .deret>.mundur{left:-10px}#armada .deret>.maju{right:-10px}}
+@media(max-width:860px){#armada .panggung{grid-template-columns:minmax(0,1fr);grid-template-areas:"judul" "foto" "harga" "tombol"}#armada .bawah>div:last-child{justify-self:stretch;justify-content:center}}
 
 /* ===== Halaman detail: panggung biru tua + kartu "Tentang" ===== */
 #lapis.penuh{background:#eef5fe}
@@ -402,13 +400,11 @@ html:has(#menu.buka) #wa{display:none}
 .db>.alat:last-child b{font-size:1.2rem;border-left:2px solid var(--ln);padding-left:18px}
 #armada #foto{margin-bottom:28px}
 #armada .bawah>div:last-child{position:relative;z-index:3}
-@media(max-width:860px){#armada #kiri,#armada #kanan{position:static;translate:none;flex:none;background:#fff}}
 @media(max-width:640px){#armada .bawah>div:last-child{gap:8px}#armada #lihat,#armada #pilih{padding-inline:8px;white-space:nowrap}}
-/* HP: panah di kiri-kanan kendaraan; panah deretan kecil disembunyikan (cukup digeser jari) */
-@media(max-width:860px){#armada .bawah>div:last-child{position:static}
-#armada #kiri,#armada #kanan{position:absolute;top:var(--tengah-foto,50%);translate:0 -50%;z-index:3;width:42px;height:42px;background:#ffffffe6;box-shadow:0 4px 12px #1d4f8c2e}
-#armada #kiri{left:0}#armada #kanan{right:0}
-#armada .deret>button{display:none}}
+/* satu pasang panah saja, di kiri-kanan kendaraan (HP dan laptop) */
+#armada .bawah>div:last-child{position:static}
+#armada #kiri,#armada #kanan{position:absolute;top:var(--tengah-foto,50%);translate:0 -50%;z-index:3;flex:none;width:42px;height:42px;padding:0;background:#ffffffe6;box-shadow:0 4px 12px #1d4f8c2e}
+#armada #kiri{left:var(--kiri-foto,0px)}#armada #kanan{right:auto;left:var(--kanan-foto,calc(100% - 42px))}
 
 /* ===== Bagian bawah beranda: gaya mockup ===== */
 main #tentang,main #layanan,main #testimoni,main #wisata,main #faq,main #cara{position:relative;clip-path:inset(0 -100vmax);padding-block:48px}
@@ -461,3 +457,7 @@ main #faq h2{color:var(--tx)}
 #faq summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--blue)}
 #faq details[open] summary::after{content:"\2212"}
 body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
+/* status ketersediaan: keterangan, bukan tombol */
+.db>.alat:last-child .lbl.Selesai{background:#e3f6ec;color:#17784a;padding:8px 16px}
+.db>.alat:last-child .lbl.Menunggu{background:#fff1d6;color:#8a5a00;padding:8px 16px}
+.db>.alat:last-child .lbl::before{content:"● "}
