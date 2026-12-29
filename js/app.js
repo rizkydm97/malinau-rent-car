@@ -1238,33 +1238,12 @@ setInterval(jalan,4000);jalan()})();
 /* tombol silang di semua kotak yang muncul, supaya gampang ditutup */
 (()=>{const gaya=document.createElement("style");
 gaya.textContent='.xtutup{width:40px;height:40px;min-height:0;padding:0;margin:0;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:700 1.1rem/1 sans-serif;cursor:pointer;box-shadow:0 4px 12px #0003;display:grid;place-items:center}'
-+'.xbar{position:sticky;top:-24px;z-index:6;display:flex;justify-content:flex-end;margin:-28px -28px 8px;padding:12px;background:var(--card);border-radius:18px 18px 0 0}'
-+'@media(max-width:640px){.xbar{margin:-16px -16px 8px}}#lapis .xbar~#saringK{top:40px!important;box-shadow:none!important}'
++'#lapis>.xtutup{position:fixed;z-index:30;top:calc(32px + env(safe-area-inset-top,0px));right:max(16px,calc(50vw - 348px))}#lapis .kertas{padding-top:64px}'
 +'dialog>.xtutup{position:absolute;top:8px;right:8px;z-index:30}dialog[open]{padding-top:56px!important}';
 document.head.append(gaya);
 const silang=aksi=>{const b=document.createElement("button");b.type="button";b.className="xtutup noprint";b.textContent="✕";b.setAttribute("aria-label","Tutup");b.onclick=e=>{e.stopPropagation();aksi()};return b};
 function pasang(){const lapis=document.getElementById("lapis");
-/* X punya baris sendiri supaya tidak menimpa isi; halaman detail (penuh) sudah punya tombol Kembali */
-const kertas=lapis.firstElementChild;
-if(kertas&&lapis.className!="penuh"&&!kertas.querySelector(":scope>.xbar")){const bar=document.createElement("div");bar.className="xbar noprint";bar.append(silang(()=>{lapis.hidden=true}));kertas.prepend(bar)}
+/* ditaruh di akhir kotak, karena kode lain memakai tombol pertama sebagai tombol Kembali */
+if(lapis.firstElementChild&&!lapis.querySelector(":scope>.xtutup"))lapis.append(silang(()=>{lapis.hidden=true}));
 document.querySelectorAll("dialog").forEach(d=>{if(!d.querySelector(":scope>.xtutup"))d.append(silang(()=>{if(d.dispatchEvent(new Event("cancel",{cancelable:true})))d.close()}))})}
 new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});pasang()})();
-
-//@@
-/* desain armada: judul besar di kiri foto, panah di deretan kendaraan, tab aktif di halaman detail */
-(()=>{const panggung=document.querySelector("#armada .panggung"),ths=$("ths");if(!panggung||!ths)return;
-const DS={Motor:"Motor matic yang irit dan praktis untuk keliling kota.",MPV:"MPV tiga baris yang nyaman untuk keluarga dan perjalanan dinas.",SUV:"SUV tangguh dan lega untuk tamu penting dan perjalanan jauh.","4x4":"Penggerak 4x4 untuk lokasi proyek dan medan berat."};
-const sorot=el("div","","sorot"),lbl=el("span","","lbl"),judul=el("h3"),ket=el("p");sorot.append(lbl,judul,ket);panggung.prepend(sorot);
-let lalu="";
-const isi=()=>{const m=M.find(m=>m[0]==$("nm").textContent);if(!m||m[0]==lalu)return;lalu=m[0];lbl.textContent=m[1];judul.textContent=m[0];ket.textContent=DS[m[1]]||DS.MPV};
-new MutationObserver(isi).observe($("nm"),{childList:true,characterData:true,subtree:true});isi();
-const deret=el("div","","deret");ths.before(deret);
-const panah=(teks,kelas,arahnya,nama)=>{const b=el("button",teks,"bulat "+kelas);b.type="button";b.setAttribute("aria-label",nama);b.onclick=()=>ths.scrollBy({left:arahnya*ths.clientWidth*.8,behavior:"smooth"});return b};
-deret.append(panah("‹","mundur",-1,"Geser daftar ke kiri"),ths,panah("›","maju",1,"Geser daftar ke kanan"));
-$("lapis").addEventListener("click",e=>{const b=e.target.closest(".db>.alat button");if(b)[...b.parentNode.children].forEach(x=>x.className=x==b?"btn":"in")});
-new MutationObserver(()=>{const b=$("lapis").querySelector(".db>.alat:first-of-type button");if(b&&!b.parentNode.querySelector(".btn"))b.className="btn"}).observe($("lapis"),{childList:true})})();
-
-//@@
-/* tinggi tengah foto, dipakai CSS untuk menaruh panah di HP */
-(()=>{const p=document.querySelector("#armada .panggung"),f=$("foto");if(!p||!f||!window.ResizeObserver)return;
-const ukur=()=>p.style.setProperty("--tengah-foto",f.offsetTop+f.offsetHeight/2+"px"),o=new ResizeObserver(ukur);o.observe(p);o.observe(f);ukur()})();
