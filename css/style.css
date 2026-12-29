@@ -362,3 +362,45 @@ html:has(#menu.buka) #wa{display:none}
 #bukaMobil,#bukaMobil.terisi{min-height:52px;margin-top:6px!important;padding:12px 16px!important;text-align:center!important;border:0!important;border-radius:12px;background:var(--blue)!important;color:#fff!important}
 }
 
+
+/* ===== Armada: tema terang berlatar gelombang biru ===== */
+#armada{--tx:#10254a;--mu:#51627f;--card:#fff;--ln:#d5e3f5;--bg:#fff;color:var(--tx);background:#eef6ff url(/assets/latar-armada.webp) center/cover no-repeat}
+#armada h2,#armada h3{color:var(--tx)}
+#armada .pil button,#armada .bulat{background:#ffffffd9;border-color:#bcd4f0;color:var(--tx)}
+#armada .pil button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#armada input{background-color:#fff;color:var(--tx);border-color:var(--ln);color-scheme:light}
+#armada .panggung{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"judul foto" "harga foto" "harga tombol";column-gap:20px;align-items:center;overflow:visible}
+#armada .bawah{display:contents}
+#armada .sorot{grid-area:judul;align-self:end}
+#armada .sorot .lbl{background:var(--blue);color:#fff}
+#armada .sorot h3{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:10px 0}
+#armada .sorot p{color:var(--mu);margin:0 0 16px}
+#armada .bawah>div:first-child{grid-area:harga;align-self:start;width:auto}
+#armada .bawah>div:last-child{grid-area:tombol;width:auto;justify-self:end;justify-content:flex-end;flex-wrap:wrap}
+#armada #nm{font-size:1.3rem;margin:2px 0}
+#armada #hg{font-weight:700}
+#armada #foto{grid-area:foto;min-width:0}
+#armada #foto::after{left:8%;right:8%;bottom:0;height:15%;filter:none;background:radial-gradient(ellipse,#fff 40%,#cfe4fc 70%);box-shadow:0 9px 0 #b9d5f5,0 18px 26px #5b93d055}
+#armada #foto img{filter:drop-shadow(0 16px 14px #16345c44)}
+.deret{position:relative;margin-top:18px}
+#armada .deret .ths{margin-top:0;padding-block:4px 12px;scroll-behavior:smooth}
+#armada .deret>button{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;padding:0;box-shadow:0 6px 16px #1d4f8c33;background:#fff;color:var(--blue);font-size:1.3rem}
+#armada .deret>.mundur{left:-20px}#armada .deret>.maju{right:-20px}
+@media(max-width:860px){#armada .panggung{grid-template-columns:minmax(0,1fr);grid-template-areas:"judul" "foto" "harga" "tombol"}#armada .bawah>div:last-child{justify-self:stretch;justify-content:center}#armada .deret>.mundur{left:-10px}#armada .deret>.maju{right:-10px}}
+
+/* ===== Halaman detail: panggung biru tua + kartu "Tentang" ===== */
+#lapis.penuh{background:#eef5fe}
+.dh{background:#031433 url(/assets/latar-detail.webp) center top/100% 135% no-repeat}
+.dh .pijak::after{border-width:3px;border-color:#5cc0ff;box-shadow:0 0 30px #1590ff,inset 0 0 30px #1590ff99}
+.dh .info4 div{background:#06204a99;border-color:#ffffff40}
+.penuh .db{--tx:#10254a;--mu:#51627f;--card:#fff;--ln:#d9e5f5;--bg:#f4f8fe;color:var(--tx);max-width:1100px;margin:24px auto calc(40px + env(safe-area-inset-bottom,0px));padding:28px clamp(18px,4vw,48px);background:#fff;border-radius:22px;box-shadow:0 14px 40px #1d4f8c1f}
+@media(max-width:1132px){.penuh .db{margin-inline:12px}}
+.db h3{border-left:5px solid var(--blue);padding-left:16px;margin:0 0 14px;color:var(--tx)}
+.db>.alat .in,.db>.alat .btn{flex:0 0 auto;border-radius:40px;min-height:40px;padding:8px 22px}
+.db>.alat:last-child{gap:18px;margin-top:18px}
+.db>.alat:last-child .lbl{font-size:.95rem;padding:12px 24px;background:var(--blue);color:#fff}
+.db>.alat:last-child b{font-size:1.2rem;border-left:2px solid var(--ln);padding-left:18px}
+#armada #foto{margin-bottom:28px}
+#armada .bawah>div:last-child{position:relative;z-index:3}
+@media(max-width:860px){#armada #kiri,#armada #kanan{position:static;translate:none;flex:none;background:#fff}}
+@media(max-width:640px){#armada .bawah>div:last-child{gap:8px}#armada #lihat,#armada #pilih{padding-inline:8px;white-space:nowrap}}

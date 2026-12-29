@@ -1249,3 +1249,17 @@ const kertas=lapis.firstElementChild;
 if(kertas&&lapis.className!="penuh"&&!kertas.querySelector(":scope>.xbar")){const bar=document.createElement("div");bar.className="xbar noprint";bar.append(silang(()=>{lapis.hidden=true}));kertas.prepend(bar)}
 document.querySelectorAll("dialog").forEach(d=>{if(!d.querySelector(":scope>.xtutup"))d.append(silang(()=>{if(d.dispatchEvent(new Event("cancel",{cancelable:true})))d.close()}))})}
 new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});pasang()})();
+
+//@@
+/* desain armada: judul besar di kiri foto, panah di deretan kendaraan, tab aktif di halaman detail */
+(()=>{const panggung=document.querySelector("#armada .panggung"),ths=$("ths");if(!panggung||!ths)return;
+const DS={Motor:"Motor matic yang irit dan praktis untuk keliling kota.",MPV:"MPV tiga baris yang nyaman untuk keluarga dan perjalanan dinas.",SUV:"SUV tangguh dan lega untuk tamu penting dan perjalanan jauh.","4x4":"Penggerak 4x4 untuk lokasi proyek dan medan berat."};
+const sorot=el("div","","sorot"),lbl=el("span","","lbl"),judul=el("h3"),ket=el("p");sorot.append(lbl,judul,ket);panggung.prepend(sorot);
+let lalu="";
+const isi=()=>{const m=M.find(m=>m[0]==$("nm").textContent);if(!m||m[0]==lalu)return;lalu=m[0];lbl.textContent=m[1];judul.textContent=m[0];ket.textContent=DS[m[1]]||DS.MPV};
+new MutationObserver(isi).observe($("nm"),{childList:true,characterData:true,subtree:true});isi();
+const deret=el("div","","deret");ths.before(deret);
+const panah=(teks,kelas,arahnya,nama)=>{const b=el("button",teks,"bulat "+kelas);b.type="button";b.setAttribute("aria-label",nama);b.onclick=()=>ths.scrollBy({left:arahnya*ths.clientWidth*.8,behavior:"smooth"});return b};
+deret.append(panah("‹","mundur",-1,"Geser daftar ke kiri"),ths,panah("›","maju",1,"Geser daftar ke kanan"));
+$("lapis").addEventListener("click",e=>{const b=e.target.closest(".db>.alat button");if(b)[...b.parentNode.children].forEach(x=>x.className=x==b?"btn":"in")});
+new MutationObserver(()=>{const b=$("lapis").querySelector(".db>.alat:first-of-type button");if(b&&!b.parentNode.querySelector(".btn"))b.className="btn"}).observe($("lapis"),{childList:true})})();
