@@ -1558,3 +1558,63 @@ g("err").textContent="Masih ada "+salah.length+" isian yang perlu dilengkapi.";
 const k=kotak(salah[0]);k.scrollIntoView({behavior:"smooth",block:"center"});(k.querySelector("input:not([type=hidden]),button")||k).focus({preventScroll:true})},true);
 ["input","change","click"].forEach(ev=>form.addEventListener(ev,()=>setTimeout(()=>{const l=form.querySelectorAll(".kurang-isi");if(!l.length)return;
 Object.keys(CEK).forEach(id=>{if(kotak(id).classList.contains("kurang-isi"))tanda(id,CEK[id]())});if(!form.querySelector(".kurang-isi"))g("err").textContent=""},60)))})();
+
+//@@
+/* latar Persyaratan, Antar Jemput, dan Galeri: foto dan posisinya diatur admin, terpisah untuk HP dan laptop */
+(()=>{const BAGIAN={syarat:["Persyaratan Sewa","/assets/latar-syarat.webp"],antar:["Antar Jemput","/assets/latar-antar2.webp"],wisata:["Galeri Wisata","/assets/galeri-jembatan.webp"]};
+const AWAL={syarat:{hp:{x:66,y:50,z:100},pc:{x:50,y:50,z:100}},antar:{hp:{x:100,y:50,z:100},pc:{x:100,y:50,z:100}},wisata:{hp:{x:100,y:50,z:100},pc:{x:100,y:50,z:100}}};
+const baca=()=>{try{return JSON.parse(localStorage.getItem("latarAtur"))||{}}catch(e){return{}}};
+const foto=k=>localStorage.getItem("latarFoto_"+k)||"";
+const gaya=document.createElement("style");gaya.textContent=`
+main section.latar-sendiri::before{display:none!important}
+.latarku{position:absolute;top:0;right:calc(50% - 50vw);width:100vw;height:230px;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 24px,#000 62%,transparent);mask:linear-gradient(transparent,#000 24px,#000 62%,transparent)}
+.latarku img,.pratinjau img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--x) var(--y);transform-origin:var(--x) var(--y);transform:scale(var(--z))}
+@media(min-width:1001px){.latarku{width:min(70vw,1400px);height:290px;-webkit-mask:linear-gradient(90deg,transparent,#000 35%),linear-gradient(transparent,#000 24px,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 35%),linear-gradient(transparent,#000 24px,#000 82%,transparent);mask-composite:intersect}}
+.pratinjau{position:relative;overflow:hidden;border-radius:12px;border:2px solid var(--ln);background:#eef6ff;touch-action:none;cursor:grab;width:100%}
+.pratinjau img{pointer-events:none;user-select:none}
+.pratinjau.hp{max-width:390px;aspect-ratio:390/230}.pratinjau.pc{aspect-ratio:960/290}
+.pratinjau::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 62%,#eef6ff)}
+.pratinjau.pc::after{background:linear-gradient(90deg,#eef6ff,#eef6ff00 35%),linear-gradient(transparent 82%,#eef6ff)}
+.aturlatar{display:grid;gap:12px}.aturlatar input[type=range]{width:100%}.aturlatar .dua2{display:flex;gap:8px;flex-wrap:wrap}.aturlatar .dua2 button{flex:1;min-height:44px}.aturlatar .pilih-on{background:#0b63d1;color:#fff}`;document.head.append(gaya);
+const lebar=matchMedia("(min-width:1001px)");
+const atur=(k,d,semua)=>Object.assign({},AWAL[k][d],(semua[k]||{})[d]);
+const vars=(x,v)=>{x.style.setProperty("--x",v.x+"%");x.style.setProperty("--y",v.y+"%");x.style.setProperty("--z",v.z/100)};
+function pasang(){const semua=baca();for(const k in BAGIAN){const s=document.getElementById(k);if(!s)continue;let w=s.querySelector(":scope>.latarku");
+const f=foto(k),pakai=f||semua[k];s.classList.toggle("latar-sendiri",!!pakai);if(!pakai){w&&w.remove();continue}
+if(!w){w=document.createElement("div");w.className="latarku";const i=document.createElement("img");i.alt="";w.append(i);s.prepend(w)}
+const i=w.firstChild,src=f||BAGIAN[k][1];if(i.getAttribute("src")!=src)i.src=src;vars(w,atur(k,lebar.matches?"pc":"hp",semua))}}
+pasang();lebar.addEventListener("change",pasang);addEventListener("hashchange",pasang);
+
+const set=document.querySelector('#admin [data-p="set"]');if(!set)return;
+const kotak=document.createElement("details");kotak.className="lipat";
+kotak.innerHTML=`<summary>Latar Persyaratan, Antar Jemput, dan Galeri</summary><div class="c aturlatar">
+<label>Bagian<select class="in"></select></label>
+<label>Ganti foto (paling bagus foto melebar/landscape)<input type="file" accept="image/*" class="in"></label>
+<div class="dua2"><button type="button" class="in" data-d="hp">Atur untuk HP</button><button type="button" class="in" data-d="pc">Atur untuk laptop</button></div>
+<div class="pratinjau"><img alt="Pratinjau latar"></div>
+<small>Geser foto di kotak dengan jari atau mouse. Pratinjau ini perkiraan, hasil bisa sedikit beda tergantung lebar layar.</small>
+<label>Perbesar<input type="range" data-k="z" min="100" max="250"></label>
+<label>Kiri ↔ kanan<input type="range" data-k="x" min="0" max="100"></label>
+<label>Atas ↔ bawah<input type="range" data-k="y" min="0" max="100"></label>
+<div class="dua2"><button type="button" class="btn" data-a="simpan">Simpan posisi</button><button type="button" class="in" data-a="bawaan">Kembalikan bawaan</button></div>
+<p role="status"></p></div>`;
+set.append(kotak);
+const q=s=>kotak.querySelector(s),pilih=q("select"),file=q("[type=file]"),pr=q(".pratinjau"),img=pr.firstElementChild,status=q("[role=status]");
+for(const k in BAGIAN)pilih.add(new Option(BAGIAN[k][0],k));
+let d=innerWidth>1000?"pc":"hp",draf={};
+const muat=()=>{const k=pilih.value,s=baca();draf={hp:atur(k,"hp",s),pc:atur(k,"pc",s)};img.src=foto(k)||BAGIAN[k][1];tampil()};
+function tampil(){const v=draf[d];pr.className="pratinjau "+d;vars(pr,v);kotak.querySelectorAll("[data-k]").forEach(r=>r.value=v[r.dataset.k]);kotak.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("pilih-on",b.dataset.d==d))}
+pilih.onchange=()=>{status.textContent="";muat()};
+kotak.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{d=b.dataset.d;tampil()});
+kotak.querySelectorAll("[data-k]").forEach(r=>r.oninput=()=>{draf[d][r.dataset.k]=+r.value;tampil();status.textContent="Belum disimpan."});
+let awal=null;
+pr.onpointerdown=e=>{awal=[e.clientX,e.clientY];pr.setPointerCapture(e.pointerId)};
+pr.onpointerup=pr.onpointercancel=()=>awal=null;
+pr.onpointermove=e=>{if(!awal||!img.naturalWidth)return;const v=draf[d],W=pr.clientWidth,H=pr.clientHeight,c=Math.max(W/img.naturalWidth,H/img.naturalHeight)*v.z/100;
+const geser=(n,selisih,sisa)=>{if(sisa>1)v[n]=Math.max(0,Math.min(100,v[n]-selisih/sisa*100))};
+geser("x",e.clientX-awal[0],img.naturalWidth*c-W);geser("y",e.clientY-awal[1],img.naturalHeight*c-H);awal=[e.clientX,e.clientY];tampil();status.textContent="Belum disimpan."};
+q("[data-a=simpan]").onclick=()=>{const s=baca();s[pilih.value]=draf;localStorage.setItem("latarAtur",JSON.stringify(s));pasang();status.textContent="Posisi disimpan."};
+q("[data-a=bawaan]").onclick=()=>{const k=pilih.value,s=baca();delete s[k];localStorage.removeItem("latarFoto_"+k);localStorage.setItem("latarAtur",JSON.stringify(s));pasang();muat();status.textContent="Kembali ke latar bawaan."};
+file.onchange=()=>{const f=file.files[0],k=pilih.value;if(!f)return;createImageBitmap(f).then(g=>{const r=Math.min(1,1600/g.width),c=document.createElement("canvas");c.width=g.width*r;c.height=g.height*r;c.getContext("2d").drawImage(g,0,0,c.width,c.height);
+localStorage.setItem("latarFoto_"+k,c.toDataURL("image/webp",.8));pasang();muat();file.value="";status.textContent="Foto tersimpan. Atur posisinya lalu tekan Simpan posisi."}).catch(()=>status.textContent="Foto tidak bisa dibaca. Coba JPG, PNG, atau WebP.")};
+muat()})();
