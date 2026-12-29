@@ -703,29 +703,29 @@ body.diadmin>footer.kaki{display:none}
 .kaki-mobil{width:min(372px,100%);mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent),linear-gradient(transparent,#000 30%,#000 85%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent),linear-gradient(transparent,#000 30%,#000 85%,transparent);mask-composite:intersect}
 .kaki-kol{position:relative;min-width:0}
 body>footer .kaki-kol h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 1.15rem "Plus Jakarta Sans",sans-serif;color:#fff}
-.kaki-kol h3 svg{width:34px;height:34px;flex:none;fill:#e3b75c}
+.kaki-kol h3 svg{width:34px;height:34px;flex:none;fill:#5aa2ee}
 .kaki-kol ul{list-style:none;margin:0;padding:0}.kaki-kol li{display:flex;align-items:center;gap:10px;margin:0;min-height:42px;overflow-wrap:anywhere}
 .kaki-kol li::before,.kaki-kol li::after{content:none!important}
 .kaki-kol li[hidden],.kaki-sos a[hidden]{display:none}
-.kaki-kol li>svg{width:22px;height:22px;flex:none;fill:#e3b75c}
+.kaki-kol li>svg{width:22px;height:22px;flex:none;fill:#5aa2ee}
 body>footer .kaki-kol li a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:42px}
 .kaki-kol li a:hover{text-decoration:underline}
-.centang a::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#e3b75c;color:#001b41;font-weight:800;font-size:.8rem}
-.panah a::before{content:"";flex:none;width:8px;height:8px;border:solid #e3b75c;border-width:3px 3px 0 0;rotate:45deg}
+.centang a::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#5aa2ee;color:#001b41;font-weight:800;font-size:.8rem}
+.panah a::before{content:"";flex:none;width:8px;height:8px;border:solid #5aa2ee;border-width:3px 3px 0 0;rotate:45deg}
 .kaki-kontak{grid-column:1/-1}
 body>footer .kaki-wa{display:flex;justify-content:center;align-items:center;gap:12px;max-width:330px;min-height:52px;margin-top:12px;border-radius:30px;background:#12964a;color:#fff;font-weight:700;text-decoration:none}
-.kaki-bawah{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:3px solid #c99748;padding:20px 20px 90px}
-.kaki-sos{display:flex;gap:14px}.kaki-sos a{display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;border:1px solid #c99748;border-radius:50%}
+.kaki-bawah{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:3px solid #2f7fd8;padding:20px 20px 90px}
+.kaki-sos{display:flex;gap:14px}.kaki-sos a{display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;border:1px solid #2f7fd8;border-radius:50%}
 .kaki-sos svg{width:22px;height:22px;fill:#fff}
-.kaki-hak{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 36px;text-align:center;font-size:.85rem}.kaki-hak b{color:#e3b75c}
+.kaki-hak{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 36px;text-align:center;font-size:.85rem}.kaki-hak b{color:#5aa2ee}
 .kaki-gunung{width:150px;mix-blend-mode:lighten}
-.kaki a:focus-visible{outline:3px solid #e3b75c;outline-offset:2px}
-@media(min-width:700px){.kaki-atas{grid-template-columns:repeat(3,1fr);padding:40px 32px}.kaki-kontak{grid-column:auto}.kaki-kol+.kaki-kol{border-left:1px solid #c9974880;padding-left:16px}}
+.kaki a:focus-visible{outline:3px solid #5aa2ee;outline-offset:2px}
+@media(min-width:700px){.kaki-atas{grid-template-columns:repeat(3,1fr);padding:40px 32px}.kaki-kontak{grid-column:auto}.kaki-kol+.kaki-kol{border-left:1px solid #2f7fd880;padding-left:16px}}
 @media(min-width:1100px){.kaki-atas{grid-template-columns:1.7fr 1fr .9fr 1.25fr;gap:28px}.kaki-merek{grid-column:auto;display:block;text-align:left;min-height:350px}
 .kaki-logo{display:block;width:260px;margin-left:auto}.kaki-merek p{position:relative;z-index:1;margin:8px 0 0 auto;width:230px}
 .kaki-mobil{position:absolute;left:-32px;bottom:-40px;width:260px;mix-blend-mode:lighten}
 .kaki-merek{padding-left:0}.kaki-logo,.kaki-merek p{margin-right:0}
-.kaki-kol{border-left:1px solid #c9974880;padding-left:24px}
+.kaki-kol{border-left:1px solid #2f7fd880;padding-left:24px}
 .kaki-bawah{flex-direction:row;justify-content:space-between;padding:18px 40px}.kaki-gunung{margin-right:170px}}
 body>footer .kaki-hak b{display:inline}
 @media(max-width:1099px){.kaki-mobil{margin-top:-60px;margin-bottom:-16px;-webkit-mask:radial-gradient(closest-side,#000 65%,transparent);mask:radial-gradient(closest-side,#000 65%,transparent)}}
@@ -736,7 +736,12 @@ body>footer .kaki-hak b{display:inline}
 body>footer .kaki-kol h3{margin-bottom:6px;font-size:1rem;gap:8px}.kaki-kol h3 svg{width:24px;height:24px}
 .kaki-kol li,body>footer .kaki-kol li a{min-height:32px;font-size:.88rem;gap:8px}
 .centang a::before{width:18px;height:18px;font-size:.65rem}
-.kaki-kontak{border-top:1px solid #c9974860;padding-top:14px}
+.kaki-kontak{border-top:1px solid #2f7fd860;padding-top:14px}
 body>footer .kaki-wa{max-width:none;min-height:46px;margin-top:8px}
 .kaki-bawah{gap:10px;padding:14px 18px 76px}.kaki-sos a{width:44px;height:44px}
 .kaki-hak{gap:2px;font-size:.75rem}}
+.kaki-logo{display:flex;flex-direction:column;align-items:center;width:240px;margin:0 auto;line-height:1.1;font:800 1.55rem "Plus Jakarta Sans",sans-serif;color:#fff}
+.kaki-logo::before{content:"";width:150px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' fill='none' stroke='%235aa2ee' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 20C25 16 35 3 62 3s30 13 54 17M30 18c22-7 52-7 70 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.kaki-logo small{font-size:.95rem;color:#5aa2ee}
+@media(max-width:699px){.kaki-logo{width:auto;font-size:1.25rem}.kaki-logo::before{width:105px;height:21px}}
+@media(min-width:1100px){.kaki-merek .kaki-logo{margin:0 0 0 auto;width:240px}}

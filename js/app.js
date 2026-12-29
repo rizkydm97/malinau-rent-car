@@ -1631,7 +1631,7 @@ const baris=(id,teks,href)=>{const li=$(id),x=li.querySelector("a");li.hidden=!t
 const lokal=no.replace(/^62/,"0");baris("kakiTelp",lokal.replace(/(\d{4})(?=\d)/g,"$1 "),"tel:+"+no);baris("kakiEmail",s.email||"","mailto:"+(s.email||""))}
 isi();addEventListener("hashchange",isi);addEventListener("click",()=>setTimeout(isi));
 const notif=document.createElement("span");notif.id="notifSos";notif.setAttribute("role","status");
-const rupa=document.createElement("style");rupa.textContent='#notifSos{position:absolute;bottom:calc(100% + 10px);translate:-50% 0;z-index:5;white-space:nowrap;padding:8px 12px;border-radius:8px;background:#fff;color:#0d2250;font-size:.8rem;font-weight:600;box-shadow:0 6px 18px #0006;pointer-events:none}#notifSos::after{content:"";position:absolute;top:100%;left:var(--panah,50%);translate:-50% 0;border:6px solid transparent;border-top-color:#fff}';
+const rupa=document.createElement("style");rupa.textContent='#notifSos{position:absolute;bottom:calc(100% + 10px);translate:-50% 0;z-index:5;white-space:nowrap;padding:8px 12px;border-radius:8px;background:#0b63d1;color:#fff;font-size:.8rem;font-weight:700;box-shadow:0 6px 18px #0006;pointer-events:none}#notifSos::after{content:"";position:absolute;top:100%;left:var(--panah,50%);translate:-50% 0;border:6px solid transparent;border-top-color:#0b63d1}';
 document.head.append(rupa);let jeda;
 document.querySelectorAll("footer [data-s]").forEach(x=>x.addEventListener("click",e=>{if(x.getAttribute("role")!="button")return;e.preventDefault();
 const baris=x.parentElement;baris.style.position="relative";notif.textContent=x.getAttribute("aria-label")+" belum tersedia";baris.append(notif);
