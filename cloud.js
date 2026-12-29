@@ -1,6 +1,6 @@
 (async()=>{
 const C=window.SUPA, ADM=location.pathname.replace(/\/$/,'').endsWith('/admin');
-const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video','og','ikon','spanduk'];
+const KONTEN=['mobil','atur','isi','teks','profil','fotoLatar','video','og','ikon','spanduk','terjemah'];
 const set=Storage.prototype.setItem, del=Storage.prototype.removeItem;
 /* kalau penyimpanan browser penuh, isi dari database tetap dipakai dari memori */
 const ambil=Storage.prototype.getItem, mem=new Map();

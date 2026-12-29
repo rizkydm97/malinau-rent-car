@@ -750,14 +750,15 @@ Foto SIM (lepas kunci)|Licence photo (self-drive)
 Gagal menyimpan. Coba foto lain.|Could not save. Try another photo.
 Isi kode booking yang benar dulu.|Enter a valid booking code first.`.split("\n").map(x=>x.split("|")).concat(Object.values(DESK)));
 const POLA=[[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
-const ubahKata=s=>{const t=s.trim();if(!t)return s;let e=EN[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
+const ubahKata=s=>{const t=s.trim();if(!t)return s;let e=EN[t]||(baca("terjemah",{})||{})[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
 const simpanAttr=new WeakMap();
 function terapkanAttr(r,aktif){r.querySelectorAll("[placeholder],[aria-label]").forEach(x=>["placeholder","aria-label"].forEach(a=>{const v=x.getAttribute(a);if(v==null)return;const m=simpanAttr.get(x)||{};let c=m[a];if(!c||v!=c.out)c=m[a]={id:v,en:ubahKata(v)};c.out=c[aktif];simpanAttr.set(x,m);if(v!=c.out)x.setAttribute(a,c.out)}))}
 let bahasa=baca("bahasa","id");const simpanan=new WeakMap();
 const sw=el("div");sw.id="bhs";["id","en"].forEach(x=>{const t=tbl([x.toUpperCase(),()=>{bahasa=x;simpan("bahasa",x);terapkan()},""]);t.dataset.x=x;sw.append(t)});$("menu").after(sw);
 function terapkan(){const aktif=location.hash=="#admin"||$("barTeks")?"id":bahasa;
-document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];if(aktif=="id"){const u=(baca("teks",{})||{})["k:"+s.id.trim()];if(u)o=s.id.replace(s.id.trim(),()=>u)}const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,form.langsung"))o=o.replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
+document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];{const u=(baca("teks",{})||{})["k:"+s.id.trim()];if(u)o=s.id.replace(s.id.trim(),()=>aktif=="id"?u:(baca("terjemah",{})||{})[u]||s.en.trim())}const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,form.langsung"))o=o.replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
 sw.querySelectorAll("button").forEach(b=>b.className=b.dataset.x==bahasa?"on":"");document.documentElement.lang=aktif}
+window.adaEN=t=>!!EN[t];
 window.asliTeks=t=>{const s=simpanan.get(t);return s&&s.id};
 new MutationObserver(terapkan).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener("hashchange",terapkan);terapkan();
 })();
@@ -1124,3 +1125,23 @@ localStorage.setItem(kunci,c.toDataURL(tipe,.8));tampil();info.textContent=" Dis
 im.onerror=()=>{URL.revokeObjectURL(u);info.textContent=" File itu tidak bisa dibaca. Pilih JPG atau PNG."};im.src=u};
 tampil();kartu.append(label,lihat,hapus,info)}
 set.append(kartu)})();
+//@@
+/* terjemahan otomatis ke Inggris: hanya berjalan di admin, hasilnya disimpan di "terjemah" */
+(()=>{if(!location.pathname.replace(/\/$/,"").endsWith("/admin"))return;
+let sibuk=false,jeda=0;const info=document.createElement("div");info.setAttribute("role","status");
+info.style.cssText="position:fixed;left:16px;bottom:16px;z-index:996;background:#08182b;color:#fff;padding:8px 12px;border-radius:8px;font-size:.85rem";
+let hapusInfo;const kabar=t=>{info.textContent=t;document.body.append(info);clearTimeout(hapusInfo);hapusInfo=setTimeout(()=>info.remove(),5000)};
+function daftar(){const l=new Set(),tambah=v=>String(v||"").split("\n").forEach(x=>{x=x.trim();if(/\p{L}{3}/u.test(x))l.add(x)});
+for(const [k,v] of Object.entries(baca("teks",{}))){if(k.startsWith("k:"))tambah(v);else{const w=document.createTreeWalker(new DOMParser().parseFromString(v,"text/html").body,4);let t;while(t=w.nextNode())tambah(t.nodeValue)}}
+const i=baca("isi",{});["faq","antar","lepas","sopir"].forEach(k=>(i[k]||[]).forEach(x=>{tambah(x[0]);tambah(x[1])}));["wisata","testimoni"].forEach(k=>(i[k]||[]).forEach(x=>tambah(x[1])));
+const p=baca("profil",{});[p.visi,p.misi,p.cerita,p.kaki].forEach(tambah);(p.jalan||[]).forEach(x=>tambah(x[1]));tambah(baca("atur",{}).bayar);
+const semua=v=>{if(typeof v=="string"){if(!/^(data:|https?:|url\()/.test(v))tambah(v)}else if(v&&typeof v=="object")Object.values(v).forEach(semua)};semua(baca("spanduk",{}));
+const sudah=baca("terjemah",{});return [...l].filter(t=>!sudah[t]&&!window.adaEN(t))}
+/* layanan membatasi panjang tiap permintaan, jadi teks panjang dipotong per kalimat atau kata */
+const potong=t=>t.match(/[\s\S]{1,400}(?=\s|$)|[\s\S]{1,400}/g).map(x=>x.trim()).filter(Boolean);
+async function satu(q){const r=await fetch("https://api.mymemory.translated.net/get?langpair=id|en&q="+encodeURIComponent(q)),j=await r.json(),h=j.responseData&&j.responseData.translatedText;
+if(!r.ok||j.responseStatus!=200||!h||/MYMEMORY WARNING/i.test(h))throw new Error("gagal");const x=document.createElement("textarea");x.innerHTML=h;return x.value}
+async function jalan(){if(sibuk||Date.now()<jeda||$("barTeks"))return;const l=daftar();if(!l.length)return;sibuk=true;kabar("Menerjemahkan ke Inggris…");
+try{for(const t of l){const h=[];for(const q of potong(t))h.push(await satu(q));const c=baca("terjemah",{});c[t]=h.join(" ");simpan("terjemah",c)}kabar("Terjemahan Inggris tersimpan.")}
+catch(e){jeda=Date.now()+36e5;kabar("Terjemahan otomatis gagal (bisa karena batas harian). Dicoba lagi nanti.")}sibuk=false}
+setInterval(jalan,4000);jalan()})();
