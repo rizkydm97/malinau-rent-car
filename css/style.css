@@ -404,3 +404,8 @@ html:has(#menu.buka) #wa{display:none}
 #armada .bawah>div:last-child{position:relative;z-index:3}
 @media(max-width:860px){#armada #kiri,#armada #kanan{position:static;translate:none;flex:none;background:#fff}}
 @media(max-width:640px){#armada .bawah>div:last-child{gap:8px}#armada #lihat,#armada #pilih{padding-inline:8px;white-space:nowrap}}
+/* HP: panah di kiri-kanan kendaraan; panah deretan kecil disembunyikan (cukup digeser jari) */
+@media(max-width:860px){#armada .bawah>div:last-child{position:static}
+#armada #kiri,#armada #kanan{position:absolute;top:var(--tengah-foto,50%);translate:0 -50%;z-index:3;width:42px;height:42px;background:#ffffffe6;box-shadow:0 4px 12px #1d4f8c2e}
+#armada #kiri{left:0}#armada #kanan{right:0}
+#armada .deret>button{display:none}}

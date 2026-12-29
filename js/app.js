@@ -1263,3 +1263,8 @@ const panah=(teks,kelas,arahnya,nama)=>{const b=el("button",teks,"bulat "+kelas)
 deret.append(panah("‹","mundur",-1,"Geser daftar ke kiri"),ths,panah("›","maju",1,"Geser daftar ke kanan"));
 $("lapis").addEventListener("click",e=>{const b=e.target.closest(".db>.alat button");if(b)[...b.parentNode.children].forEach(x=>x.className=x==b?"btn":"in")});
 new MutationObserver(()=>{const b=$("lapis").querySelector(".db>.alat:first-of-type button");if(b&&!b.parentNode.querySelector(".btn"))b.className="btn"}).observe($("lapis"),{childList:true})})();
+
+//@@
+/* tinggi tengah foto, dipakai CSS untuk menaruh panah di HP */
+(()=>{const p=document.querySelector("#armada .panggung"),f=$("foto");if(!p||!f||!window.ResizeObserver)return;
+const ukur=()=>p.style.setProperty("--tengah-foto",f.offsetTop+f.offsetHeight/2+"px"),o=new ResizeObserver(ukur);o.observe(p);o.observe(f);ukur()})();
