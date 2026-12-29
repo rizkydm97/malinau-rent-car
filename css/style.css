@@ -768,3 +768,7 @@ html.siap::before{z-index:10000;pointer-events:none;animation:logo3d .9s cubic-b
 
 /* HP: lingkaran alas dipertebal agar roda depan dan belakang sama-sama menapak */
 @media(max-width:640px){#armada #foto::after{left:6%;right:6%;bottom:1%;height:31%}}
+
+/* menu terbuka: ikon garis tiga berubah jadi tanda tutup, warnanya ikut tombol */
+#burger[aria-expanded=true]{font-size:0}
+#burger[aria-expanded=true]::after{content:"✕";font-size:1.3rem}
