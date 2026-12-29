@@ -489,3 +489,22 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 .ingat{border:2px solid #d9a521;border-radius:12px;padding:12px;margin:10px 0;font-weight:700}
 .kertas>.wakirim{display:block;text-align:center;margin:12px 0;background:#128c4a}
 .kertas>.wakirim.kunci{opacity:.4;pointer-events:none}
+/* kartu pesanan admin */
+.pk{border-left:6px solid var(--blue)}.pk.Menunggu{border-left-color:#e0a100}.pk.Selesai{border-left-color:#2e9e66}.pk.Batal{border-left-color:#9aa4b2;opacity:.75}
+.pk-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.pk-kepala h3{margin:0}.pk-kepala small{color:var(--mu);overflow-wrap:anywhere}
+.lbl.telat,.lbl.Batal{background:#c0392b;color:#fff}
+.pk-info{margin:12px 0}.pk-info .row,.kertas .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+.pk-info .row b,.kertas .row b{text-align:right}
+.row.kurang b{color:#c0392b}.row.lunas b{color:#17784a}.row.tebal{font-size:1.1rem}
+.pk-aksi{display:flex;flex-direction:column;gap:8px;max-width:420px}
+.pk-aksi .btn,.pk-aksi .in{width:100%;min-height:46px;text-align:center;box-sizing:border-box}
+.pk-aksi .btn.garis{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.pk-pesan{margin:0;font-size:.85rem}
+.pk-rinci{margin-top:14px}.pk-rinci summary{cursor:pointer;font-weight:700;color:var(--blue);padding:8px 0}
+.pk-rinci label{display:block;margin-top:10px}.pk-rinci>.in,.pk-rinci>button{margin-top:8px}
+.bahaya{color:#c0392b!important;border-color:#c0392b!important}
+
+@media(min-width:900px){.pk-info{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:32px}.pk-info a{grid-column:1/-1;grid-row:4}
+.pk-aksi{flex-direction:row;flex-wrap:wrap;max-width:none;align-items:center}.pk-aksi .btn,.pk-aksi .in{width:auto;min-width:220px}.pk-aksi>p{width:100%}}
+.carabayar{white-space:pre-line}
