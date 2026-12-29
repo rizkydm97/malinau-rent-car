@@ -242,9 +242,15 @@ const pilih=document.createElement("select");pilih.className="in";pilih.setAttri
 pilih.add(new Option("Beranda","#atas"));document.querySelectorAll('#menu>a[href^="#"]').forEach(a=>pilih.add(new Option(a.textContent,a.getAttribute("href"))));
 pilih.onchange=()=>{location.hash=pilih.value};bar.append(pilih);
 const menu=document.createElement("button");menu.type="button";menu.className="btn";menu.textContent="Menu Produk";menu.onclick=e=>{e.stopPropagation();const d=document.getElementById("produk");d.open=!d.open};bar.append(menu);
-[["Simpan teks",()=>{for(const k in draf){if(draf[k].trim()==k.slice(2))delete simpanan[k];else if(draf[k].trim())simpanan[k]=draf[k].trim()}
-try{localStorage.setItem("teks",JSON.stringify(simpanan));tutup()}catch(x){alert("Gagal menyimpan")}}],
-["Batal",tutup]].forEach(([l,f])=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=l;b.onclick=f;bar.append(b)});
+/* setelah disimpan tetap di mode edit; keluar lewat tombol Selesai */
+const tmbS=document.createElement("button"),tmbK=document.createElement("button");let tersimpan="{}",timer;
+tmbS.type=tmbK.type="button";tmbS.className=tmbK.className="btn";tmbS.textContent="Simpan teks";tmbK.textContent="Selesai";
+tmbS.onclick=()=>{for(const k in draf){if(draf[k].trim()==k.slice(2))delete simpanan[k];else if(draf[k].trim())simpanan[k]=draf[k].trim()}
+try{localStorage.setItem("teks",JSON.stringify(simpanan));tersimpan=JSON.stringify(draf);tmbS.textContent="✓ Tersimpan"}catch(x){tmbS.textContent="Gagal menyimpan"}
+clearTimeout(timer);timer=setTimeout(()=>tmbS.textContent="Simpan teks",2000)};
+tmbK.onclick=()=>{if(JSON.stringify(draf)!=tersimpan&&!tmbK.dataset.yakin){tmbK.dataset.yakin=1;tmbK.textContent="Belum disimpan, tetap keluar?";return}tutup();location.hash="admin"};
+addEventListener("input",()=>{delete tmbK.dataset.yakin;tmbK.textContent="Selesai"},{capture:true});
+bar.append(tmbS,tmbK);
 document.head.append(gaya);document.body.append(bar);
 addEventListener("click",tahan,true);addEventListener("input",ketik,true);addEventListener("keydown",tombol,true);addEventListener("keyup",lepas,true);
 /* tunggu halaman beranda selesai tampil */
@@ -1153,7 +1159,7 @@ const sudah=baca("terjemah",{});return [...l].filter(t=>!sudah[t]&&!window.adaEN
 const potong=t=>t.match(/[\s\S]{1,400}(?=\s|$)|[\s\S]{1,400}/g).map(x=>x.trim()).filter(Boolean);
 async function satu(q){const r=await fetch("https://api.mymemory.translated.net/get?langpair=id|en&q="+encodeURIComponent(q)),j=await r.json(),h=j.responseData&&j.responseData.translatedText;
 if(!r.ok||j.responseStatus!=200||!h||/MYMEMORY WARNING/i.test(h))throw new Error("gagal");const x=document.createElement("textarea");x.innerHTML=h;return x.value}
-async function jalan(){if(sibuk||Date.now()<jeda||$("barTeks"))return;const l=daftar();if(!l.length)return;sibuk=true;kabar("Menerjemahkan ke Inggris…");
+async function jalan(){if(sibuk||Date.now()<jeda)return;const l=daftar();if(!l.length)return;sibuk=true;kabar("Menerjemahkan ke Inggris…");
 try{for(const t of l){const h=[];for(const q of potong(t))h.push(await satu(q));const c=baca("terjemah",{});c[t]=h.join(" ");simpan("terjemah",c)}kabar("Terjemahan Inggris tersimpan.")}
 catch(e){jeda=Date.now()+36e5;kabar("Terjemahan otomatis gagal (bisa karena batas harian). Dicoba lagi nanti.")}sibuk=false}
 setInterval(jalan,4000);jalan()})();
