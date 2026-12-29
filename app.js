@@ -208,15 +208,36 @@ q.oninput=hasil;hasil();addEventListener("hashchange",hasil);
 const teks=[...document.querySelectorAll(".logo,header .kecil,header h1,header p,main h2,main h3,main p,main li,main summary,main figcaption>*,#tentang .baris>div>div:first-child,footer p")].filter(e=>!e.closest("#pesan,#admin,#hasil,#err,.bawah"));
 let simpanan={};try{simpanan=JSON.parse(localStorage.getItem("teks"))||{}}catch(e){}
 teks.forEach((e,i)=>{if(simpanan[i]!=null)e.innerHTML=simpanan[i]});
-const asli=()=>teks.map(e=>e.innerHTML);
-function ubahTeks(){location.hash="atas";const awal=asli();
-document.querySelectorAll("details").forEach(x=>x.open=true);teks.forEach(e=>e.contentEditable=true);
+/* mode ubah teks: tiap potongan tulisan di semua halaman bisa diedit; disimpan berdasarkan tulisan aslinya */
+function ubahTeks(){location.hash="atas";
+const AKAR=".bar,main,header,footer,#wa,#lapis",LEWAT="#admin,.surat,#bhs,#barTeks,#hasil,#err,#lokasiInfo,#daftar,#kat,#ths,#jn,#nm,#hg,select,textarea,script,style,svg,.ed";
+const draf={},pasangan=new Map();
 const bar=document.createElement("div");bar.id="barTeks";
-const tutup=()=>{teks.forEach(e=>e.removeAttribute("contenteditable"));bar.remove();removeEventListener("click",tahan,true)};
-const tahan=e=>{if(e.target.closest("[contenteditable]"))e.preventDefault()};addEventListener("click",tahan,true);
-[["Simpan teks",()=>{teks.forEach((e,i)=>{if(e.innerHTML!=awal[i])simpanan[i]=e.innerHTML});try{localStorage.setItem("teks",JSON.stringify(simpanan));tutup()}catch(x){bar.firstChild.textContent="Gagal menyimpan"}}],
-["Batal",()=>{teks.forEach((e,i)=>e.innerHTML=awal[i]);tutup()}]].forEach(([l,f])=>{const b=document.createElement("button");b.className="btn";b.textContent=l;b.onclick=f;bar.append(b)});
-document.body.append(bar)}
+const gaya=document.createElement("style");gaya.textContent=".ed{outline:1px dashed #d99a00;outline-offset:1px;cursor:text;min-width:8px}#barTeks{z-index:997;flex-wrap:wrap;justify-content:center}";
+function bungkus(){document.querySelectorAll("details:not([open]):not(#produk)").forEach(x=>x.open=true);
+document.querySelectorAll(AKAR).forEach(r=>{const w=document.createTreeWalker(r,4),l=[];let t;while(t=w.nextNode())if(/[\p{L}\p{N}]/u.test(t.nodeValue)&&!t.parentElement.closest(LEWAT))l.push(t);
+l.forEach(t=>{const k="k:"+(window.asliTeks&&window.asliTeks(t)||t.nodeValue).trim(),x=document.createElement("span");x.className="ed";x.contentEditable="true";x.dataset.k=k;
+x.textContent=k in draf?draf[k]:t.nodeValue;pasangan.set(x,[t,t.nodeValue]);t.replaceWith(x)})})}
+const ketik=e=>{const x=e.target.closest&&e.target.closest(".ed");if(x)draf[x.dataset.k]=x.textContent};
+/* klik pada tulisan tidak menjalankan tombol atau tautan di bawahnya */
+const tahan=e=>{const x=e.target.closest(".ed")||e.target.closest("a,button,label,summary");if(x&&(x.matches(".ed")||x.querySelector(".ed"))){e.preventDefault();e.stopImmediatePropagation()}};
+/* spasi dan Enter di dalam tombol tetap mengetik, bukan menekan tombol */
+const tombol=e=>{if(!e.target.closest||!e.target.closest(".ed"))return;if(e.key==" "){e.preventDefault();document.execCommand("insertText",false," ")}else if(e.key=="Enter")e.preventDefault()};
+const pantau=new MutationObserver(bungkus);
+const tutup=()=>{pantau.disconnect();removeEventListener("click",tahan,true);removeEventListener("input",ketik,true);removeEventListener("keydown",tombol,true);removeEventListener("keyup",lepas,true);
+pasangan.forEach(([t,v],x)=>{t.nodeValue=v;if(x.isConnected)x.replaceWith(t)});bar.remove();gaya.remove();dispatchEvent(new HashChangeEvent("hashchange"))};
+const lepas=e=>{if(e.key==" "&&e.target.closest&&e.target.closest(".ed"))e.preventDefault()};
+const pilih=document.createElement("select");pilih.className="in";pilih.setAttribute("aria-label","Halaman yang diubah");
+pilih.add(new Option("Beranda","#atas"));document.querySelectorAll('#menu>a[href^="#"]').forEach(a=>pilih.add(new Option(a.textContent,a.getAttribute("href"))));
+pilih.onchange=()=>{location.hash=pilih.value};bar.append(pilih);
+const menu=document.createElement("button");menu.type="button";menu.className="btn";menu.textContent="Menu Produk";menu.onclick=e=>{e.stopPropagation();const d=document.getElementById("produk");d.open=!d.open};bar.append(menu);
+[["Simpan teks",()=>{for(const k in draf){if(draf[k].trim()==k.slice(2))delete simpanan[k];else if(draf[k].trim())simpanan[k]=draf[k].trim()}
+try{localStorage.setItem("teks",JSON.stringify(simpanan));tutup()}catch(x){alert("Gagal menyimpan")}}],
+["Batal",tutup]].forEach(([l,f])=>{const b=document.createElement("button");b.type="button";b.className="btn";b.textContent=l;b.onclick=f;bar.append(b)});
+document.head.append(gaya);document.body.append(bar);
+addEventListener("click",tahan,true);addEventListener("input",ketik,true);addEventListener("keydown",tombol,true);addEventListener("keyup",lepas,true);
+/* tunggu halaman beranda selesai tampil */
+setTimeout(()=>{if(!bar.isConnected)return;bungkus();pantau.observe(document.body,{subtree:true,childList:true})},100)}
 
 const set=document.querySelector('[data-p="set"]'),c=document.createElement("div");c.className="c blk";
 c.innerHTML='<h3>Teks dan nama mobil</h3><p><button type="button" class="btn" id="tmbTeks">Ubah teks halaman</button></p>';
@@ -710,8 +731,9 @@ function terapkanAttr(r,aktif){r.querySelectorAll("[placeholder],[aria-label]").
 let bahasa=baca("bahasa","id");const simpanan=new WeakMap();
 const sw=el("div");sw.id="bhs";["id","en"].forEach(x=>{const t=tbl([x.toUpperCase(),()=>{bahasa=x;simpan("bahasa",x);terapkan()},""]);t.dataset.x=x;sw.append(t)});$("menu").after(sw);
 function terapkan(){const aktif=location.hash=="#admin"||$("barTeks")?"id":bahasa;
-document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,form.langsung"))o=o.replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
+document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];if(aktif=="id"){const u=(baca("teks",{})||{})["k:"+s.id.trim()];if(u)o=s.id.replace(s.id.trim(),()=>u)}const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,form.langsung"))o=o.replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
 sw.querySelectorAll("button").forEach(b=>b.className=b.dataset.x==bahasa?"on":"");document.documentElement.lang=aktif}
+window.asliTeks=t=>{const s=simpanan.get(t);return s&&s.id};
 new MutationObserver(terapkan).observe(document.body,{subtree:true,childList:true,characterData:true});addEventListener("hashchange",terapkan);terapkan();
 })();
 //@@
