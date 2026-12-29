@@ -290,7 +290,14 @@ Object.entries(p.berkas||{}).forEach(([k,src])=>a.append(buat("button",{type:"bu
 const set=document.querySelector('[data-p="set"]'),c=buat("div",{className:"c blk"});c.append(buat("h3",{textContent:"Biaya tambahan dan notifikasi"}));
 [["sopir","Biaya sopir per hari (Rp)"],["antar","Biaya antar jemput (Rp)"],["dp","Uang muka (%), kosong = 30"]].forEach(([k,n])=>{const l=buat("label",{textContent:n}),x=buat("input",{type:"number",min:0,className:"in wide",value:CFG[k]||""});l.append(x);c.append(l);x.onchange=()=>{CFG[k]=x.value;simpan("atur",CFG);tampil()}});
 c.append(buat("button",{type:"button",className:"btn",textContent:"Aktifkan notifikasi",onclick:e=>{if(!window.Notification){e.target.textContent="Browser ini tidak mendukung";return}Notification.requestPermission().then(h=>e.target.textContent=h=="granted"?"Notifikasi aktif":"Notifikasi ditolak")}}));set.append(c);
-$("sset").addEventListener("click",()=>{["sopir","antar","dp"].forEach((k,i)=>CFG[k]=c.querySelectorAll("input")[i].value);simpan("atur",CFG)});
+const lb=buat("label",{textContent:"Cara bayar (misalnya bank, nomor rekening, atas nama, atau tunai)"}),cb=buat("textarea",{className:"in wide",rows:3,value:CFG.bayar||""});lb.append(cb);c.lastElementChild.before(lb);
+/* tampil di bawah Persyaratan Sewa; baris yang kosong tidak ditampilkan */
+const biaya=buat("div",{className:"c"});biaya.style.marginTop="16px";$("syarat").append(biaya);
+const tampilBiaya=()=>{const l=[["Uang muka",CFG.dp?CFG.dp+"%":""],["Biaya sopir per hari",+CFG.sopir?"Rp "+Number(CFG.sopir).toLocaleString("id-ID"):""],["Biaya antar jemput",+CFG.antar?"Rp "+Number(CFG.antar).toLocaleString("id-ID"):""],["Cara bayar",CFG.bayar||""]].filter(x=>x[1]);biaya.hidden=!l.length;
+biaya.replaceChildren(buat("h3",{textContent:"Biaya dan pembayaran"}),...l.map(([a,b])=>{const p=buat("p");p.style.whiteSpace="pre-line";p.append(buat("b",{textContent:a}),": ",buat("span",{textContent:b}));return p}))};tampilBiaya();
+cb.onchange=()=>{CFG.bayar=cb.value.trim();simpan("atur",CFG);tampilBiaya()};
+c.addEventListener("change",tampilBiaya);
+$("sset").addEventListener("click",()=>{["sopir","antar","dp"].forEach((k,i)=>CFG[k]=c.querySelectorAll("input")[i].value);CFG.bayar=cb.value.trim();tampilBiaya();simpan("atur",CFG)});
 addEventListener("storage",e=>{if(e.key!="pesanan")return;const n=P.length;P=baca("pesanan",[]);admin();if(P.length>n){document.title="Pesanan baru! Malinau Prestige";try{new Notification("Pesanan baru masuk",{body:P.at(-1).kode})}catch(x){}}});
 admin();
 })();
@@ -403,9 +410,14 @@ const awal={wisata:qa(".gal figure").map(f=>[f.querySelector("b").textContent,f.
 antar:qa("#antar .c").map(c=>[c.querySelector("h3").textContent,c.querySelector("p").textContent]),
 faq:qa("#faq details").map(d=>[d.querySelector("summary").textContent,d.querySelector("p").textContent]),
 lepas:[...lepas.children].map(l=>[l.textContent]),sopir:[...sopir.children].map(l=>[l.textContent])};
-let D=baca("isi",{});D={...awal,...D};D.lepas=D.lepas.filter(x=>x[0]!="Kartu Keluarga atau kartu karyawan");
-const nama={wisata:["Galeri wisata",["Nama tempat","Keterangan"]],antar:["Antar jemput",["Lokasi","Tarif atau keterangan"]],faq:["Pertanyaan umum",["Pertanyaan","Jawaban"]],lepas:["Syarat tanpa sopir",["Syarat"]],sopir:["Syarat dengan sopir",["Syarat"]]};
+awal.testimoni=[];let D=baca("isi",{});D={...awal,...D};
+/* pertanyaan tambahan dimasukkan sekali; setelah admin menyimpan, yang dihapus tidak muncul lagi */
+if(!D.faqTambah){["Bagaimana aturan BBM?","Berapa denda kalau terlambat mengembalikan?","Bagaimana kalau pesanan dibatalkan?","Jaminan apa yang diminta?","Apakah boleh dibawa ke luar kota?"].forEach(q=>{if(!D.faq.some(x=>x[0]==q))D.faq=[...D.faq,[q,"Silakan tanyakan ke admin lewat WhatsApp."]]});D.faqTambah=1}
+const testi=buat("section",{className:"w",id:"testimoni"}),kisiT=buat("div",{className:"g"});testi.append(buat("h2",{textContent:"Testimoni Pelanggan"}),kisiT);faq.before(testi);
+document.head.append(buat("style",{textContent:"#testimoni.kosong{display:none}#testimoni img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:12px}"}));D.lepas=D.lepas.filter(x=>x[0]!="Kartu Keluarga atau kartu karyawan");
+const nama={testimoni:["Testimoni pelanggan",["Nama pelanggan","Cerita pelanggan"]],wisata:["Galeri wisata",["Nama tempat","Keterangan"]],antar:["Antar jemput",["Lokasi","Tarif atau keterangan"]],faq:["Pertanyaan umum",["Pertanyaan","Jawaban"]],lepas:["Syarat tanpa sopir",["Syarat"]],sopir:["Syarat dengan sopir",["Syarat"]]};
 function tampil(){
+testi.classList.toggle("kosong",!D.testimoni.length);kisiT.replaceChildren(...D.testimoni.map(([j,k,img])=>{const c=buat("div",{className:"c"});if(img)c.append(buat("img",{src:img.slice(5,-2),alt:"Foto "+j,loading:"lazy"}));c.append(buat("h3",{textContent:j}),buat("p",{textContent:k||""}));return c}));
 gal.textContent="";D.wisata.forEach(([j,k,img])=>{const f=buat("figure",{tabIndex:0}),c=buat("figcaption");f.style.backgroundImage=img&&!img.includes("svg+xml")?img:"linear-gradient(140deg,#14406b,#08182b)";c.append(buat("b",{textContent:j}),buat("span",{textContent:k}));f.append(c);
 f.onclick=()=>{const d=$("besar");d.querySelector("div").style.backgroundImage=f.style.backgroundImage;d.querySelector("p").textContent=j+", "+k;d.showModal()};f.onkeydown=e=>{if(e.key=="Enter")f.click()};gal.append(f)});
 antar.textContent="";D.antar.forEach(([j,k])=>{const c=buat("div",{className:"c"});c.append(buat("h3",{textContent:j}),buat("p",{textContent:k}));antar.append(c)});
@@ -416,13 +428,14 @@ const panel=buat("div",{id:"isiHal",hidden:true});panel.dataset.p="isi";
 const pilih=buat("select",{className:"in wide"});pilih.setAttribute("aria-label","Bagian yang diubah");Object.entries(nama).forEach(([k,[n]])=>pilih.add(new Option(n,k)));
 const daftar=buat("div"),info=buat("p");info.setAttribute("role","status");
 panel.append(buat("h2",{textContent:"📝 Isi Halaman"}),buat("p",{className:"petunjuk",textContent:"Pilih bagian, lalu tambah, ubah, atau hapus isinya."}),pilih,info,daftar);
+pilih.value="wisata";
 function simpanIsi(){try{localStorage.setItem("isi",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan, foto mungkin terlalu banyak."}tampil()}
 const foto900=async f=>{const g=await createImageBitmap(f),s=Math.min(1,900/Math.max(g.width,g.height)),c=buat("canvas",{width:g.width*s,height:g.height*s});c.getContext("2d").drawImage(g,0,0,c.width,c.height);return `url("${c.toDataURL("image/webp",.8)}")`};
-function kelola(){const k=pilih.value;kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"?foto900:null})}
+function kelola(){const k=pilih.value;kotakUbin(daftar,{judul:nama[k][0],kolom:nama[k][1],list:()=>D[k],simpan:simpanIsi,foto:k=="wisata"||k=="testimoni"?foto900:null})}
 window.kotakUbin=function kotakUbin(wadah,o){const kisi=buat("div",{className:"ubin"}),satu=o.kolom.length==1;
 const popup=i=>{const lama=i>=0?o.list()[i]:null,d=buat("dialog",{className:"popisi"}),info=buat("p");info.setAttribute("role","status");
 d.append(buat("strong",{className:"judul",textContent:(lama?"Edit ":"Tambah ")+o.judul}));
-const isian=o.kolom.map((n,j)=>{const l=buat("label",{textContent:n}),x=buat(n=="Tahun"||n=="Nama tempat"||n=="Lokasi"?"input":"textarea",{className:"in",value:lama?lama[j]:""});if(x.tagName=="TEXTAREA")x.rows=3;l.append(x);d.append(l);return x});
+const isian=o.kolom.map((n,j)=>{const l=buat("label",{textContent:n}),x=buat(n=="Tahun"||n=="Nama tempat"||n=="Lokasi"||n=="Nama pelanggan"?"input":"textarea",{className:"in",value:lama?lama[j]:""});if(x.tagName=="TEXTAREA")x.rows=3;l.append(x);d.append(l);return x});
 let pilihFoto;if(o.foto){const l=buat("label",{textContent:lama?"Ganti foto":"Foto"});pilihFoto=buat("input",{type:"file",accept:"image/*",className:"in"});l.append(pilihFoto);d.append(l)}
 const aksi=buat("div",{className:"aksi"}),tutup=()=>{d.close();d.remove()};
 const ok=buat("button",{type:"button",className:"btn",textContent:"Simpan",onclick:async()=>{const v=isian.map(x=>x.value.trim());if(!v[0])return info.textContent=o.kolom[0]+" wajib diisi.";
@@ -718,7 +731,19 @@ Penting: jangan sampai lupa. Unduh atau tangkap layar kode ini. Kode dipakai unt
 Unduh kode booking|Download booking code
 Belum terunduh, tangkap layar saja|Download failed, please take a screenshot
 Pembayaran dan berkas|Payment and documents
-Berkas dikirim ke admin.|Demo: files are not sent to admin yet. Do not upload a real ID card or licence.
+Berkas dikirim ke admin.|Your file has been sent to the admin.
+Testimoni Pelanggan|Customer Testimonials
+Biaya dan pembayaran|Fees and payment
+Uang muka|Deposit
+Biaya sopir per hari|Driver fee per day
+Biaya antar jemput|Pick-up and drop-off fee
+Cara bayar|How to pay
+Bagaimana aturan BBM?|What is the fuel policy?
+Berapa denda kalau terlambat mengembalikan?|What is the late return fee?
+Bagaimana kalau pesanan dibatalkan?|What if I cancel my booking?
+Jaminan apa yang diminta?|What collateral is required?
+Apakah boleh dibawa ke luar kota?|Can I take the vehicle out of town?
+Silakan tanyakan ke admin lewat WhatsApp.|Please ask the admin on WhatsApp.
 Bukti transfer|Transfer proof
 Foto KTP (lepas kunci)|ID card photo (self-drive)
 Foto SIM (lepas kunci)|Licence photo (self-drive)
@@ -1043,7 +1068,7 @@ gb.forEach((x,i)=>x.style.backgroundImage=D["foto"+i]?`url("${D["foto"+i]}")`:gb
 const info=buat("p");info.setAttribute("role","status");
 function simpanD(){try{localStorage.setItem("profil",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan. Foto terlalu besar."}tampil()}
 const lipat=(judul,buka)=>{const d=buat("details",{className:"lipat",open:!!buka}),c=buat("div",{className:"c"});d.append(buat("summary",{textContent:judul}),c);return[d,c]};
-const [dFoto,cFoto]=lipat("2. Foto Layanan Kami"),[dT,cT]=lipat("3. Tentang Kami: foto, visi, dan misi"),[dJ,cJ]=lipat("4. Tentang Kami: perjalanan kami"),[dL,cL]=lipat("5. Galeri wisata, antar jemput, FAQ, syarat");
+const [dFoto,cFoto]=lipat("2. Foto Layanan Kami"),[dT,cT]=lipat("3. Tentang Kami: foto, visi, dan misi"),[dJ,cJ]=lipat("4. Tentang Kami: perjalanan kami"),[dL,cL]=lipat("5. Galeri wisata, antar jemput, FAQ, syarat, testimoni");
 ["Foto Sewa Dengan Sopir","Foto Sewa Lepas Kunci"].forEach((n,i)=>{const l=buat("label",{textContent:n}),x=buat("input",{type:"file",accept:"image/*",className:"in"}),h=buat("button",{type:"button",className:"in",textContent:"Hapus foto",onclick:()=>{delete D["foto"+i];simpanD()}});l.append(x);cFoto.append(l,dua(h));
 x.onchange=()=>x.files[0]&&createImageBitmap(x.files[0]).then(g=>{const k=Math.min(1,900/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);D["foto"+i]=c.toDataURL("image/webp",.8);simpanD()}).catch(()=>info.textContent="Foto tidak bisa dibaca.")});
 [["visi","Visi"],["misi","Misi"]].forEach(([k,n],i)=>{const l=buat("label",{textContent:i?n+" (satu baris = satu poin)":n}),x=buat("textarea",{className:"in",rows:i?4:2,value:D[k]||asal[i]});x.onchange=()=>{D[k]=x.value.trim();simpanD()};l.append(x);cT.append(l)});
