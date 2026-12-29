@@ -668,8 +668,8 @@ html.muat.muat-logo::before{background-image:var(--logo-muat);background-color:#
 @keyframes jalur{from{background-position:0 0}to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){html.muat::after{animation:none;background-size:100% 100%}}
 
-/* HP: foto latar jadi banner penuh di atas judul, bukan strip tipis */
-@media(max-width:700px){
+/* HP dan tablet: foto latar jadi banner penuh di atas judul, bukan strip tipis */
+@media(max-width:1000px){
 main #syarat,main #antar,main #wisata{padding-top:190px}
 main #syarat::before,main #antar::before,main #wisata::before{content:"";position:absolute;top:0;bottom:auto;left:calc(50% - 50vw);right:auto;width:100vw;height:250px;aspect-ratio:auto;opacity:1;z-index:-1;background:url(/assets/latar-syarat.webp) 65% top/auto 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 24px,#000 62%,transparent);mask:linear-gradient(transparent,#000 24px,#000 62%,transparent)}
 main #syarat::before{height:200px;background-size:auto 100%;background-position:66% top}
@@ -677,6 +677,17 @@ main #antar::before{background:url(/assets/latar-antar2.webp) right top/cover no
 main #wisata::before{background:url(/assets/galeri-jembatan.webp) right top/cover no-repeat}
 main #wisata{padding-bottom:80px}
 main #wisata::after{height:70px}
+}
+/* laptop: foto di kanan judul, kartu mulai di bawah foto */
+@media(min-width:1001px){
+main #syarat,main #antar,main #wisata{padding-top:48px}
+main #syarat>p.sub,main #antar>p.sub,main #wisata>p.sub{margin-bottom:110px}
+main #syarat::before,main #antar::before,main #wisata::before{content:"";position:absolute;top:0;bottom:auto;left:auto;right:calc(50% - 50vw);width:auto;height:270px;aspect-ratio:966/195;opacity:1;z-index:-1;background:url(/assets/latar-syarat.webp) center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 30%),linear-gradient(transparent,#000 24px,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 30%),linear-gradient(transparent,#000 24px,#000 82%,transparent);mask-composite:intersect}
+main #syarat::before{-webkit-mask:linear-gradient(90deg,transparent 20%,#000 45%),linear-gradient(transparent,#000 24px,#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 20%,#000 45%),linear-gradient(transparent,#000 24px,#000 82%,transparent);mask-composite:intersect}
+main #antar::before{height:300px;aspect-ratio:896/280;background-image:url(/assets/latar-antar2.webp)}
+main #wisata::before{height:300px;aspect-ratio:1172/310;background-image:url(/assets/galeri-jembatan.webp)}
+}
+@media(max-width:700px){
 /* tombol Lihat selengkapnya: selebar layar supaya mudah ditekan */
 #tentang a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding-block:16px;position:relative;z-index:2;touch-action:manipulation}
 }
