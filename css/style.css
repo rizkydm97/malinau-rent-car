@@ -546,3 +546,55 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 #admin.adm aside a{grid-column:1/-1;flex-direction:row;font-size:.8rem}
 #admin .lencana{position:absolute;top:2px;right:8px;min-width:18px;height:18px}
 #admin h2{font-size:1.25rem}.baru .btn{width:100%}}
+
+/* persyaratan, antar jemput, galeri: tema biru muda */
+main{overflow-x:clip}
+main #syarat,main #antar,main #wisata{position:relative;isolation:isolate;clip-path:inset(0 -100vmax);--card:#fff;--tx:#0d2250;--mu:#3d4f73;--ln:#d9e6f7;color:var(--tx)}
+main #syarat::before,main #antar::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;background:url(/assets/latar-syarat.webp) center/cover}
+main #antar::before{background-image:url(/assets/latar-antar.webp)}
+main #syarat>h2,main #antar>h2,main #wisata>h2{font-family:"Source Serif 4",Georgia,serif;color:#0d2250}
+#syarat .g,#antar .g{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+#syarat .g .c{position:relative;padding:28px 24px 24px 112px;border-radius:16px;border:0;border-top:5px solid #0b63d1;box-shadow:0 10px 30px #0b4a9a22}
+#syarat .g .c::before,#antar .c::before{content:"";position:absolute;left:22px;top:28px;width:68px;height:68px;border-radius:50%;background:#0d3f8f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v14H3zM9 10a1 1 0 100 .1M6 16c1-3 5-3 6 0M14 10h4M14 14h4'/%3E%3C/svg%3E") center/34px no-repeat}
+#syarat .g .c:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a4 4 0 110 8 4 4 0 010-8zM4 21c0-8 16-8 16 0'/%3E%3C/svg%3E")}
+#antar .c{position:relative;cursor:pointer;min-height:110px;padding:24px 62px 20px 88px;box-shadow:0 12px 26px #07306b40}
+#antar .c::before{left:18px;top:50%;translate:0 -50%;width:52px;height:52px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17v-5l3-6h12l3 6v5zM3 12h18M6 17v3M18 17v3'/%3E%3C/svg%3E") center/44px no-repeat}
+#antar .c:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15h18l-3 5H6zM7 15V9h8l3 6M10 9V5'/%3E%3C/svg%3E")}#antar .c:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V9h6v12M10 21V3h7v18M17 21v-9h3v9M13 7h1M13 11h1'/%3E%3C/svg%3E")}
+#antar .c::after{content:"→";position:absolute;right:16px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;background:#1466d8;display:grid;place-items:center}
+#antar .c h3{font-size:1.15rem}#antar .c:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+@media(max-width:520px){#syarat .g .c{padding:100px 20px 20px}#syarat .g .c::before{left:20px;top:20px}}
+/* dialog chat admin */
+#tanyaWA{width:min(440px,calc(100% - 24px));max-height:90dvh;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--tx)}
+#tanyaWA::backdrop{background:#04122c99}#tanyaWA form{float:right}#tanyaWA .tutup{border:0;background:none;color:inherit;font-size:1.8rem;cursor:pointer}
+#tanyaWA .pil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+#tanyaWA .pil button,#tabS button{min-height:44px;border-radius:12px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:700 .9rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#tanyaWA .pil button[aria-pressed=true],#tabS button.on{background:#0b63d1;border-color:#0b63d1;color:#fff}
+#tanyaWA label{display:block;margin-bottom:10px}#tanyaWA .in{width:100%;box-sizing:border-box}#tanyaWA .btn{display:block;text-align:center;background:#128c4a}
+/* tab status pesanan admin */
+#tabS{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0}
+#tabS b{display:inline-block;min-width:1.6em;border-radius:20px;background:#8aa4c833;margin-left:4px}
+
+/* samakan dengan contoh desain */
+main #syarat::before,main #antar::before{background:url(/assets/latar-syarat.webp) right top/min(68vw,1200px) auto no-repeat,linear-gradient(#eaf4ff,#f8fbff);-webkit-mask:none}
+main #antar::before{background-image:url(/assets/latar-antar.webp),linear-gradient(#eaf4ff,#f8fbff)}
+main #syarat>h2::after,main #antar>h2::after,main #wisata>h2::after{display:none}
+main #syarat>h2,main #antar>h2,main #wisata>h2{margin-bottom:10px}
+main #syarat>h2::before,main #antar>h2::before,main #wisata>h2::before{content:"";display:block;width:72px;height:5px;margin-bottom:14px;background:linear-gradient(90deg,#0b63d1 65%,#5aa2ee 65%)}
+main>section>p.sub{max-width:430px;margin:0 0 28px;font-weight:600;color:#0d2250}
+#syarat .g .c h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem}
+#syarat .g .c li{border:0;padding-block:2px}
+main #syarat>p:not(.sub){margin-top:18px;padding:12px 18px 12px 52px;border-radius:30px;font-weight:700;font-size:.9rem;color:#0b4a9a;background:#dcebff;position:relative}
+#syarat>p:not(.sub)::before{content:"i";position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;background:#0b63d1;color:#fff;display:grid;place-items:center}
+main #syarat>.c:last-child{border-top:5px solid #0b63d1;border-radius:16px}
+.bar .logo{display:flex;flex-direction:column;align-items:center;line-height:1.05;font:800 1.25rem "Plus Jakarta Sans",sans-serif;color:#0a3f9e}
+.bar .logo::before{content:"";width:105px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24' fill='none' stroke='%231466d8' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 20C25 16 35 3 62 3s30 13 54 17M30 18c22-7 52-7 70 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.bar .logo::after{content:"— Rent Car —";font-size:.75em;color:#0d2250}
+@media(max-width:700px){main #syarat::before,main #antar::before{background-size:100% auto,auto}main #syarat,main #antar{padding-top:150px}.bar .logo{font-size:1rem}.bar .logo::before{width:80px;height:15px}}
+main #syarat::before,main #antar::before{background:linear-gradient(90deg,#edf5ff calc(100% - min(68vw,1200px)),#edf5ff00 calc(100% - min(68vw,1200px) + 220px)),url(/assets/latar-syarat.webp) right top/min(68vw,1200px) auto no-repeat,linear-gradient(#eaf4ff,#f8fbff)}
+main #antar::before{background-image:linear-gradient(90deg,#edf5ff calc(100% - min(68vw,1200px)),#edf5ff00 calc(100% - min(68vw,1200px) + 220px)),url(/assets/latar-antar.webp),linear-gradient(#eaf4ff,#f8fbff)}
+@media(max-width:700px){main #syarat::before{background:url(/assets/latar-syarat.webp) right top/100% auto no-repeat,#eef6ff}main #antar::before{background:url(/assets/latar-antar.webp) right top/100% auto no-repeat,#eef6ff}}
+.bar #cc{display:none}
+
+.bar .logo.gambar{width:170px;height:56px;flex:none;font-size:0;background:center/contain no-repeat}
+.bar .logo.gambar::before,.bar .logo.gambar::after{display:none}
+@media(max-width:700px){.bar .logo.gambar{width:125px;height:44px}}
