@@ -1630,9 +1630,14 @@ $("kakiAlamat").textContent=a.alamat||"Malinau, Kalimantan Utara";$("kakiWa").hr
 const baris=(id,teks,href)=>{const li=$(id),x=li.querySelector("a");li.hidden=!teks;x.textContent=teks;x.href=href};
 const lokal=no.replace(/^62/,"0");baris("kakiTelp",lokal.replace(/(\d{4})(?=\d)/g,"$1 "),"tel:+"+no);baris("kakiEmail",s.email||"","mailto:"+(s.email||""))}
 isi();addEventListener("hashchange",isi);addEventListener("click",()=>setTimeout(isi));
-const notif=document.createElement("div");notif.setAttribute("role","status");notif.style.cssText="position:fixed;left:50%;bottom:84px;translate:-50% 0;z-index:999;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:30px;border:1px solid #c99748;background:#001b41;color:#fff;font-weight:700;text-align:center;box-shadow:0 8px 24px #0006";let jeda;
-document.querySelectorAll("footer [data-s]").forEach(x=>x.addEventListener("click",e=>{if(x.getAttribute("role")!="button")return;e.preventDefault();notif.textContent=x.getAttribute("aria-label")+" belum tersedia. Silakan hubungi kami lewat WhatsApp.";document.body.append(notif);clearTimeout(jeda);jeda=setTimeout(()=>notif.remove(),3000)}));
-document.querySelectorAll("[data-kaki]").forEach(x=>x.addEventListener("click",e=>{e.preventDefault();document.querySelector('#produk [data-pr="'+x.dataset.kaki+'"]').click()}));
+const notif=document.createElement("span");notif.id="notifSos";notif.setAttribute("role","status");
+const rupa=document.createElement("style");rupa.textContent='#notifSos{position:absolute;bottom:calc(100% + 10px);translate:-50% 0;z-index:5;white-space:nowrap;padding:8px 12px;border-radius:8px;background:#fff;color:#0d2250;font-size:.8rem;font-weight:600;box-shadow:0 6px 18px #0006;pointer-events:none}#notifSos::after{content:"";position:absolute;top:100%;left:var(--panah,50%);translate:-50% 0;border:6px solid transparent;border-top-color:#fff}';
+document.head.append(rupa);let jeda;
+document.querySelectorAll("footer [data-s]").forEach(x=>x.addEventListener("click",e=>{if(x.getAttribute("role")!="button")return;e.preventDefault();
+const baris=x.parentElement;baris.style.position="relative";notif.textContent=x.getAttribute("aria-label")+" belum tersedia";baris.append(notif);
+/* label tidak boleh keluar layar, panahnya tetap menunjuk ikon */
+const tengah=x.offsetLeft+x.offsetWidth/2,kiri=baris.getBoundingClientRect().left,w=notif.offsetWidth,pusat=Math.max(12-kiri+w/2,Math.min(tengah,innerWidth-12-kiri-w/2));
+notif.style.left=pusat+"px";notif.style.setProperty("--panah",tengah-pusat+w/2+"px");clearTimeout(jeda);jeda=setTimeout(()=>notif.remove(),2500)}));
 
 const set=document.querySelector('#admin [data-p="set"]');if(!set)return;
 const kotak=document.createElement("details");kotak.className="lipat";
