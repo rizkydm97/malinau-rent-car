@@ -598,3 +598,12 @@ main #antar::before{background-image:linear-gradient(90deg,#edf5ff calc(100% - m
 .bar .logo.gambar{width:170px;height:56px;flex:none;font-size:0;background:center/contain no-repeat}
 .bar .logo.gambar::before,.bar .logo.gambar::after{display:none}
 @media(max-width:700px){.bar .logo.gambar{width:125px;height:44px}}
+
+/* admin: lebih jelas dan ringkas */
+#admin aside .grup{display:block;grid-column:1/-1;padding:10px 12px 2px;font-size:.78rem;font-weight:700;color:var(--mu)}
+#ring>*{cursor:pointer}#ring>:hover,#ring>:focus-visible{outline:2px solid var(--blue)}
+#ring h3{font-size:1.8rem;margin:0}
+.panduan summary{cursor:pointer;font-weight:700;color:var(--blue)}.panduan ol{margin:12px 0 0;padding-left:20px}.panduan li{padding:5px 0}
+#tabH{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#0b72c91a;font-weight:700}
+#admin .btn,#admin .in{min-height:44px}
+@media(max-width:800px){#admin.adm aside .grup{display:none}#admin.adm aside{gap:4px;padding:6px;grid-template-columns:repeat(4,1fr)}#admin.adm aside button,#admin.adm aside a{padding:8px 2px;font-size:.75rem}#ring h3{font-size:1.4rem}}

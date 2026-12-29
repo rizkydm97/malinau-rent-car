@@ -102,11 +102,13 @@ r.append(h,el("p",`${p.nama} · ${p.hp||"-"} · ${p.unit} · ${tgl(p.mulai)} s.d
 const titik=p.jemput||p.antar;if(titik&&titik!=KANTOR){const a=el("a","Buka titik jemput/antar di Maps","titikMaps");a.target="_blank";a.rel="noopener";a.href=/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)/.test(titik)?titik:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(titik+" Malinau");r.append(el("p","Titik: "+titik),a)}aksi(p,r);return r}
 function isi(id,list,kosong){$(id).replaceChildren(...list);if(!list.length)$(id).append(el("p",kosong,"note"))}
 function tabStatus(){const fs=$("fs");let b=$("tabS");if(!b){b=el("div");b.id="tabS";fs.parentNode.before(b);fs.hidden=true;fs.value="Menunggu"}
+let h=$("tabH");if(!h){h=el("p");h.id="tabH";b.after(h)}h.textContent=PETUNJUK[fs.value];
 b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);x.append(el("b",P.filter(p=>v=="Semua"||p.status==v).length));x.onclick=()=>{fs.value=v;admin()};return x}))}
+const PETUNJUK={Menunggu:"Cek data pelanggan, terima uang muka, lalu tekan Setujui.",Dikonfirmasi:"Cetak surat, minta tanda tangan, unggah fotonya, lalu serahkan kendaraan.",Jalan:"Saat kendaraan pulang, tekan Kendaraan sudah kembali.",Selesai:"Riwayat sewa yang sudah selesai.",Batal:"Pesanan yang dibatalkan.",Semua:"Semua pesanan dari semua tahap."};
 function admin(){
 document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!=tab);document.querySelectorAll("[data-t]").forEach(x=>x.className=x.dataset.t==tab?"on":"");
 const done=P.filter(p=>p.status=="Selesai"),aktif=P.filter(p=>p.status!="Batal"&&p.status!="Selesai");
-$("ring").replaceChildren(...[["Total pesanan",P.length],["Perlu konfirmasi",P.filter(p=>p.status=="Menunggu").length],["Sedang jalan",P.filter(p=>p.status=="Jalan").length],["Omset selesai",rp(done.reduce((a,p)=>a+p.total,0))]].map(([a,b])=>{const c=el("div","","c");c.append(el("p",a),el("h3",b));return c}));
+$("ring").replaceChildren(...[["Total pesanan",P.length],["Pesanan masuk",P.filter(p=>p.status=="Menunggu").length],["Sedang disewa",P.filter(p=>p.status=="Jalan").length],["Omset selesai",rp(done.reduce((a,p)=>a+p.total,0))]].map(([a,b])=>{const c=el("div","","c");c.append(el("p",a),el("h3",b));return c}));
 const bl=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return[d.toLocaleString("id-ID",{month:"short"}),done.filter(p=>p.mulai.startsWith(key)).reduce((a,p)=>a+p.total,0)]}),max=Math.max(1,...bl.map(x=>x[1]));
 $("grafik").replaceChildren(...bl.map(([m,v])=>{const c=el("div"),bar=el("i");bar.style.height=v/max*120+2+"px";c.title=rp(v);c.append(el("b",v?(v>=1e6?(v/1e6).toLocaleString("id-ID",{maximumFractionDigits:1})+" jt":Math.round(v/1e3)+" rb"):""),bar,el("small",m));return c}));
 const urut=l=>[...l].sort((a,b)=>a.mulai.localeCompare(b.mulai));
@@ -1504,3 +1506,17 @@ g.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault
 /* logo menu atas dari pengaturan admin */
 function pasangLogo(){const l=document.querySelector(".bar .logo"),v=localStorage.getItem("logo");if(!l)return;l.classList.toggle("gambar",!!v);l.style.backgroundImage=v?`url("${v}")`:""}
 pasangLogo();
+
+/* admin lebih mudah: kelompok menu, panduan, kartu angka bisa diketuk */
+(()=>{const adm=document.getElementById("admin");if(!adm)return;
+const buat=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e};
+[["dash","Kerja harian"],["arm","Atur situs"]].forEach(([t,n])=>{const b=adm.querySelector(`aside [data-t="${t}"]`);if(b)b.before(buat("small","grup",n))});
+const ring=document.getElementById("ring"),kerja=document.getElementById("dekat").closest(".c");ring.after(kerja);
+const d=buat("details","c blk panduan");d.append(buat("summary","","Cara memakai admin (4 langkah)"));const ol=buat("ol","");
+["Pesanan masuk: cek data, terima uang muka, setujui.","Diproses: cetak surat perjanjian, unggah yang sudah ditandatangani, serahkan kendaraan.","Sedang disewa: saat kendaraan pulang, tekan Kendaraan sudah kembali.","Dikembalikan: sewa selesai dan masuk ke Laporan."].forEach(t=>ol.append(buat("li","",t)));
+d.append(ol);ring.before(d);
+const ke=(t,s)=>{if(s)document.getElementById("fs").value=s;adm.querySelector(`aside [data-t="${t}"]`).click()},tuju=[["order","Semua"],["order","Menunggu"],["order","Jalan"],["lap"]];
+const siap=()=>[...ring.children].forEach(c=>{c.tabIndex=0;c.setAttribute("role","button")});
+ring.addEventListener("click",e=>{const i=[...ring.children].findIndex(c=>c.contains(e.target));if(i>=0)ke(...tuju[i])});
+ring.addEventListener("keydown",e=>{if(e.key=="Enter")e.target.click()});
+new MutationObserver(siap).observe(ring,{childList:true});siap()})();
