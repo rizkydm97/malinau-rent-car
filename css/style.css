@@ -765,3 +765,6 @@ html.siap::before{z-index:10000;pointer-events:none;animation:logo3d .9s cubic-b
 @keyframes tirai-hilang{to{opacity:0;visibility:hidden}}
 @keyframes logo-hilang{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html.siap::before,html.siap::after{display:none}}
+
+/* HP: lingkaran alas dipertebal agar roda depan dan belakang sama-sama menapak */
+@media(max-width:640px){#armada #foto::after{left:6%;right:6%;bottom:1%;height:31%}}
