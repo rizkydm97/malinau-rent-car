@@ -206,8 +206,15 @@ document.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;
 $("swa").value=CFG.wa||"";$("salamat").value=CFG.alamat||"";$("smaps").value=CFG.maps||"";$("swakil").value=CFG.wakil||"";$("sdenda").value=CFG.denda||"";
 $("sset").onclick=()=>{CFG={wa:$("swa").value.replace(/\D/g,""),alamat:$("salamat").value.trim(),maps:$("smaps").value.trim(),wakil:$("swakil").value.trim(),denda:$("sdenda").value};simpan("atur",CFG);WA=CFG.wa||WA;kantor();$("sinfo").textContent="Tersimpan."};
 kantor();
-let jeda=false;const ar=$("armada");ar.onmouseenter=ar.onfocusin=ar.ontouchstart=()=>jeda=true;ar.onmouseleave=ar.onfocusout=()=>jeda=false;ar.ontouchend=()=>setTimeout(()=>jeda=false,6000);
-setInterval(()=>{if(!jeda&&!document.hidden&&$("lapis").hidden&&!($("cariMobil")&&$("cariMobil").value)&&!$("admin").offsetParent&&!matchMedia("(prefers-reduced-motion: reduce)").matches){arah=1;n++;gambar()}},3500);
+/* slide otomatis berhenti selama disentuh/ditunjuk, lanjut 10 detik setelah dilepas */
+const ar=$("armada");let jari=false,tetikus=false,sampai=0;
+const tunda=()=>sampai=Date.now()+10000;
+ar.addEventListener("touchstart",()=>{jari=true;tunda()},{passive:true});
+["touchend","touchcancel"].forEach(e=>ar.addEventListener(e,x=>{jari=x.touches.length>0;tunda()},{passive:true}));
+["click","input","change","keydown","focusin"].forEach(e=>ar.addEventListener(e,tunda));
+ar.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse")tetikus=true});
+ar.addEventListener("pointerleave",e=>{if(e.pointerType=="mouse"){tetikus=false;tunda()}});
+setInterval(()=>{if(!jari&&!tetikus&&Date.now()>sampai&&!document.querySelector("dialog[open]")&&!document.hidden&&$("lapis").hidden&&!($("cariMobil")&&$("cariMobil").value)&&!$("admin").offsetParent&&!matchMedia("(prefers-reduced-motion: reduce)").matches){arah=1;n++;gambar()}},3500);
 function ubah(){simpan("mobil",M);const u=$("unit").value;$("unit").length=1;M.forEach(m=>$("unit").add(new Option(m[0])));if(M.some(m=>m[0]==u))$("unit").value=u;sinkron();if(!list().length)k="Semua";gambar();admin()}
 $("tambah").onclick=()=>{const n=$("bn").value.trim(),s=+$("bs").value,h=+$("bh").value;if(!n||s<1||h<1||M.some(m=>m[0]==n))return;M.push([n,$("bk").value,s,h,n.toLowerCase().replace(/[^a-z0-9]+/g,"-")]);$("bn").value=$("bs").value=$("bh").value="";ubah()};
 $("cari").onclick=()=>{const p=P.find(p=>p.kode==$("kode").value.trim().toUpperCase()),h=$("hasil");h.textContent="";
