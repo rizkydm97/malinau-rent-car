@@ -91,7 +91,7 @@ if(bentrok)return $("err").textContent="Mobil ini sudah dipesan pada jadwal ters
 if(!/^(08|628)\d{8,11}$/.test(v("hp")))return $("err").textContent="Nomor WhatsApp tidak valid. Contoh: 081234567890";
 const kode="MP-"+(Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase(),hari=Math.ceil((new Date(v("akhir"))-new Date(v("mulai")))/864e5),biaya=rincian(v("unit"),v("mulai"),v("akhir"),document.querySelector("[name=jenis]:checked").value,v("jemput")),total=biaya.total;
 P.push({kode,nama:v("nama"),hp:v("hp"),unit:v("unit"),mulai:v("mulai"),akhir:v("akhir"),total,dp:biaya.dp,jemput:v("jemput"),jenis:document.querySelector("[name=jenis]:checked").value,status:"Menunggu"});simpan("pesanan",P);admin();
-$("err").textContent="";sukses(P[P.length-1])};
+$("err").textContent="";sukses(P[P.length-1]);setTimeout(kosongkanForm,50)};
 function el(t,teks,c){const e=document.createElement(t);e.textContent=teks||"";if(c)e.className=c;return e}
 let tab="dash";const ST=["Menunggu","Dikonfirmasi","Jalan","Selesai","Batal"];
 const hariIni=d=>new Date(Date.now()+d*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -1332,6 +1332,11 @@ const baris=el("div","","jam");baris.append(jam,menit);const aksi=el("div","","a
 aksi.append(tbl(["Batal",()=>d.close(),"in"]),tbl(["OK",()=>{selesai(isoLokal(v));d.close()}]));
 d.append(el("h3",judul),nav,grid,baris,ket,aksi);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
 
+/* setelah pesanan terkirim, pilihan lama dikosongkan; nama dan nomor WA tetap */
+function kosongkanForm(){["unit","mulai","akhir","jemput"].forEach(i=>$(i).value="");sinkron();atur();$("err").textContent="";$("lokasiInfo").textContent="";
+document.querySelectorAll("[data-l]").forEach(x=>x.className="");$("unit").dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()}
+/* kendaraan yang bentrok dengan tanggal pilihan langsung ditandai */
+function tandaBentrok(){const u=$("unit").value,a=$("mulai").value,b=$("akhir").value;$("bukaMobil").parentElement.classList.toggle("bentrok",!!(u&&a&&b>a&&sisaUnit(u,a,b)<1))}
 const daftarTombol=[];
 function segarTanggal(){daftarTombol.forEach(([i,b])=>{const t=i.value?"✓ "+new Date(i.value).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"📅 Pilih tanggal dan jam";
 if(b.textContent!==t)b.textContent=t;b.classList.toggle("terisi",!!i.value)})}
@@ -1348,7 +1353,7 @@ if($("c_mulai")){
 const a=$("c_mulai"),b=$("c_akhir");pasangJadwal(a,b)}
 ["input","change","click"].forEach(e=>document.addEventListener(e,()=>setTimeout(()=>{
 for(let i=daftarTombol.length;i--;)if(!daftarTombol[i][0].isConnected)daftarTombol.splice(i,1);
-segarTanggal();["mulai","akhir"].forEach(i=>$(i).parentElement.classList.toggle("sudah",!!$(i).value))},20)));
+segarTanggal();tandaBentrok();["mulai","akhir"].forEach(i=>$(i).parentElement.classList.toggle("sudah",!!$(i).value))},20)));
 segarTanggal();
 
 /* kartu kode booking memakai template, logo diambil dari pengaturan admin */
