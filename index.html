@@ -112,6 +112,19 @@ table{border-collapse:collapse;font-size:.75rem;width:100%}th,td{border:1px soli
 <div class="bar"><nav class="w"><a class="logo" href="#">Malinau Prestige</a><a class="cc" id="cc" href="#pesan">Layanan pelanggan<br><b>Chat WhatsApp</b></a><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><div class="menu" id="menu"><details id="produk"><summary>Produk ▾</summary><div><a href="#pesan" data-pr="Dengan sopir">Mobil dengan sopir</a><a href="#pesan" data-pr="Lepas kunci">Mobil tanpa sopir</a><a href="#pesan" data-pr="Motor">Motor</a><a href="#pesan" data-pr="wa">Sewa bulanan atau proyek</a></div></details><a href="#armada">Armada</a><a href="#tentang">Tentang Kami</a><a href="#layanan">Layanan</a><a href="#antar">Antar Jemput</a><a href="#wisata">Wisata</a><a href="#faq">FAQ</a><a href="#cek">Cek Pesanan</a></div><a class="btn" href="#pesan">Pesan</a></nav></div>
 <header class="hero"><div class="tirai"></div>
 <div class="isi w"><div class="kecil">SEWA MOBIL & MOTOR MALINAU</div><h1>Kendaraan nyaman untuk <span>dinas dan keluarga</span></h1><p>Sewa mobil dan motor. Mobil bisa dengan sopir, dijemput di bandara, pelabuhan, atau alamat Anda. Lepas kunci, ambil di kantor rental kami.</p><a class="btn" href="#armada">Lihat Armada →</a><a class="btn line" id="chat" href="#pesan">Chat WhatsApp</a></div></header>
+<script src="/config.js"></script>
+<script>
+/* video latar langsung dimuat, tidak menunggu seluruh data */
+(()=>{if(location.pathname.startsWith('/admin'))return;const h=document.querySelector('header.hero');
+function pasangAwal(t){let l;try{l=JSON.parse(t)}catch(e){return}if(!l||!l[0]||window.videoAwal||h.querySelector('.vlatar'))return;
+const k=document.createElement('div'),v=document.createElement('video');k.className='vlatar';v.className='aktif';v.muted=v.autoplay=v.playsInline=true;v.loop=l.length==1;v.preload='auto';v.crossOrigin='anonymous';
+v.setAttribute('muted','');v.setAttribute('playsinline','');v.dataset.u=l[0].url;
+try{const p=JSON.parse(localStorage.getItem('posterVideo'));if(p&&p.u==l[0].url)v.poster=p.g}catch(e){}
+v.addEventListener('playing',()=>{try{const c=document.createElement('canvas');c.width=640;c.height=640*v.videoHeight/v.videoWidth;c.getContext('2d').drawImage(v,0,0,c.width,c.height);localStorage.setItem('posterVideo',JSON.stringify({u:l[0].url,g:c.toDataURL('image/jpeg',.6)}))}catch(e){}},{once:true});
+v.addEventListener('error',()=>{if(v.hasAttribute('crossorigin')){v.removeAttribute('crossorigin');v.load();v.play().catch(()=>{})}});v.src=l[0].url;k.append(v);h.prepend(k);window.videoAwal=v;v.play().catch(()=>{})}
+let c;try{c=localStorage.getItem('video')}catch(e){}
+if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?select=nilai&kunci=eq.video',{headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key}}).then(r=>r.json()).then(r=>r[0]&&pasangAwal(r[0].nilai)).catch(()=>{})})();
+</script>
 <main>
 <section class="w" id="pesan"><form id="f" novalidate>
 <div class="pilihan"><label><input type="radio" name="jenis" value="Dengan sopir" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7M10 15l2 3 2-3"/></svg><span><b>Dengan Sopir</b><small>Kami jemput, Anda tinggal duduk</small></span></label><label><input type="radio" name="jenis" value="Lepas kunci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span><b>Tanpa Sopir</b><small>Ambil di kantor, bawa sendiri</small></span></label></div>
@@ -952,7 +965,30 @@ footer::after{content:"Designed & Developed by Rizky Dwi Maulana";display:block;
 #halTentang#halTentang .biru .k+.k p{text-align:left}
 #halTentang#halTentang .biru .k+.k p span{display:block;position:relative;padding-left:42px;margin-bottom:10px}
 #halTentang#halTentang .biru .k+.k p span::before{content:"✓";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#e6c36f;color:#06305f;display:grid;place-items:center;font:800 1rem sans-serif}</style>
-<script src="/config.js"></script>
+<style>#lokasiSaya,#lokasiInfo{display:none}#lokasiSaya.tampil,#lokasiInfo.tampil{display:block}
+.terbang{position:fixed;z-index:30;margin:0;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 22px #0007)}</style>
+<script type="text/app">
+(()=>{
+const lain=document.querySelector('[data-l=""]');
+function lok(){const tombol=document.querySelectorAll("#antarMotor button")[1],ya=!$("jemput").readOnly&&(V=="Motor"?!!tombol&&tombol.classList.contains("on"):lain.classList.contains("on"));
+["lokasiSaya","lokasiInfo"].forEach(i=>$(i).classList.toggle("tampil",ya))}
+["click","change"].forEach(e=>document.addEventListener(e,()=>setTimeout(lok,80)));lok();
+/* foto kendaraan terbang ke kotak detail, dan kembali saat ditutup (gaya sushi conveyor) */
+const diam=matchMedia("(prefers-reduced-motion: reduce)");
+function terbang(src,dari,ke,balik,selesai){const g=new Image();g.src=src;g.className="terbang";const b=balik?dari:ke,a=balik?ke:dari;
+Object.assign(g.style,{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px"});document.body.append(g);
+const dx=a.left+a.width/2-(b.left+b.width/2),dy=a.top+a.height/2-(b.top+b.height/2),sx=a.width/b.width,sy=a.height/b.height;
+const awal={transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},akhir={transform:"none"},tengah={transform:`translate(${dx/2}px,${dy/2-70}px) scale(${(sx+1)/2*1.06},${(sy+1)/2*1.06}) rotate(${balik?3:-4}deg)`,offset:.5};
+g.animate(balik?[akhir,{...tengah},awal]:[awal,tengah,akhir],{duration:balik?520:680,easing:"cubic-bezier(.22,.85,.3,1)",fill:"forwards"}).onfinish=()=>{g.remove();selesai()}}
+const lama=detail;detail=(m,asal)=>{const img=$("foto").querySelector("img"),r=img&&img.alt==m[0]&&img.getBoundingClientRect();lama(m,asal);
+if(asal||diam.matches||!r||!r.width||r.bottom<0||r.top>innerHeight)return;
+const kotak=$("lapis").querySelector(".thumb"),ke=kotak.getBoundingClientRect(),src=img.src;kotak.classList.remove("muncul");kotak.style.visibility="hidden";
+$("lapis").animate([{backgroundColor:"#0000"},{backgroundColor:"#000a"}],300);
+terbang(src,r,ke,false,()=>kotak.style.visibility="");
+const kembali=$("lapis").querySelector("button");kembali.onclick=()=>{const kini=$("foto").querySelector("img"),t=kini&&kini.alt==m[0]&&kini.getBoundingClientRect(),dariKini=kotak.getBoundingClientRect();tutup();
+if(!t||!t.width)return;kini.style.visibility="hidden";terbang(src,t,dariKini,true,()=>kini.style.visibility="")}};
+})();
+</script>
 <script src="/cloud.js"></script>
 <style>
 /* tanggal di HP (iPhone) tidak boleh melewati layar */
@@ -1081,13 +1117,15 @@ const kepalaAuth=()=>{const S=JSON.parse(sessionStorage.getItem("sesi")||"{}");r
 const berkas=p=>window.SUPA.url+"/storage/v1/object/rental-video/"+p;
 let alamat="",contoh=null;
 const pemutar=[],putarDi=(wadah,list)=>{const kotak=buat("div",{className:"vlatar"});
-const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});wadah.prepend(kotak);
+const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});
+const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(awalan.dataset.u==list[0].url){v[0].replaceWith(awalan);v[0]=awalan;awalan.autoplay=false}window.videoAwal=null;induk.remove()}
+wadah.prepend(kotak);
 let n=0,aktif=0,pindah=false,mulai=false;
 const siapkan=()=>{if(list.length<2)return;const x=v[1-aktif],u=list[(n+1)%list.length].url;if(x.dataset.u!=u){x.dataset.u=u;x.src=u;x.load()}else x.currentTime=0};
 const ganti=()=>{if(pindah||list.length<2)return;pindah=true;const lama=v[aktif],baru=v[1-aktif];n=(n+1)%list.length;if(baru.dataset.u!=list[n].url){baru.dataset.u=list[n].url;baru.src=list[n].url}
 baru.onplaying=()=>{baru.onplaying=null;baru.classList.add("aktif");lama.classList.remove("aktif");aktif=1-aktif;setTimeout(()=>{lama.pause();pindah=false;siapkan()},1300)};baru.play().catch(()=>{pindah=false})};
 v.forEach(x=>{x.ontimeupdate=()=>{if(x==v[aktif]&&x.duration-x.currentTime<1.4)ganti()};x.onended=()=>{if(x==v[aktif])ganti()};x.onerror=()=>{pindah=false;if(x!=v[aktif])n=n%list.length}});
-const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=v[aktif];if(!mulai){mulai=true;x.dataset.u=list[0].url;x.src=list[0].url;x.classList.add("aktif");x.addEventListener("playing",siapkan,{once:true})}if(x.paused&&!x.ended)x.play().catch(()=>{})},300);
+const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=v[aktif];if(!mulai){mulai=true;if(x.dataset.u!=list[0].url){x.dataset.u=list[0].url;x.src=list[0].url}x.loop=list.length==1;x.classList.add("aktif");x.paused?x.addEventListener("playing",siapkan,{once:true}):siapkan()}if(x.paused&&!x.ended)x.play().catch(()=>{})},300);
 return()=>{clearInterval(cek);v.forEach(x=>{x.ontimeupdate=x.onended=x.onplaying=null;x.pause()});kotak.remove()}};
 const ambilVideo=async()=>{try{return JSON.parse(localStorage.getItem("video"))||[]}catch(e){return[]}};
 const simpanVideo=async l=>localStorage.setItem("video",JSON.stringify(l));
