@@ -89,7 +89,7 @@ for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()
 document.documentElement.classList.remove('adm-muat');
 
 setInterval(async()=>{
-  if(document.hidden)return;
+  if(document.hidden&&!ADM)return;
   try{tulis('pesanan',JSON.stringify(await ambilPesanan()));
     if(ADM)dispatchEvent(new StorageEvent('storage',{key:'pesanan'}));
     else{P=JSON.parse(localStorage.getItem('pesanan'))}
