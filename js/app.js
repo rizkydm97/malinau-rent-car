@@ -1184,7 +1184,7 @@ const jalan=buat("div",{id:"perjalanan",className:"w dua"}),isiJ=buat("div");jal
 const gb=[...document.querySelectorAll("#layanan .gb")],gbAsal=gb.map(x=>x.style.backgroundImage);
 function tampil(){[D.visi,D.misi].forEach((v,i)=>{const t=v||asal[i];if(teks[i].dataset.t!==t){teks[i].dataset.t=t;if(i)teks[i].replaceChildren(...t.split("\n").filter(x=>x.trim()).map(x=>buat("span",{textContent:x.trim()})));else teks[i].textContent=t}});
 biru.style.setProperty("--latar",D.fotoVisi?`url("${D.fotoVisi}")`:"linear-gradient(#0b4a8c,#0b4a8c)");
-const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;ceritaJ.textContent=D.cerita||ceritaAsal;const ft=document.querySelector("footer");if(D.kaki){ft.style.whiteSpace="pre-line";ft.textContent=D.kaki}isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
+const l=(D.jalan||[]).filter(x=>x[0]||x[1]);jalan.hidden=!l.length;ceritaJ.textContent=D.cerita||ceritaAsal;$("kakiHak").textContent=D.kaki&&D.kaki!="Malinau Prestige Rent Car · Malinau, Kalimantan Utara"?D.kaki:"© "+new Date().getFullYear()+" Malinau Prestige Rent Car. All Rights Reserved.";isiJ.replaceChildren(...l.map(([t,c])=>{const r=buat("div",{className:"b"});r.append(buat("b",{textContent:t}),buat("span",{textContent:c}));return r}));
 gb.forEach((x,i)=>x.style.backgroundImage=D["foto"+i]?`url("${D["foto"+i]}")`:gbAsal[i])}
 const info=buat("p");info.setAttribute("role","status");
 function simpanD(){try{localStorage.setItem("profil",JSON.stringify(D));info.textContent="Tersimpan."}catch(e){info.textContent="Gagal menyimpan. Foto terlalu besar."}tampil()}
@@ -1201,7 +1201,7 @@ unggah("fotoTentang","Foto Tentang Kami (tampil di beranda)",900);
 unggah("fotoVisi","Foto latar Visi dan Misi",1600);
 const daftar=buat("div");
 function kelola(){kotakUbin(daftar,{judul:"Perjalanan",kolom:["Tahun","Kejadian"],list:()=>D.jalan=D.jalan||[],simpan:simpanD})}
-const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);const labK=buat("label",{textContent:"Tulisan paling bawah halaman"}),isiK=buat("textarea",{className:"in wide",rows:2,value:D.kaki||"Malinau Prestige Rent Car · Malinau, Kalimantan Utara"});isiK.onchange=()=>{D.kaki=isiK.value.trim();simpanD()};labK.append(isiK);cT.append(labK);
+const labC=buat("label",{textContent:"Cerita pembuka (tampil di bawah judul)"}),isiC=buat("textarea",{className:"in wide",rows:4,value:D.cerita||ceritaAsal});isiC.onchange=()=>{D.cerita=isiC.value.trim();simpanD()};labC.append(isiC);cJ.append(labC);const labK=buat("label",{textContent:"Tulisan paling bawah halaman"}),isiK=buat("textarea",{className:"in wide",rows:2,value:D.kaki||"© "+new Date().getFullYear()+" Malinau Prestige Rent Car. All Rights Reserved."});isiK.onchange=()=>{D.kaki=isiK.value.trim();simpanD()};labK.append(isiK);cT.append(labK);
 cJ.append(buat("p",{textContent:"Isi tahun dan ceritanya. Kalau kosong, bagian ini tidak tampil."}),daftar);
 const lama=[panel.querySelector("select")];for(let x=lama[0].nextElementSibling;x&&x.tagName!="DETAILS";x=x.nextElementSibling)lama.push(x);cL.append(...lama);
 const latar=[...document.querySelectorAll('#admin [data-p="set"] details')].find(d=>d.textContent.includes("Foto latar atas"));latar.querySelector("summary").textContent="1. Foto atau video latar atas (beranda)";latar.open=false;
@@ -1618,3 +1618,25 @@ q("[data-a=bawaan]").onclick=()=>{const k=pilih.value,s=baca();delete s[k];local
 file.onchange=()=>{const f=file.files[0],k=pilih.value;if(!f)return;createImageBitmap(f).then(g=>{const r=Math.min(1,1600/g.width),c=document.createElement("canvas");c.width=g.width*r;c.height=g.height*r;c.getContext("2d").drawImage(g,0,0,c.width,c.height);
 localStorage.setItem("latarFoto_"+k,c.toDataURL("image/webp",.8));pasang();muat();file.value="";status.textContent="Foto tersimpan. Atur posisinya lalu tekan Simpan posisi."}).catch(()=>status.textContent="Foto tidak bisa dibaca. Coba JPG, PNG, atau WebP.")};
 muat()})();
+
+//@@
+/* footer: kontak dari pengaturan admin, ikon sosial media hanya tampil kalau tautannya diisi */
+(()=>{const SOS={fb:["Facebook","https://facebook.com/"],ig:["Instagram","https://instagram.com/"],yt:["YouTube","https://youtube.com/@"],tt:["TikTok","https://tiktok.com/@"]};
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const tautan=(k,v)=>!v?"":/^https?:\/\//i.test(v)?v:/^(www\.)?[\w-]+\.(com|be)\//i.test(v)?"https://"+v:SOS[k][1]+encodeURIComponent(v.replace(/^@/,""));
+function isi(){const s=baca("sosmed"),a=baca("atur"),no=a.wa||"",kaki=document.querySelector("footer.kaki");
+kaki.querySelectorAll("[data-s]").forEach(x=>{const u=tautan(x.dataset.s,s[x.dataset.s]);x.hidden=!u;if(u)x.href=u});
+$("kakiAlamat").textContent=a.alamat||"Malinau, Kalimantan Utara";$("kakiWa").href="https://wa.me/"+(no||WA);
+const baris=(id,teks,href)=>{const li=$(id),x=li.querySelector("a");li.hidden=!teks;x.textContent=teks;x.href=href};
+const lokal=no.replace(/^62/,"0");baris("kakiTelp",lokal.replace(/(\d{4})(?=\d)/g,"$1 "),"tel:+"+no);baris("kakiEmail",s.email||"","mailto:"+(s.email||""))}
+isi();addEventListener("hashchange",isi);addEventListener("click",()=>setTimeout(isi));
+document.querySelectorAll("[data-kaki]").forEach(x=>x.addEventListener("click",e=>{e.preventDefault();document.querySelector('#produk [data-pr="'+x.dataset.kaki+'"]').click()}));
+
+const set=document.querySelector('#admin [data-p="set"]');if(!set)return;
+const kotak=document.createElement("details");kotak.className="lipat";
+kotak.innerHTML='<summary>Sosial media dan email (bagian bawah halaman)</summary><div class="c"><p>Isi tautan lengkap atau nama akun. Ikon yang dikosongkan tidak ditampilkan.</p></div>';
+const c=kotak.lastElementChild,isian={},awal=baca("sosmed");
+for(const [k,n] of [...Object.entries(SOS).map(([k,v])=>[k,v[0]]),["email","Email"]]){const l=document.createElement("label"),i=document.createElement("input");l.textContent=n;i.className="in wide";i.type=k=="email"?"email":"text";i.value=awal[k]||"";l.append(i);c.append(l);isian[k]=i}
+const b=document.createElement("button"),info=document.createElement("p");b.type="button";b.className="btn";b.textContent="Simpan";info.setAttribute("role","status");
+b.onclick=()=>{const s={};for(const k in isian)s[k]=isian[k].value.trim();localStorage.setItem("sosmed",JSON.stringify(s));isi();info.textContent="Tersimpan."};
+c.append(b,info);set.append(kotak)})();

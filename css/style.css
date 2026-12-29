@@ -132,7 +132,7 @@ body.diadmin :is(#cc,#menu,#burger,nav>.btn,.wa){display:none!important}
 #foto{cursor:pointer}
 #bhs{display:flex;border:1px solid var(--ln);border-radius:30px;padding:3px;flex:none}#bhs button{border:0;background:none;color:var(--tx);border-radius:30px;padding:5px 10px;font:700 .75rem "Plus Jakarta Sans",sans-serif;cursor:pointer}#bhs button.on{background:var(--blue);color:#fff}
 @media(max-width:980px){#bhs{margin-left:auto}#burger{margin-left:0;order:1}}
-footer::after{content:"Designed & Developed by Rizky Dwi Maulana";display:block;margin-top:10px;font-size:.85rem;letter-spacing:.05em;opacity:.75}
+
 #besar{position:fixed;inset:0;margin:auto;height:fit-content;max-height:94vh;overflow:auto;box-sizing:border-box;text-align:center}
 #besar div{max-height:62vh;margin-inline:auto}
 #halTentang .biru{background:radial-gradient(ellipse at 50% 0,#12395f,#06182c 70%);border-block:1px solid #d9b96855}
@@ -691,3 +691,52 @@ main #wisata::before{height:300px;aspect-ratio:1172/310;background-image:url(/as
 /* tombol Lihat selengkapnya: selebar layar supaya mudah ditekan */
 #tentang a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding-block:16px;position:relative;z-index:2;touch-action:manipulation}
 }
+
+/* footer */
+body>footer.kaki{display:block;padding:0;border:0;background:#001b41;color:#fff;text-align:left;overflow:hidden}
+body.diadmin>footer.kaki{display:none}
+.kaki-atas{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px 16px;max-width:1500px;margin:auto;padding:32px 20px}
+.kaki-ukir{position:absolute;top:0;right:0;width:240px;opacity:.55;mix-blend-mode:lighten;pointer-events:none;-webkit-mask:radial-gradient(farthest-side at 70% 40%,#000 40%,transparent);mask:radial-gradient(farthest-side at 70% 40%,#000 40%,transparent)}
+.kaki-merek{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.kaki-logo{width:min(290px,80%)}
+.kaki-merek p{max-width:320px;margin:8px 0;font-style:italic}
+.kaki-mobil{width:min(372px,100%);mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent),linear-gradient(transparent,#000 30%,#000 85%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 90%,transparent),linear-gradient(transparent,#000 30%,#000 85%,transparent);mask-composite:intersect}
+.kaki-kol{position:relative;min-width:0}
+body>footer .kaki-kol h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 1.15rem "Plus Jakarta Sans",sans-serif;color:#fff}
+.kaki-kol h3 svg{width:34px;height:34px;flex:none;fill:#e3b75c}
+.kaki-kol ul{list-style:none;margin:0;padding:0}.kaki-kol li{display:flex;align-items:center;gap:10px;margin:0;min-height:42px;overflow-wrap:anywhere}
+.kaki-kol li::before,.kaki-kol li::after{content:none!important}
+.kaki-kol li[hidden],.kaki-sos a[hidden]{display:none}
+.kaki-kol li>svg{width:22px;height:22px;flex:none;fill:#e3b75c}
+body>footer .kaki-kol li a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:42px}
+.kaki-kol li a:hover{text-decoration:underline}
+.centang a::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#e3b75c;color:#001b41;font-weight:800;font-size:.8rem}
+.panah a::before{content:"";flex:none;width:8px;height:8px;border:solid #e3b75c;border-width:3px 3px 0 0;rotate:45deg}
+.kaki-kontak{grid-column:1/-1}
+body>footer .kaki-wa{display:flex;justify-content:center;align-items:center;gap:12px;max-width:330px;min-height:52px;margin-top:12px;border-radius:30px;background:#12964a;color:#fff;font-weight:700;text-decoration:none}
+.kaki-bawah{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:3px solid #c99748;padding:20px 20px 90px}
+.kaki-sos{display:flex;gap:14px}.kaki-sos a{display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;border:1px solid #c99748;border-radius:50%}
+.kaki-sos svg{width:22px;height:22px;fill:#fff}
+.kaki-hak{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 36px;text-align:center;font-size:.85rem}.kaki-hak b{color:#e3b75c}
+.kaki-gunung{width:150px;mix-blend-mode:lighten}
+.kaki a:focus-visible{outline:3px solid #e3b75c;outline-offset:2px}
+@media(min-width:700px){.kaki-atas{grid-template-columns:repeat(3,1fr);padding:40px 32px}.kaki-kontak{grid-column:auto}.kaki-kol+.kaki-kol{border-left:1px solid #c9974880;padding-left:16px}}
+@media(min-width:1100px){.kaki-atas{grid-template-columns:1.7fr 1fr .9fr 1.25fr;gap:28px}.kaki-merek{grid-column:auto;display:block;text-align:left;min-height:350px}
+.kaki-logo{display:block;width:260px;margin-left:auto}.kaki-merek p{position:relative;z-index:1;margin:8px 0 0 auto;width:230px}
+.kaki-mobil{position:absolute;left:-32px;bottom:-40px;width:260px;mix-blend-mode:lighten}
+.kaki-merek{padding-left:0}.kaki-logo,.kaki-merek p{margin-right:0}
+.kaki-kol{border-left:1px solid #c9974880;padding-left:24px}
+.kaki-bawah{flex-direction:row;justify-content:space-between;padding:18px 40px}.kaki-gunung{margin-right:170px}}
+body>footer .kaki-hak b{display:inline}
+@media(max-width:1099px){.kaki-mobil{margin-top:-60px;margin-bottom:-16px;-webkit-mask:radial-gradient(closest-side,#000 65%,transparent);mask:radial-gradient(closest-side,#000 65%,transparent)}}
+@media(max-width:699px){
+.kaki-atas{gap:18px 14px;padding:22px 18px 16px}
+.kaki-mobil,.kaki-gunung{display:none}
+.kaki-logo{width:170px}.kaki-merek p{margin:4px 0 0;font-size:.82rem;max-width:260px}
+body>footer .kaki-kol h3{margin-bottom:6px;font-size:1rem;gap:8px}.kaki-kol h3 svg{width:24px;height:24px}
+.kaki-kol li,body>footer .kaki-kol li a{min-height:32px;font-size:.88rem;gap:8px}
+.centang a::before{width:18px;height:18px;font-size:.65rem}
+.kaki-kontak{border-top:1px solid #c9974860;padding-top:14px}
+body>footer .kaki-wa{max-width:none;min-height:46px;margin-top:8px}
+.kaki-bawah{gap:10px;padding:14px 18px 76px}.kaki-sos a{width:44px;height:44px}
+.kaki-hak{gap:2px;font-size:.75rem}}
