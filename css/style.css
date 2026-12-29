@@ -745,3 +745,14 @@ body>footer .kaki-wa{max-width:none;min-height:46px;margin-top:8px}
 .kaki-logo small{font-size:.95rem;color:#5aa2ee}
 @media(max-width:699px){.kaki-logo{width:auto;font-size:1.25rem}.kaki-logo::before{width:105px;height:21px}}
 @media(min-width:1100px){.kaki-merek .kaki-logo{margin:0 0 0 auto;width:240px}}
+.kaki-kontak .kaki-sos{justify-content:center;max-width:330px;margin-top:14px}
+body>footer .kaki-bawah{flex-direction:column;justify-content:center;padding-top:14px;gap:6px}
+body>footer .kaki-bawah .kaki-hak{padding:0}
+@media(min-width:700px){.kaki-kontak .kaki-sos{gap:10px;flex-wrap:wrap}.kaki-kontak .kaki-sos a{width:44px;height:44px}}
+@media(min-width:1100px){body>footer .kaki-bawah{padding-bottom:22px}}
+
+/* logo siluet mobil */
+.bar .logo::before{width:118px;height:28px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2048%27%20fill%3D%27%231466d8%27%3E%3Cpath%20d%3D%27M2%2040C30%2037%2047%2026%2066%2016C82%207%2097%204%20114%204C143%204%20166%2016%20184%2027C190%2030%20195%2035%20198%2041C190%2036%20185%2034%20177%2030C157%2019%20138%2010%20113%2010C96%2010%2084%2014%2070%2022C50%2033%2033%2040%202%2040Z%27/%3E%3Cpath%20d%3D%27M76%2021C88%2015%20100%2013.500%20114%2013.500C128%2013.500%20141%2017%20152%2023C136%2020%20124%2018.500%20110%2018.500C98%2018.500%2088%2019%2076%2021Z%27/%3E%3Cpath%20d%3D%27M22%2045C52%2034%2082%2028%20116%2028C144%2028%20170%2033%20190%2044C166%2037%20143%2034%20116%2034C82%2034%2054%2038%2022%2045Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.kaki-logo::before{width:200px;height:48px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2048%27%20fill%3D%27%235aa2ee%27%3E%3Cpath%20d%3D%27M2%2040C30%2037%2047%2026%2066%2016C82%207%2097%204%20114%204C143%204%20166%2016%20184%2027C190%2030%20195%2035%20198%2041C190%2036%20185%2034%20177%2030C157%2019%20138%2010%20113%2010C96%2010%2084%2014%2070%2022C50%2033%2033%2040%202%2040Z%27/%3E%3Cpath%20d%3D%27M76%2021C88%2015%20100%2013.500%20114%2013.500C128%2013.500%20141%2017%20152%2023C136%2020%20124%2018.500%20110%2018.500C98%2018.500%2088%2019%2076%2021Z%27/%3E%3Cpath%20d%3D%27M22%2045C52%2034%2082%2028%20116%2028C144%2028%20170%2033%20190%2044C166%2037%20143%2034%20116%2034C82%2034%2054%2038%2022%2045Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:700px){.bar .logo::before{width:94px;height:22px}}
+@media(max-width:699px){.kaki-logo::before{width:140px;height:34px}}
