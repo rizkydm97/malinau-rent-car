@@ -133,22 +133,34 @@ let terbuka='';
 adm.querySelector('aside').addEventListener('click',()=>{terbuka='';adm.querySelectorAll('.pk.buka').forEach(c=>c.classList.remove('buka'))});
 
 /* halaman Detail Pesanan */
+const IKON={dok:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',mobil:'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2',kal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',uang:'M3 6h18v12H3zM3 10h18',awas:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v6M12 16v1',orang:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0',cetak:'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z',mata:'M2 12q10-14 20 0q-10 14-20 0zM12 9a3 3 0 100 6 3 3 0 000-6z',simpan:'M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7'};
+const ikon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','am-ikon');s.setAttribute('aria-hidden','true');p.setAttribute('d',IKON[n]);s.append(p);return s};
 function detail(c){if(c.querySelector('.am-judul'))return;
   const p=P.find(x=>x.kode==c.querySelector('.pk-kepala small').textContent.split(' · ')[0]);if(!p)return;
-  const m=M.find(x=>x[0]==p.unit)||[],rp=x=>'Rp '+(+x||0).toLocaleString('id-ID'),kurang=(+p.total||0)-(+p.bayar||0);
-  const waktu=x=>new Date(x).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const judul=buat('div','am-judul');judul.append(buat('h2','','Detail Pesanan'),buat('p','','Informasi penyewaan, pembayaran, dan data penyewa.'));
-  const data=(cls,label,nilai)=>{const d=buat('div','am-data '+cls),t=buat('div');t.append(buat('small','',label),buat('b','',nilai));d.append(t);return d};
-  const kartu=buat('div','am-rincian'),mobil=buat('div','am-unit'),jadwal=buat('div'),uang=buat('div');
-  if(m[5]){const g=buat('img');g.src=m[5];g.alt=p.unit;mobil.append(g)}
-  const ket=data('','Kendaraan',p.unit+(p.plat?' · '+p.plat:'')+(p.jenis?' · '+p.jenis:''));ket.firstChild.append(buat('span','am-st',m[1]=='Motor'?'Roda dua':'Roda empat'));mobil.append(ket);
-  jadwal.append(data('kal','Mulai Sewa',waktu(p.mulai)),data('kal','Selesai Sewa',waktu(p.akhir)));
-  uang.append(data('uang','Total Sewa',rp(p.total)),data('uang '+(kurang>0?'kurang':'lunas'),'Status Pembayaran',kurang>0?'Kurang '+rp(kurang):'Lunas'));
-  kartu.append(mobil,jadwal,uang);
-  c.querySelector('.pk-kepala').before(judul);c.querySelector('.pk-info').after(kartu);
-  const d=c.querySelector('.pk-rinci');if(!d)return;
-  const kiri=buat('div'),kanan=buat('div'),dua=buat('div','am-dua');kiri.append(buat('h4','','Dokumen'));kanan.append(buat('h4','','Pembayaran & Data Penyewa'));
-  let ke=kiri;[...d.children].forEach(x=>{if(x.tagName=='SUMMARY')return;if(x.tagName=='LABEL')ke=kanan;ke.append(x)});dua.append(kiri,kanan);d.append(dua)}
+  const rp=x=>'Rp '+(+x||0).toLocaleString('id-ID'),kurang=(+p.total||0)-(+p.bayar||0),hari=Math.max(1,Math.ceil((new Date(p.akhir)-new Date(p.mulai))/864e5));
+  const judul=buat('div','am-judul'),kotak=buat('span','am-lambang'),teks=buat('div');kotak.append(ikon('dok'));teks.append(buat('h2','','Detail Pesanan'),buat('p','','Informasi penyewaan, pembayaran, dan data penyewa.'));judul.append(kotak,teks);
+  const panel=(j,n)=>{const d=buat('section','am-panel2'),h=buat('h4');h.append(ikon(n),j);d.append(h);return d};
+  const ringkas=panel('Detail Pesanan','dok'),baris=buat('div','am-ringkasan');ringkas.classList.add('am-atasan');
+  ringkas.append(buat('span','am-status '+p.status,NAMA[p.status]),baris);
+  const sel=(n,label,nilai,ket,cls)=>{const d=buat('div','am-sel '+(cls||'')),h=buat('small');h.append(ikon(n),label);d.append(h,buat('b','',nilai));if(ket)d.append(buat('span','',ket));baris.append(d)};
+  sel('orang','Penyewa',p.nama,p.kode+' · '+(p.hp||'-'),'penyewa');
+  sel('mobil','Kendaraan',p.unit,[p.jenis,p.plat].filter(Boolean).join(' · '));
+  sel('kal','Tanggal Sewa',tanggal(p.mulai)+' – '+tanggal(p.akhir),`${hari} hari · ${p.mulai.slice(11,16)} s.d. ${p.akhir.slice(11,16)}`);
+  sel('uang','Total Pembayaran',rp(p.total),'','biru');
+  sel('awas',kurang>0?'Kurang Bayar':'Pembayaran',kurang>0?rp(kurang):'Lunas','',kurang>0?'merah':'hijau');
+  const kiri=panel('Dokumen & Aksi','dok'),kanan=panel('Informasi Pembayaran','uang'),dua=buat('div','am-dua'),dok=buat('div','am-dok'),isian=buat('div','am-isian'),bar=buat('div','am-bar');
+  kiri.append(dok);kanan.append(isian);dua.append(kiri,kanan);
+  const d=c.querySelector('.pk-rinci');
+  [...c.children].filter(x=>!x.matches('.am-tutup,.pk-kepala,.pk-info,.pk-rinci,p,.titikMaps')).forEach(x=>bar.append(...(x.matches('button,a')?[x]:x.childNodes)));
+  if(d){d.querySelectorAll('button').forEach(t=>{const n=t.textContent;
+      if(/Simpan pembayaran/.test(n)){t.prepend(ikon('simpan'));t.classList.add('utama');bar.prepend(t)}
+      else if(/Batalkan/.test(n)){t.classList.add('bahaya');bar.append(t)}
+      else{t.prepend(ikon(/Struk/.test(n)?'cetak':/Lihat/.test(n)?'mata':'dok'));if(/Surat perjanjian/.test(n))t.classList.add('utama');dok.append(t)}});
+    d.querySelectorAll('label').forEach(l=>isian.append(l));
+    [...d.querySelectorAll('input[type=file]')].forEach(f=>{const g=buat('label','am-berkas','Ganti surat bertanda tangan:');const info=f.nextElementSibling;g.append(f);kiri.append(g);if(info&&info.tagName!='DIV')kiri.append(info)});
+    d.hidden=true}
+  if(!dok.children.length)dok.append(buat('p','','Belum ada dokumen. Setujui pesanan dulu.'));
+  c.querySelector('.am-tutup').after(judul,ringkas,dua,bar)}
 
 /* jadwal: cari dan pilih kendaraan */
 const tbl=document.getElementById('tbl'),saring=buat('div','am-saring'),cari=buat('input','in'),pilih=buat('select','in');
