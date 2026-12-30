@@ -51,10 +51,12 @@ function kecil(x,jadi){const im=new Image(),u=URL.createObjectURL(x);im.onload=(
 function sinkron(){const u=M.find(m=>m[0]==$("unit").value);if(u)V=u[1]=="Motor"?"Motor":"Mobil";$("bukaMobil").textContent=$("unit").value||"Pilih mobil atau motor… ▾";$("bukaMobil").classList.toggle("terisi",!!$("unit").value);$("gantiMobil").hidden=!$("unit").value;$("bukaMobil").parentElement.classList.toggle("sudah",!!$("unit").value)}
 function cekSedia(m){const a=$("mulai").value,b=$("akhir").value;if(!a||!b||b<=a)return kosongKah(m)?["Tersedia","Selesai"]:["Sedang disewa","Menunggu"];return sisaUnit(m[0],a,b)<1?["Tidak tersedia","Menunggu"]:["Tersedia","Selesai"]}
 function gbr(src,alt){const d=el("div","","thumb");if(src){const i=new Image();i.alt=alt;i.onerror=()=>d.textContent="Belum ada foto";i.src=src;d.append(i)}else d.textContent="Belum ada foto";return d}
-function ambil(m){$("unit").value=m[0];sinkron();tutup();location.hash="pesan";$("pesan").scrollIntoView()}
+function ambil(m){if(cekSedia(m)[0]=="Tidak tersedia")return;$("unit").value=m[0];sinkron();tutup();location.hash="pesan";$("pesan").scrollIntoView()}
 function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span",t,"lbl "+w),el("b",rp(m[3])+"/hari"));return a}
-function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled)b.style.opacity=.4;return b}
-function daftar(balik){let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.dataset.n=m[0];if(m[0]==$("unit").value){c.classList.add("dipilih");a.firstChild.textContent="✓ Dipilih"}c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul,"jdlk");h.style.margin="18px 0 10px";g.dataset.j=judul;isi.push(h,g)});isi.splice(1,0,saringan(isi));buka(...isi,tbl(["Tutup",tutup,"in"]))}
+function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled){b.textContent="Sudah disewa";b.style.opacity=.55;b.style.cursor="not-allowed"}return b}
+/* urutan pilihan: tersedia di atas, yang sedang atau sudah disewa di bawah */
+const peringkat=m=>["Tersedia","Sedang disewa","Tidak tersedia"].indexOf(cekSedia(m)[0]);
+function daftar(balik){let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;l.sort((x,y)=>peringkat(x)-peringkat(y));const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.dataset.n=m[0];if(m[0]==$("unit").value){c.classList.add("dipilih");a.firstChild.textContent="✓ Dipilih"}c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul,"jdlk");h.style.margin="18px 0 10px";g.dataset.j=judul;isi.push(h,g)});isi.splice(1,0,saringan(isi));buka(...isi,tbl(["Tutup",tutup,"in"]))}
 /* pencarian dan filter Mobil/Motor; pilihan tetap diingat saat kembali dari Detail */
 let cariK="",jenisK="Semua";
 function saringan(isi){const bar=el("div");bar.id="saringK";
@@ -1383,7 +1385,9 @@ d.append(el("h3",judul),nav,grid,baris,ket,aksi);d.onclose=()=>d.remove();docume
 function kosongkanForm(){window.resetLokasi?.();document.querySelectorAll("#f [name=jenis]").forEach(r=>{r.checked=false;delete r.dataset.tadi});["unit","mulai","akhir","jemput"].forEach(i=>$(i).value="");sinkron();atur();$("err").textContent="";$("lokasiInfo").textContent="";
 document.querySelectorAll("[data-l]").forEach(x=>x.className="");$("unit").dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()}
 /* kendaraan yang bentrok dengan tanggal pilihan langsung ditandai */
-function tandaBentrok(){const u=$("unit").value,a=$("mulai").value,b=$("akhir").value;$("bukaMobil").parentElement.classList.toggle("bentrok",!!(u&&a&&b>a&&sisaUnit(u,a,b)<1))}
+function tandaBentrok(){const u=$("unit").value,a=$("mulai").value,b=$("akhir").value,kotak=$("bukaMobil").parentElement;let n=kotak.querySelector(":scope>.dibatalkan");
+if(u&&a&&b>a&&sisaUnit(u,a,b)<1){$("unit").value="";sinkron();if(!n){n=el("small","","dibatalkan");n.setAttribute("role","alert");kotak.append(n)}n.textContent=u+" sudah disewa pada jadwal itu. Pilih kendaraan lain.";$("unit").dispatchEvent(new Event("change",{bubbles:true}))}
+else if(n&&($("unit").value||!a||!b))n.remove()}
 const daftarTombol=[];
 function segarTanggal(){daftarTombol.forEach(([i,b])=>{const t=i.value?"✓ "+new Date(i.value).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Pilih tanggal dan jam";
 if(b.textContent!==t)b.textContent=t;b.classList.toggle("terisi",!!i.value)})}

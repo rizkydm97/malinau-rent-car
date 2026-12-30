@@ -510,7 +510,7 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 .carabayar{white-space:pre-line}
 #isian>.f.sudah.bentrok:has(#bukaMobil){border-color:#c0392b;background:#c0392b12}
 .f.sudah.bentrok #bukaMobil::before{content:""}
-.f.sudah.bentrok::after{content:"Sudah dipesan di tanggal ini. Ganti kendaraan atau tanggal.";color:#c0392b}
+
 /* ikon pengganti emoji */
 .titikMaps::before,.tombol-tgl::before,.pinTitik::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:8px;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat}
 .titikMaps,.pinTitik{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a8 8 0 00-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z'/%3E%3C/svg%3E")}
@@ -1128,3 +1128,7 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #lapis .wakirim.kunci{opacity:1!important;background:#dbe5e0!important;color:#3f5a4c!important}
 /* label di atas tombol hijau pada daftar kendaraan */
 #daftar i{opacity:.85}
+/* pilihan yang dibatalkan otomatis karena sudah disewa */
+.f>.dibatalkan{display:block;margin-top:6px;color:#d93025;font-weight:700}
+@media(prefers-color-scheme:dark){.f>.dibatalkan{color:#ff8a80}}
+.f.kurang-isi>.dibatalkan{display:none}
