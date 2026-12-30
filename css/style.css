@@ -774,7 +774,7 @@ html.siap::before{z-index:10000;pointer-events:none;animation:logo3d .9s cubic-b
 #burger[aria-expanded=true]::after{content:"✕";font-size:1.3rem}
 
 /* halaman masuk admin */
-#masukAdm{position:fixed;inset:0;z-index:998;overflow:auto;display:flex;background:#cfe8ff url(/assets/latar-login.webp) center/cover no-repeat;font-family:"Plus Jakarta Sans",sans-serif;color:#0b1f4d;color-scheme:light}
+#masukAdm{position:fixed;inset:0;z-index:998;overflow:auto;display:flex;background:#cfe8ff url(/assets/latar-login2.webp) center/cover no-repeat;font-family:"Plus Jakarta Sans",sans-serif;color:#0b1f4d;color-scheme:light}
 #masukAdm form{background:none;border:0;border-radius:0;box-shadow:none;margin:auto;width:min(440px,100% - 32px);padding:20px 0;display:grid;gap:12px;justify-items:center}
 #masukAdm .am-kepala{display:grid;justify-items:center;gap:10px}
 #masukAdm .am-kepala img{width:min(300px,72vw);height:auto}
@@ -795,4 +795,39 @@ html.siap::before{z-index:10000;pointer-events:none;animation:logo3d .9s cubic-b
 #masukAdm small{color:#b3261e;text-align:center}
 #masukAdm small:empty{display:none}
 #masukAdm .am-kaki{font-size:.8rem;text-align:center;color:#fff;background:#08276b;border-radius:99px;padding:6px 16px}
-@media(max-aspect-ratio:1/1){#masukAdm{background:linear-gradient(#d9edff 55%,rgba(217,237,255,0) 75%),url(/assets/latar-login.webp) 8% bottom/auto 45% no-repeat,#d9edff}}
+@media(max-aspect-ratio:1/1){#masukAdm{background:linear-gradient(#d9edff 55%,rgba(217,237,255,0) 75%),url(/assets/latar-login2.webp) 8% bottom/auto 45% no-repeat,#d9edff}}
+
+#masukAdm .am-logo{display:flex;flex-direction:column;align-items:center;font:800 2rem/1.15 "Plus Jakarta Sans",sans-serif;color:#0a3f9e}
+#masukAdm .am-logo::before{content:"";width:210px;height:50px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2048%27%20fill%3D%27%231466d8%27%3E%3Cpath%20d%3D%27M2%2040C30%2037%2047%2026%2066%2016C82%207%2097%204%20114%204C143%204%20166%2016%20184%2027C190%2030%20195%2035%20198%2041C190%2036%20185%2034%20177%2030C157%2019%20138%2010%20113%2010C96%2010%2084%2014%2070%2022C50%2033%2033%2040%202%2040Z%27/%3E%3Cpath%20d%3D%27M76%2021C88%2015%20100%2013.500%20114%2013.500C128%2013.500%20141%2017%20152%2023C136%2020%20124%2018.500%20110%2018.500C98%2018.500%2088%2019%2076%2021Z%27/%3E%3Cpath%20d%3D%27M22%2045C52%2034%2082%2028%20116%2028C144%2028%20170%2033%20190%2044C166%2037%20143%2034%20116%2034C82%2034%2054%2038%2022%2045Z%27/%3E%3C/svg%3E") center/contain no-repeat}
+#masukAdm .am-logo small{font-size:.7em;color:#0d2250}
+/* tampilan admin */
+body.diadmin{background:#eaf3ff}
+body.diadmin #admin{color:#0b1f4d;color-scheme:light;--card:#fff;--tx:#0b1f4d;--mu:#4a5b80;--ln:#dbe6f7;--blue:#0866df}
+body.diadmin #admin .c{background:#fff;border:1px solid #dbe6f7;border-radius:16px;box-shadow:0 8px 24px rgba(11,63,148,.08)}
+body.diadmin #admin .c .c{box-shadow:none;background:#f8fbff;border-radius:12px}
+body.diadmin #admin :is(input:not([type=checkbox],[type=radio]),select,textarea){background:#fff;color:#0b1f4d;border:1px solid #b9c8e4;border-radius:10px;padding:10px 12px;min-height:44px;font:inherit;box-sizing:border-box;max-width:100%}
+body.diadmin #admin :is(input,select,textarea):focus{outline:3px solid rgba(8,102,223,.25);border-color:#0866df}
+body.diadmin #admin input[type=file]::file-selector-button{background:#e7f0ff;color:#0b3f94;border:0;border-radius:8px;padding:6px 14px;margin-right:10px;font:600 .85rem inherit;cursor:pointer}
+body.diadmin #admin :is(.isiadm button,.isiadm a.btn){border-radius:10px}
+body.diadmin #admin summary{color:#0b3f94;font-weight:700}
+body.diadmin #admin h3{border-left:5px solid #0866df;padding-left:12px}
+body.diadmin #admin table th{background:#e7f0ff;color:#0b1f4d}
+body.diadmin #admin [data-p=dash] #ring .c{border-radius:16px;background:linear-gradient(150deg,#fff 60%,#e3efff)}
+@media(min-width:801px){
+body.diadmin .bar{display:none}
+body.diadmin #admin:not([hidden]){display:grid;grid-template-columns:250px minmax(0,1fr);gap:0;max-width:none;width:100%;margin:0;padding:0;min-height:100vh;align-items:stretch}
+body.diadmin #admin.adm aside{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:16px 12px;margin:0;border:0;border-radius:0;background:linear-gradient(#08276b,#041843);box-sizing:border-box}
+body.diadmin #admin.adm aside::before{content:"Malinau Prestige\A— Rent Car —";white-space:pre;flex:none;text-align:center;color:#fff;font:800 1.15rem/1.3 "Plus Jakarta Sans",sans-serif;padding-top:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2048%27%20fill%3D%27%23ffffff%27%3E%3Cpath%20d%3D%27M2%2040C30%2037%2047%2026%2066%2016C82%207%2097%204%20114%204C143%204%20166%2016%20184%2027C190%2030%20195%2035%20198%2041C190%2036%20185%2034%20177%2030C157%2019%20138%2010%20113%2010C96%2010%2084%2014%2070%2022C50%2033%2033%2040%202%2040Z%27/%3E%3Cpath%20d%3D%27M76%2021C88%2015%20100%2013.500%20114%2013.500C128%2013.500%20141%2017%20152%2023C136%2020%20124%2018.500%20110%2018.500C98%2018.500%2088%2019%2076%2021Z%27/%3E%3Cpath%20d%3D%27M22%2045C52%2034%2082%2028%20116%2028C144%2028%20170%2033%20190%2044C166%2037%20143%2034%20116%2034C82%2034%2054%2038%2022%2045Z%27/%3E%3C/svg%3E") top center/150px 36px no-repeat}
+body.diadmin #admin.adm aside .logo{color:#fff;border:1px solid #2450a8;border-radius:12px;padding:14px;margin:8px 0}
+body.diadmin #admin.adm aside :is(button,a){color:#fff;background:transparent;border:0;border-radius:10px;text-align:left}
+body.diadmin #admin.adm aside button.on{background:#0866df;color:#fff}
+body.diadmin #admin.adm aside button:hover:not(.on),body.diadmin #admin.adm aside a:hover{background:#123a85}
+body.diadmin #admin.adm aside .grup{color:#9db8ec}
+body.diadmin #admin .isiadm{display:flex;flex-direction:column;gap:16px;min-width:0;padding:28px 28px 0;background:url(/assets/latar-admin.webp?v=2) top right/min(100%,900px) auto no-repeat}
+body.diadmin #admin [data-p] h2+.petunjuk{margin-bottom:24px}
+body.diadmin #admin .isiadm::after{content:"© 2026 Malinau Prestige Rent Car  •  Admin Panel";margin:auto -28px 0;padding:18px 28px;background:#08276b;color:#fff;font-size:.85rem}
+}
+
+body.diadmin #admin [data-p=dash] #ring .c{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center}body.diadmin #admin #ring .c>*{grid-column:2}body.diadmin #admin #ring .c::before{grid-area:1/1/span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 1.4rem system-ui}body.diadmin #admin #ring .c:nth-child(1)::before{content:"≡";background:#0866df}body.diadmin #admin #ring .c:nth-child(2)::before{content:"✓";background:#12924a}body.diadmin #admin #ring .c:nth-child(3)::before{content:"◷";background:#f59312}body.diadmin #admin #ring .c:nth-child(4)::before{content:"Rp";background:#5b2be0}
+@media(min-width:801px){body.diadmin #admin.adm aside{height:100vh!important;max-height:none!important}}body.diadmin #admin #ring .c *{border:0!important;padding-left:0!important}
+body.diadmin #admin.adm aside button.am-keluar{margin-top:8px;border:1px solid #ff9a92;color:#b3261e;text-align:center;font-weight:700}@media(min-width:801px){body.diadmin #admin.adm aside button.am-keluar{margin-top:auto;flex:none;color:#ffb4ae}}

@@ -26,12 +26,12 @@ const gagal=e=>{console.error(e);pesan('Gagal tersambung ke database. Perubahan 
 
 function login(){return new Promise(ok=>{
   const d=document.createElement('div');d.id='masukAdm';
-  d.innerHTML='<form><div class="am-kepala"><img src="/assets/logo-login.png" alt="Malinau Prestige Rent Car"><span class="am-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12h6v4H9zM10 12v-2a2 2 0 014 0v2"/></svg>Panel Admin</span></div><div class="kartu"><h1>Masuk Admin</h1><p>Silakan login untuk mengakses panel administrasi</p><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" placeholder="Email" aria-label="Email" autocomplete="username" required></label><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"/></svg><input type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" required><button type="button" class="mata" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label><button class="masuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></svg>Masuk</button><small role="alert"></small></div><div class=am-kaki>© '+new Date().getFullYear()+' Malinau Prestige Rent Car • Admin Panel</div></form>';
+  d.innerHTML='<form><div class="am-kepala"><div class="am-logo">Malinau Prestige<small>— Rent Car —</small></div><span class="am-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12h6v4H9zM10 12v-2a2 2 0 014 0v2"/></svg>Panel Admin</span></div><div class="kartu"><h1>Masuk Admin</h1><p>Silakan login untuk mengakses panel administrasi</p><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" placeholder="Email" aria-label="Email" autocomplete="username" required></label><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"/></svg><input type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" required><button type="button" class="mata" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label><button class="masuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></svg>Masuk</button><small role="alert"></small></div><div class=am-kaki>© '+new Date().getFullYear()+' Malinau Prestige Rent Car • Admin Panel</div></form>';
   document.body.append(d);const f=d.firstChild,[a,b]=f.querySelectorAll('input'),mata=f.querySelector('.mata'),tombol=f.querySelector('.masuk'),info=f.querySelector('small');
   mata.onclick=()=>{const lihat=b.type=='password';b.type=lihat?'text':'password';mata.setAttribute('aria-pressed',lihat)};
   f.onsubmit=async e=>{e.preventDefault();tombol.disabled=true;info.textContent='';
     try{
-      if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/rental_is_admin',{})){d.remove();ok();return}
+      if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/rental_is_admin',{})){document.documentElement.classList.add('adm-muat');d.remove();ok();return}
       S=null;sessionStorage.removeItem('sesi');info.textContent='Email/sandi salah atau bukan admin.';
     }catch(x){console.error(x);info.textContent='Gagal tersambung. Coba lagi.'}
     tombol.disabled=false};
@@ -89,6 +89,13 @@ Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);de
 for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
   const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
+/* tombol keluar admin */
+const menu=ADM&&document.querySelector('#admin aside');
+if(menu){const k=document.createElement('button');k.type='button';k.className='am-keluar';k.textContent='Keluar';
+  k.onclick=async()=>{k.disabled=true;
+    try{await fetch(C.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+S.access_token}})}catch(e){console.error(e)}
+    S=null;sessionStorage.removeItem('sesi');location.replace('/admin')};
+  menu.append(k)}
 /* halaman admin sudah siap: hilangkan layar memuat */
 document.documentElement.classList.remove('adm-muat');
 

@@ -15,7 +15,7 @@
 
 
 <style>.adm-muat :is(.bar,header,main,footer,#wa){display:none!important}.adm-muat body::before{content:"Memuat admin…";position:fixed;inset:0;display:grid;place-items:center;font:600 1rem system-ui,sans-serif;color:#6b7a90}</style>
-<script>if(location.pathname.startsWith('/admin')){document.documentElement.classList.add('adm-muat');setTimeout(()=>document.documentElement.classList.remove('adm-muat'),15000)}
+<script>if(location.pathname.startsWith('/admin')){document.documentElement.classList.add('adm-muat')}
 if(!location.pathname.startsWith('/admin')){document.documentElement.classList.add('muat');try{const g=localStorage.getItem('logo');if(g){document.documentElement.style.setProperty('--logo-muat','url("'+g+'")');document.documentElement.classList.add('muat-logo')}}catch(e){}setTimeout(()=>document.documentElement.classList.remove('muat'),15000);if(!location.hash){history.scrollRestoration='manual'}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&display=swap">
 </head><body>
