@@ -1055,3 +1055,6 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #lapis .kertas:has(.am-bayar)>.xbar{position:absolute;top:16px;right:16px;z-index:2;margin:0;padding:0;border:0;background:none}#lapis .kertas:has(.am-bayar) .xbar .xtutup{position:static}
 #lapis .am-bayar .bk h2{font:800 1.35rem "Plus Jakarta Sans",sans-serif}
 #lapis .am-bayar .am-rp{position:relative}#lapis .am-bayar .am-rp .in{padding-right:60px}.am-bayar .am-rp::after{content:"Rp";position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:8px;background:#e5efff;color:#0b3f94;font-weight:700}
+
+.surat h4.jr{margin:20px 0 8px;padding-left:10px;border-left:4px solid #0b72c9;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:#0d1b30}
+.surat .riw{width:100%;border-collapse:collapse;font-size:.82em}.surat .riw th,.surat .riw td{padding:7px 8px;vertical-align:top;border-color:#d5dce8}.surat .riw th{background:#0d1b30;color:#fff;white-space:nowrap}.surat .riw td:first-child,.surat .riw th:first-child{width:28px;text-align:center}.surat .riw .tot td:first-child{text-align:right}.surat .riw tr{break-inside:avoid}

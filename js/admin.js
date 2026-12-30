@@ -199,8 +199,8 @@ hias()})();
 const buat=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const kotak=buat('div','am-ingat');kotak.setAttribute('role','status');adm.querySelector('.isiadm>.am-atas').after(kotak);
 const sudah=k=>{try{return localStorage.getItem('diingatkan:'+k)}catch(e){return null}},diberi=new Set();
-window.amWA=p=>{const lewat=new Date(p.akhir)<Date.now(),jam=new Date(p.akhir).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),a=buat('a');a.target='_blank';a.rel='noopener';
-  a.href=`https://wa.me/${String(p.hp||'').replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Halo ${p.nama}, kami dari Malinau Prestige Rent Car. Sewa ${p.unit} (kode ${p.kode}) ${lewat?'sudah melewati batas waktu pada':'akan berakhir pada'} ${jam}. Mohon segera dikembalikan, atau kabari kami jika ingin memperpanjang. Terima kasih.`)}`;return a};
+window.amWA=p=>{const a=buat('a');a.target='_blank';a.rel='noopener';
+  a.href=`https://wa.me/${String(p.hp||'').replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(pesanPelanggan(p))}`;return a};
 function cek(){const kini=Date.now(),l=P.filter(p=>p.status=='Jalan'&&new Date(p.akhir)-kini<=36e5).sort((a,b)=>a.akhir.localeCompare(b.akhir));
   kotak.hidden=!l.length;
   kotak.replaceChildren(buat('h3','',`Perlu di-WA: ${l.length} penyewa`),...l.map(p=>{
@@ -209,7 +209,7 @@ function cek(){const kini=Date.now(),l=P.filter(p=>p.status=='Jalan'&&new Date(p
     const r=buat('div',lewat?'lewat':''),ket=buat('span'),tanda=p.kode+':'+p.akhir;
     ket.append(buat('b','',`${p.nama} · ${p.unit}${p.plat?' · '+p.plat:''}`),buat('small','',`Harus kembali ${jam} (${lewat?'terlambat '+waktu:waktu+' lagi'})${sudah(tanda)?' · ✓ WhatsApp sudah dibuka':''}`));
     const a=buat('a','',sudah(tanda)?'WA lagi':'WhatsApp pelanggan');a.target='_blank';a.rel='noopener';
-    a.href=`https://wa.me/${String(p.hp||'').replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Halo ${p.nama}, kami dari Malinau Prestige Rent Car. Sewa ${p.unit} (kode ${p.kode}) ${lewat?'sudah melewati batas waktu pada':'akan berakhir pada'} ${jam}. Mohon segera dikembalikan, atau kabari kami jika ingin memperpanjang. Terima kasih.`)}`;
+    a.href=window.amWA(p).href;
     a.onclick=()=>{try{localStorage.setItem('diingatkan:'+tanda,'1')}catch(e){}setTimeout(cek,300)};
     r.append(ket);if(p.hp)r.append(a);
     if(!diberi.has(tanda)&&!sudah(tanda)){diberi.add(tanda);try{if(window.Notification&&Notification.permission=='granted')new Notification('Waktunya WA penyewa',{body:`${p.nama}, ${p.unit}, kembali ${jam}`})}catch(e){}}
