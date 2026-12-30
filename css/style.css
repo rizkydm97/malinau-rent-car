@@ -1056,8 +1056,14 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #lapis .am-bayar .bk h2{font:800 1.35rem "Plus Jakarta Sans",sans-serif}
 #lapis .am-bayar .am-rp{position:relative}#lapis .am-bayar .am-rp .in{padding-right:60px}.am-bayar .am-rp::after{content:"Rp";position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:8px;background:#e5efff;color:#0b3f94;font-weight:700}
 
-.surat h4.jr{margin:20px 0 8px;padding-left:10px;border-left:4px solid #0b72c9;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:#0d1b30}
-.surat .riw{width:100%;border-collapse:collapse;font-size:.82em}.surat .riw th,.surat .riw td{padding:7px 8px;vertical-align:top;border-color:#d5dce8}.surat .riw th{background:#0d1b30;color:#fff;white-space:nowrap}.surat .riw td:first-child,.surat .riw th:first-child{width:28px;text-align:center}.surat .riw .tot td:first-child{text-align:right}.surat .riw tr{break-inside:avoid}
+/* tabel kwitansi: garis tipis mendatar, tanpa border-collapse supaya rapi di PDF */
+.surat h4.jr{margin:22px 0 8px;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:#0d1b30}
+.surat .rin{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #cfd8e6}
+.surat .rin th,.surat .rin td{border:0;border-bottom:1px solid #dde4ee;padding:8px 10px;vertical-align:middle}.surat .rin tr:last-child td{border-bottom:0}
+.surat .rin th{background:#0d1b30;color:#fff;font-weight:700}.surat .rin th:last-child,.surat .rin td:last-child{text-align:right;white-space:nowrap}
+.surat .riw{font-size:.82em}.surat .riw th{white-space:nowrap}.surat .riw th:first-child,.surat .riw td:first-child:not([colspan]){width:26px;text-align:center}.surat .riw small{color:#5a6785}
+.surat .riw td[colspan]{text-align:right;font-weight:700}.surat .riw .tot td{background:#eef4fb;border-top:2px solid #0d1b30}.surat .riw .sisa td{font-weight:700}.surat .riw tr{break-inside:avoid}
+.surat .cap.utang{border-color:#c0261d;color:#c0261d}
 
 #lapis .salah,#lapis .am-bayar .in.salah{border:2px solid #d00d1f;background:#fff1f1}.am-bayar .ket.lebih,.am-bayar .ket.kurang{padding:8px 12px;border-radius:8px}.am-bayar .ket.lebih{background:#fde8e8;color:#b3261e}.am-bayar .ket.kurang{background:#fff0d9;color:#8a5200}.am-bayar .ket.pas{color:#117a3d}
 .am-bayar .bd .sisa.hutang{background:#fde8e8;color:#b3261e}.am-bayar .bd .sisa.hutang .gb{background:#d00d1f;color:#fff}
