@@ -128,7 +128,7 @@ let terbuka='';
     const tombol=(x,ke,mati)=>{const b=buat('button','',x);b.type='button';b.disabled=mati;b.onclick=()=>{hal=ke;susun()};return b};
     nav.hidden=n<2;nav.replaceChildren(tombol('‹ Sebelumnya',hal-1,hal<2),buat('span','',`Halaman ${hal} dari ${n} (${l.length} pesanan)`),tombol('Berikutnya ›',hal+1,hal>=n));
     amati()}
-  adm.addEventListener('am-cek',susun);susun()});
+  adm.addEventListener('am-cek',susun);if(id=='pesanan')adm.addEventListener('am-buka',e=>{terbuka=id+e.detail;susun();w.querySelector('.pk.buka')?.classList.remove('lain')});susun()});
 
 adm.querySelector('aside').addEventListener('click',()=>{terbuka='';adm.querySelectorAll('.pk.buka').forEach(c=>c.classList.remove('buka'))});
 

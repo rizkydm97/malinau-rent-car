@@ -175,8 +175,9 @@ const salin=tbl(["1. Salin kode",()=>{buka_wa();const gagal=()=>salin.textConten
 const petunjuk=el("p","Jangan lupa: salin atau unduh kode booking dulu, baru tombol WhatsApp bisa diketuk.","ingat");petunjuk.setAttribute("role","status");
 wa=el("a","2. Kirim pesanan via WhatsApp","btn wakirim kunci");wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-disabled","true");
 const kartu=el("img","","kartukode");kartu.alt="Kartu kode booking "+p.kode;kartuBooking(p).then(c=>kartu.src=c.toDataURL("image/jpeg",.92)).catch(()=>kartu.remove());
-const kodenya=el("h1",p.kode,"kodebesar");
-buka(el("h2","Pesanan Diterima"),el("p","Simpan kode booking Anda:"),kodenya,kartu,petunjuk,salin,tombolUnduh(p,"foto",buka_wa),tombolUnduh(p,"pdf",buka_wa),wa,el("p",`${p.unit} · ${tgl(p.mulai)} s.d. ${tgl(p.akhir)} · perkiraan ${rp(p.total)}`),el("p",`Uang muka: ${rp(p.dp||Math.min(p.total,dpUntuk(p.unit)))}`,"ingat"),el("p",CFG.bayar?"Cara bayar: "+CFG.bayar:"Cara bayar dikonfirmasi admin lewat WhatsApp.","carabayar"),el("p","Setelah transfer, ketuk Unggah bukti transfer."),tbl(["Unggah bukti transfer",()=>{tutup();location.hash="cek";setTimeout(()=>{$("kode").value=p.kode;$("cari").click()},60)},"in"]),tbl(["Tutup",tutup,"in"]))}
+const kepala=el("div","","tk-kepala"),judul=el("div");judul.append(el("h2","Pesanan Diterima"),el("p","Simpan kode booking Anda dengan baik"));kepala.append(judul);
+const kodenya=el("div","","tk-kode"),baris=el("div","","tk-label"),kopi=tbl(["",()=>salin.click(),"tk-kopi"]);kopi.setAttribute("aria-label","Salin kode");baris.append(el("span","Kode Booking Anda:"),kopi);kodenya.append(baris,el("h1",p.kode,"kodebesar"));
+buka(kepala,kodenya,kartu,petunjuk,salin,tombolUnduh(p,"foto",buka_wa),tombolUnduh(p,"pdf",buka_wa),el("p","Terima kasih telah memilih Malinau Prestige Rent Car","tk-makasih"),wa,el("p",`${p.unit} · ${tgl(p.mulai)} s.d. ${tgl(p.akhir)} · perkiraan ${rp(p.total)}`),el("p",`Uang muka: ${rp(p.dp||Math.min(p.total,dpUntuk(p.unit)))}`,"ingat"),el("p",CFG.bayar?"Cara bayar: "+CFG.bayar:"Cara bayar dikonfirmasi admin lewat WhatsApp.","carabayar"),el("p","Setelah transfer, ketuk Unggah bukti transfer."),tbl(["Unggah bukti transfer",()=>{tutup();location.hash="cek";setTimeout(()=>{$("kode").value=p.kode;$("cari").click()},60)},"in"]),tbl(["Tutup",tutup,"in"]));$("lapis").firstChild.classList.add("tk")}
 const ubahP=()=>{simpan("pesanan",P);admin()};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const titik="................................";
@@ -806,6 +807,9 @@ Tanya admin|Ask admin
 Batalkan pesanan|Cancel booking
 Yakin batalkan?|Confirm cancel?
 Pesanan Diterima|Booking Received
+Simpan kode booking Anda dengan baik|Keep your booking code safe
+Kode Booking Anda:|Your Booking Code:
+Terima kasih telah memilih Malinau Prestige Rent Car|Thank you for choosing Malinau Prestige Rent Car
 Pesanan diterima|Booking received
 Simpan kode booking Anda:|Save your booking code:
 Simpan kode booking ini:|Save this booking code:
@@ -1388,14 +1392,25 @@ segarTanggal();
 
 /* kartu kode booking memakai template, logo diambil dari pengaturan admin */
 const muatGambar=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-async function kartuBooking(p){
+/* buang tepi kosong/putih di sekitar logo supaya tidak tampak kekecilan */
+async function potongLogo(src){
+const i=await muatGambar(src),k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k)||300;c.height=Math.round(i.height*k)||150;
+const x=c.getContext("2d");x.drawImage(i,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data,putih=d[3]>250&&d[0]>244&&d[1]>244&&d[2]>244;
+let a=c.width,b=c.height,r=-1,t=-1;for(let y=0;y<c.height;y++)for(let z=0;z<c.width;z++){const n=(y*c.width+z)*4;if(d[n+3]<25||(putih&&d[n]>244&&d[n+1]>244&&d[n+2]>244))continue;a=Math.min(a,z);b=Math.min(b,y);r=Math.max(r,z);t=Math.max(t,y)}
+if(r<0)return c;const o=document.createElement("canvas");o.width=r-a+1;o.height=t-b+1;const g=o.getContext("2d");g.drawImage(c,a,b,o.width,o.height,0,0,o.width,o.height);
+if(putih){const m=g.getImageData(0,0,o.width,o.height),q=m.data;for(let n=0;n<q.length;n+=4)if(q[n]>244&&q[n+1]>244&&q[n+2]>244)q[n+3]=0;g.putImageData(m,0,0)}
+return o}
+const skalaLogo=k=>(+localStorage.getItem(k)||100)/100;
+async function kartuBooking(p,skala){
 const latar=await muatGambar("/assets/kartu-booking.jpg");
-const logo=await muatGambar(localStorage.getItem("logo")||localStorage.getItem("ikon")||"/assets/ikon.png").catch(()=>null);
+const unggahan=localStorage.getItem("logo");
+const logo=await potongLogo(unggahan||localStorage.getItem("ikon")||"/assets/ikon.png").catch(()=>null);
+await document.fonts?.load('800 80px "Plus Jakarta Sans"').catch(()=>{});
 const c=Object.assign(document.createElement("canvas"),{width:1456,height:819}),x=c.getContext("2d");
 x.drawImage(latar,0,0,1456,819);x.textAlign="center";x.textBaseline="middle";
-if(logo){const k=Math.min(360/logo.width,130/logo.height),w=logo.width*k,h=logo.height*k;x.drawImage(logo,728-w/2,24+(130-h)/2,w,h)}
+if(logo){const f=skala||skalaLogo("tiketLogo"),k=Math.min((unggahan?420:360)*f/logo.width,(unggahan?142:118)*f/logo.height),w=logo.width*k,h=logo.height*k;x.drawImage(logo,728-w/2,unggahan?Math.max(16,Math.min(204-h,112-h/2)):Math.max(8,158-h),w,h)}
 const tulis=(t,cx,cy,u,maks,warna)=>{x.fillStyle=warna;x.font=`800 ${u}px "Plus Jakarta Sans",Arial,sans-serif`;x.fillText(t,cx,cy,maks)};
-tulis("Malinau Prestige Rent Car",728,logo?182:110,logo?34:56,700,"#0b2a63");
+if(!unggahan)tulis("Malinau Prestige Rent Car",728,logo?184:110,logo?34:56,700,"#0b2a63");
 tulis(p.kode,728,387,92,1180,"#fff");
 tulis(p.unit,826,549,58,590,"#0b2a63");
 tulis(tgl(p.mulai)+" s.d. "+tgl(p.akhir),802,666,46,920,"#0b2a63");
@@ -1552,7 +1567,8 @@ const h=adm.querySelector(`[data-p="${t}"] h2`);if(h)h.prepend(ikon(t))});
 const situs=adm.querySelector("aside a");situs.replaceChildren(ikon("situs"),el("span","Lihat situs"));
 const spanduk=el("div","","baru");spanduk.setAttribute("role","alert");spanduk.hidden=true;
 const teks=el("div");spanduk.append(ikon("lonceng"),teks,tbl(["Lihat pesanan",()=>{$("fs").value="Semua";$("q").value="";adm.querySelector("[data-t=order]").click();
-const m=P.find(p=>p.status=="Menunggu"),j=m&&(M.find(x=>x[0]==m.unit)||[])[1]=="Motor"?"Motor":"Mobil";document.querySelector(`#tabK [data-v="${j}"]`)?.click();scrollTo(0,0)}]));
+const m=P.find(p=>p.status=="Menunggu"),j=m&&(M.find(x=>x[0]==m.unit)||[])[1]=="Motor"?"Motor":"Mobil";document.querySelector(`#tabK [data-v="${j}"]`)?.click();
+const n=[...P].reverse().find(p=>p.status=="Menunggu");if(n){const t=[...document.querySelectorAll("#tabK [data-v]")],k=(M.find(x=>x[0]==n.unit)||[])[1]=="Motor"?"Motor":"Mobil";t.find(b=>b.dataset.v==k)?.click();setTimeout(()=>adm.dispatchEvent(new CustomEvent("am-buka",{detail:n.kode})),80)}scrollTo(0,0)}]));
 adm.querySelector(".isiadm").prepend(spanduk);
 let dikenal=null,audio;
 const bunyi=()=>{try{audio=audio||new AudioContext();audio.resume();[0,.22].forEach((t,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=i?1175:880;g.gain.setValueAtTime(.2,audio.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+t+.3);o.connect(g).connect(audio.destination);o.start(audio.currentTime+t);o.stop(audio.currentTime+t+.3)})}catch(e){}};
@@ -1585,7 +1601,7 @@ kartuAntar();const g=document.querySelector("#antar .g");new MutationObserver(ka
 g.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.target.click()}})})();
 
 /* logo menu atas dari pengaturan admin */
-function pasangLogo(){const l=document.querySelector(".bar .logo"),v=localStorage.getItem("logo");if(!l)return;l.classList.toggle("gambar",!!v);l.style.backgroundImage=v?`url("${v}")`:""}
+function pasangLogo(){const l=document.querySelector(".bar .logo"),v=localStorage.getItem("logo");if(!l)return;l.classList.toggle("gambar",!!v);l.style.backgroundImage=v?`url("${v}")`:"";l.style.setProperty("--s",skalaLogo("barLogo"));if(v)potongLogo(v).then(c=>l.style.backgroundImage=`url("${c.toDataURL()}")`).catch(()=>{})}
 pasangLogo();
 
 /* admin lebih mudah: kelompok menu, panduan, kartu angka bisa diketuk */
@@ -1719,3 +1735,17 @@ for(const [k,n] of [...Object.entries(SOS).map(([k,v])=>[k,v[0]]),["email","Emai
 const b=document.createElement("button"),info=document.createElement("p");b.type="button";b.className="btn";b.textContent="Simpan";info.setAttribute("role","status");
 b.onclick=()=>{const s={};for(const k in isian)s[k]=isian[k].value.trim();localStorage.setItem("sosmed",JSON.stringify(s));isi();info.textContent="Tersimpan."};
 c.append(b,info);set.append(kotak)})();
+
+/* admin: ukuran logo dengan pratinjau */
+(()=>{const set=document.querySelector("#admin [data-p=set]");if(!set)return;
+const d=el("details","","lipat"),isi=el("div","","c atur-logo"),img=el("img","","kartukode");img.alt="Pratinjau kartu booking";
+const contoh={kode:"MP-CONTOH123456",unit:(M.find(m=>m[1]!="Motor")||["Mobil"])[0],mulai:"2027-01-06T11:35",akhir:"2027-01-07T11:35"};
+const bar=["Tampilan HP","Tampilan laptop"].map((t,i)=>{const w=el("div","","pratinjau-bar "+(i?"lebar":"hp")),l=el("span");w.append(l);return{t,w,l}});
+const gambarKartu=()=>kartuBooking(contoh,+geser.tiketLogo.value/100).then(c=>img.src=c.toDataURL("image/jpeg",.9)).catch(console.error);
+async function gambarBar(){const v=localStorage.getItem("logo");let u="";if(v)u=(await potongLogo(v)).toDataURL();const s=geser.barLogo.value/100;
+bar.forEach((b,i)=>{b.l.textContent=u?"":"Belum ada logo yang diunggah";if(u){b.l.style.cssText=`width:${(i?170:125)*s}px;height:${(i?56:44)*s}px;background:url("${u}") left center/contain no-repeat`}})}
+const geser={};const buatGeser=(k,teks,maks,ubah)=>{const l=el("label",teks),i=el("input"),n=el("b");i.type="range";i.min=60;i.max=maks;i.step=5;i.value=skalaLogo(k)*100;n.textContent=i.value+"%";
+i.oninput=()=>{n.textContent=i.value+"%";ubah()};i.onchange=()=>{localStorage.setItem(k,i.value);pasangLogo()};geser[k]=i;l.append(n,i);return l};
+isi.append(buatGeser("tiketLogo","Logo di kartu booking ",130,gambarKartu),img,buatGeser("barLogo","Logo di bagian atas situs ",140,gambarBar),...bar.flatMap(b=>[el("small",b.t),b.w]));
+d.append(el("summary","Ukuran logo dan pratinjau"),isi);set.append(d);
+d.addEventListener("toggle",()=>{if(d.open){gambarKartu();gambarBar()}})})();
