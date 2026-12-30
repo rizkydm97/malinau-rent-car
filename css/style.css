@@ -1020,3 +1020,8 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 @media(max-width:800px){#admin .pk.buka{left:0;padding:12px}.am-sel{border:0}.am-bar{padding:14px 12px;background:#fff;flex-direction:column}#admin .pk.buka .am-bar .utama{min-width:0!important}}
 #admin .pk.buka .am-dok .utama{background:linear-gradient(90deg,#082a6e,#0b4aa8)!important;border-color:#082a6e!important;color:#fff!important}
 .am-sel.penyewa small .am-ikon{width:44px;height:44px;flex-basis:44px;padding:9px;box-sizing:border-box;border-radius:50%;background:#dbe9ff}
+
+.am-surat{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:700}.am-surat.sudah{background:#def5e7;color:#14743f}.am-surat.belum{background:#fff0d9;color:#8a5200}
+.am-waktu{display:flex;flex-direction:column;margin-top:4px}.am-sel .am-waktu b{font-size:.95rem}.am-waktu strong{color:#0857c9}
+.am-riwayat{margin-top:18px}.am-riwayat h5{margin:0 0 6px;font-size:1rem}.am-riwayat>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dbe6f7}.am-riwayat small{display:block}.am-riwayat .batal b{text-decoration:line-through}
+#admin .am-riwayat .am-koreksi{width:auto;min-height:0;margin:0;padding:6px 12px;border:1px solid #c4372f;border-radius:8px;background:#fff;color:#b3261e;font-size:.8rem;cursor:pointer}

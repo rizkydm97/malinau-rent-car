@@ -188,7 +188,7 @@ bar.prepend(tbl(["Unduh PDF untuk cetak",function(){unduhPdf(d,this)}]));if(!/cl
 const unitP=p=>({nopol:p.plat||(platUnit(p.unit).length==1?platUnit(p.unit)[0]:"")||titik,hari:Math.max(1,Math.ceil((new Date(p.akhir)-new Date(p.mulai))/864e5))});
 function struk(p){const u=unitP(p),bayar=p.bayar||0,sisa=Math.max(0,p.total-bayar);
 dokumen(kop()+`<h2>KWITANSI PEMBAYARAN</h2><p class="no">No. ${esc(p.kode)} · ${new Date().toLocaleDateString("id-ID",{dateStyle:"long"})}</p>`+tabel([["Telah terima dari",p.nama],["Nomor HP",p.hp||"-"],["Uang sejumlah",terbilang(bayar)]])+
-`<table class="rin"><tr><th>Uraian</th><th>Lama</th><th>Jumlah</th></tr><tr><td>Sewa ${esc(p.unit)} (${esc(u.nopol)})<br><small>${panjang(p.mulai)} s.d. ${panjang(p.akhir)}</small></td><td>${u.hari} hari</td><td>${rp(p.total-(p.denda||0))}</td></tr>${p.denda?`<tr><td colspan="2">Denda terlambat</td><td>${rp(p.denda)}</td></tr>`:""}<tr><td colspan="2">Sudah dibayar</td><td>${rp(bayar)}</td></tr><tr class="tot"><td colspan="2">Sisa pembayaran</td><td>${rp(sisa)}</td></tr></table><p class="cap">${sisa?"BELUM LUNAS":"LUNAS"}</p>`+tandaTangan(p))}
+`<table class="rin"><tr><th>Uraian</th><th>Lama</th><th>Jumlah</th></tr><tr><td>Sewa ${esc(p.unit)} (${esc(u.nopol)})<br><small>${panjang(p.mulai)} s.d. ${panjang(p.akhir)}</small></td><td>${u.hari} hari</td><td>${rp(p.total-(p.denda||0))}</td></tr>${p.denda?`<tr><td colspan="2">Denda terlambat</td><td>${rp(p.denda)}</td></tr>`:""}<tr><td colspan="2">Sudah dibayar</td><td>${rp(bayar)}</td></tr><tr class="tot"><td colspan="2">Sisa pembayaran</td><td>${rp(sisa)}</td></tr></table>${daftarBayar(p).some(r=>!r.batal)?`<h4>Riwayat pembayaran</h4><table class="rin">${daftarBayar(p).filter(r=>!r.batal).map(r=>`<tr><td>${esc(r.jenis)}<br><small>${esc(ketBayar(r))}</small></td><td>${rp(r.jumlah)}</td></tr>`).join("")}</table>`:""}<p class="cap">${sisa?"BELUM LUNAS":"LUNAS"}</p>`+tandaTangan(p))}
 function surat(p){const u=unitP(p),pasal=[["Masa Sewa",`Sewa berlaku dari ${panjang(p.mulai)} sampai ${panjang(p.akhir)} (${u.hari} hari). Perpanjangan harus disetujui Pihak Pertama sebelum masa sewa berakhir.`],["Biaya dan Pembayaran",`Biaya sewa ${rp(p.total)} (${terbilang(p.total)}). Telah dibayar ${rp(p.bayar||0)}, sisa ${rp(Math.max(0,p.total-(p.bayar||0)))} dilunasi sebelum kendaraan dikembalikan.`],["Penggunaan Kendaraan","Pihak Kedua wajib memakai kendaraan secara wajar dan sesuai hukum, serta dilarang memindahtangankan, menyewakan kembali, menggadaikan, atau menjualnya."],["Kerusakan dan Kehilangan","Kerusakan atau kehilangan akibat kelalaian Pihak Kedua menjadi tanggung jawab Pihak Kedua. Kejadian apa pun wajib segera dilaporkan kepada Pihak Pertama."],["Denda dan Pelanggaran",`Keterlambatan pengembalian dikenai denda ${CFG.denda?rp(+CFG.denda):"Rp ................"} per jam. Tilang dan pelanggaran selama masa sewa ditanggung Pihak Kedua.`],["Perselisihan","Perselisihan diselesaikan secara musyawarah. Bila tidak tercapai, diselesaikan melalui jalur hukum yang berlaku."]];
 dokumen(kop()+`<h2>SURAT PERJANJIAN SEWA KENDARAAN</h2><p class="no">Nomor: ${esc(p.kode)}</p><p>Pada tanggal ${new Date().toLocaleDateString("id-ID",{dateStyle:"long"})}, yang bertanda tangan di bawah ini:</p><h4>Pihak Pertama (Pemilik Rental)</h4>`+tabel([["Nama",CFG.wakil||titik],["Usaha","Malinau Prestige Rent Car"],["Alamat",CFG.alamat||titik]])+`<h4>Pihak Kedua (Penyewa)</h4>`+tabel([["Nama",p.nama],["NIK",p.nik||titik],["Alamat",p.alamat||titik],["Nomor HP",p.hp||"-"]])+`<h4>Objek Sewa</h4>`+tabel([["Kendaraan",p.unit],["Nomor polisi",u.nopol]])+`<p>Kedua pihak sepakat dengan ketentuan berikut:</p>`+pasal.map(([j,t],i)=>`<div class="pasal"><h4>Pasal ${i+1}. ${j}</h4><p>${t}</p></div>`).join("")+`<p>Surat ini dibuat rangkap dua dan ditandatangani tanpa paksaan.</p>`+tandaTangan(p,true))}
 function aksi(p,r){const a=el("div","","alat");
@@ -1420,8 +1420,31 @@ const isianRp=(label,nilai)=>{const l=buatP("label",{textContent:label}),i=buatP
 const barisRp=(a,b,c)=>{const d=buatP("div",{className:"row "+(c||"")});d.append(buatP("span",{textContent:a}),buatP("b",{textContent:b}));return d};
 const sisaBayar=p=>Math.max(0,p.total-(p.bayar||0));
 
-function setujui(p){const [l,i]=isianRp("Uang yang sudah diterima (Rp)",p.dp||Math.min(p.total,dpUntuk(p.unit))),err=el("p");
-buka(el("h2","Setujui pesanan"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),l,err,tbl(["Terima uang dan setujui",()=>{if(!(+i.value>0))return err.textContent="Isi jumlah uang yang diterima.";ubahPesanan(p.kode,q=>{q.bayar=+i.value;q.status="Dikonfirmasi"});tutup()}]),tbl(["Batal",tutup,"in"]))}
+/* riwayat pembayaran: p.bayar tetap total uang diterima, p.riwayat rinciannya */
+const CARA=["Tunai","Transfer bank","QRIS"];
+const jenisBayar=(sudah,n,total)=>n>=total-sudah?(sudah?"Pelunasan":"Bayar lunas"):(sudah?"Cicilan":"DP (uang muka)");
+const daftarBayar=p=>p.riwayat||(p.bayar>0?[{jumlah:p.bayar,jenis:"Tercatat sebelumnya"}]:[]);
+const ketBayar=r=>[r.waktu?waktu(r.waktu):"Tanggal tidak tercatat",r.cara,r.oleh&&"diterima "+r.oleh,r.catatan].filter(Boolean).join(" · ");
+function tambahBayar(q,n,isi,total){const sudah=q.bayar||0;q.riwayat=[...daftarBayar(q),{waktu:new Date().toISOString(),jumlah:n,jenis:jenisBayar(sudah,n,total),...isi}];q.bayar=sudah+n;try{localStorage.setItem("penerima",isi.oleh)}catch(e){}}
+function isianCara(){const lc=buatP("label",{textContent:"Cara bayar"}),c=el("select","","in wide");c.add(new Option("Pilih cara bayar",""));CARA.forEach(x=>c.add(new Option(x)));lc.append(c);
+let nama="";try{nama=localStorage.getItem("penerima")||""}catch(e){}
+const lo=buatP("label",{textContent:"Diterima oleh (nama admin)"}),o=buatP("input",{className:"in wide",value:nama});lo.append(o);
+const lk=buatP("label",{textContent:"Catatan (opsional, misalnya bank pengirim)"}),k=buatP("input",{className:"in wide"});lk.append(k);
+return{el:[lc,lo,lk],kurang:()=>!c.value?"Pilih cara bayar.":!o.value.trim()?"Isi nama penerima uang.":"",nilai:()=>({cara:c.value,oleh:o.value.trim(),catatan:k.value.trim()})}}
+function catatBayar(p){const sisa=sisaBayar(p),[l,i]=isianRp("Jumlah dibayar sekarang (Rp)",""),f=isianCara(),err=el("p","","pk-pesan"),ket=el("p");
+i.oninput=()=>{const n=+i.value;ket.textContent=n>0&&n<=sisa?`Dicatat sebagai: ${jenisBayar(p.bayar||0,n,p.total)}. Sisa setelah ini: ${rp(sisa-n)}`:""};
+buka(el("h2","Catat pembayaran"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa",rp(sisa),"tebal"),l,ket,...f.el,err,
+tbl(["Simpan pembayaran",()=>{const n=+i.value,q=P.find(x=>x.kode==p.kode);if(!q)return;const salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(q)?"Jumlah melebihi sisa "+rp(sisaBayar(q))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>tambahBayar(q,n,f.nilai(),q.total));tutup()}]),tbl(["Batal",tutup,"in"]))}
+function batalBayar(p,ke){const r=daftarBayar(p)[ke],l=buatP("label",{textContent:"Alasan dibatalkan"}),i=buatP("input",{className:"in wide"}),err=el("p","","pk-pesan");l.append(i);
+buka(el("h2","Batalkan catatan pembayaran"),el("p",`${r.jenis} ${rp(r.jumlah)}. Catatan tetap terlihat di riwayat sebagai dibatalkan.`),l,err,
+tbl(["Batalkan catatan ini",()=>{if(!i.value.trim())return err.textContent="Isi alasannya.";ubahPesanan(p.kode,q=>{const d=daftarBayar(q).map(x=>({...x}));if(!d[ke]||d[ke].batal)return;d[ke].batal=i.value.trim();q.riwayat=d;q.bayar=Math.max(0,(q.bayar||0)-d[ke].jumlah)});tutup()}]),tbl(["Tutup",tutup,"in"]))}
+function kotakRiwayat(p){const w=el("div","","am-riwayat");w.append(el("h5","Riwayat pembayaran"));const d=daftarBayar(p);if(!d.length)w.append(el("p","Belum ada uang yang diterima."));
+d.forEach((r,n)=>{const b=el("div","",r.batal?"batal":""),kiri=el("div");kiri.append(el("b",r.jenis+" · "+rp(r.jumlah)),el("small",ketBayar(r)));if(r.batal)kiri.append(el("small","DIBATALKAN: "+r.batal));b.append(kiri);
+if(!r.batal&&p.status!="Batal"){const t=el("button","Batalkan","am-koreksi");t.type="button";t.onclick=()=>batalBayar(p,n);b.append(t)}w.append(b)});return w}
+function statusSurat(p){const i=p.scanInfo;return el("div",p.scan?"✓ Surat bertanda tangan SUDAH diunggah"+(i?` (${i.nama}, ${waktu(i.waktu)})`:""):"✗ Surat bertanda tangan BELUM diunggah","am-surat "+(p.scan?"sudah":"belum"))}
+
+function setujui(p){const [l,i]=isianRp("Uang yang sudah diterima (Rp)",p.dp||Math.min(p.total,dpUntuk(p.unit))),err=el("p","","pk-pesan"),f=isianCara();
+buka(el("h2","Setujui pesanan"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),l,...f.el,err,tbl(["Terima uang dan setujui",()=>{const n=+i.value,salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(p)?"Jumlah melebihi sisa "+rp(sisaBayar(p))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>{if(!(q.bayar>0))delete q.riwayat;tambahBayar(q,n,f.nilai(),q.total);q.status="Dikonfirmasi"});tutup()}]),tbl(["Batal",tutup,"in"]))}
 
 function serahkan(p){const m=M.find(m=>m[0]==p.unit),luar=P.filter(x=>x.unit==p.unit&&x.status=="Jalan");
 if(m&&luar.length>=jumlahUnit(m))return buka(el("h2","Kendaraan belum kembali"),el("p",`${p.unit} masih dipakai ${luar.map(x=>x.nama+" ("+x.kode+")").join(", ")}. Selesaikan pengembaliannya dulu.`),tbl(["Tutup",tutup]));
@@ -1433,14 +1456,15 @@ tbl(["Ya, sudah diserahkan",()=>{ubahPesanan(p.kode,q=>{q.status="Jalan";if(sp.v
 function terimaKembali(p){
 const jam=Math.max(0,Math.ceil((Date.now()-new Date(p.akhir))/36e5)),denda=jam*(+CFG.denda||0),total=p.total+denda,kurang=Math.max(0,total-(p.bayar||0));
 const [l,i]=isianRp("Dibayar sekarang (Rp)",kurang);l.hidden=!kurang;
+const f=isianCara(),err=el("p","","pk-pesan");f.el.forEach(x=>x.hidden=!kurang);
 const isi=[el("h2","Kendaraan kembali"),el("p",`${p.unit} · ${p.nama}`),barisRp("Batas kembali",waktu(p.akhir)),barisRp("Kembali sekarang",waktu(Date.now())),barisRp("Terlambat",jam?jam+" jam":"Tidak"),barisRp("Biaya sewa",rp(p.total))];
 if(jam)isi.push(barisRp("Denda",denda?rp(denda):"Denda per jam belum diisi di Pengaturan"));
-isi.push(barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa yang harus dibayar",rp(kurang),"tebal"),l,
-tbl(["Selesai, kendaraan sudah diterima",()=>{ubahPesanan(p.kode,q=>{if(q.status!="Jalan")return;q.total=total;if(denda)q.denda=denda;q.bayar=(q.bayar||0)+Math.max(0,+i.value||0);q.status="Selesai";q.kembali=hariIni(0)});tutup()}]),tbl(["Batal",tutup,"in"]));
+isi.push(barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa yang harus dibayar",rp(kurang),"tebal"),l,...f.el,err,
+tbl(["Selesai, kendaraan sudah diterima",()=>{const n=Math.max(0,+i.value||0),salah=n>kurang?"Jumlah melebihi sisa "+rp(kurang)+".":n?f.kurang():"";if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>{if(q.status!="Jalan")return;q.total=total;if(denda)q.denda=denda;if(n)tambahBayar(q,n,f.nilai(),total);q.status="Selesai";q.kembali=hariIni(0)});tutup()}]),tbl(["Batal",tutup,"in"]));
 buka(...isi)}
 
 function unggahSurat(p,info){const f=buatP("input",{type:"file",accept:"image/*,application/pdf",className:"in wide"});f.setAttribute("aria-label","Unggah surat bertanda tangan");
-f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>1e6)return info.textContent="File maksimal 1 MB.";const r=new FileReader();r.onload=()=>ubahPesanan(p.kode,q=>q.scan=r.result);r.readAsDataURL(x)};return f}
+f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>1e6)return info.textContent="File maksimal 1 MB.";const r=new FileReader();info.textContent="Sedang mengunggah...";r.onload=()=>ubahPesanan(p.kode,q=>{q.scan=r.result;q.scanInfo={nama:x.name,waktu:new Date().toISOString()}});r.onerror=()=>info.textContent="File gagal dibaca, coba lagi.";r.readAsDataURL(x)};return f}
 const lihatGambar=(src,nama)=>{const m=src.startsWith("data:image")?buatP("img",{alt:nama}):buatP("iframe");m.src=src;m.className="pindai";buka(tbl(["Tutup",tutup,"in"]),m)};
 
 kartu=p=>{const r=el("div","","c blk pk "+p.status),kepala=el("div","","pk-kepala"),siapa=el("div");
@@ -1467,8 +1491,10 @@ if(p.status!="Menunggu"&&p.status!="Batal")dok.append(tbl(["Struk",()=>struk(p),
 if(p.scan)dok.append(tbl(["Lihat surat bertanda tangan",()=>lihatGambar(p.scan,"Surat"),"in"]));
 Object.entries(p.berkas||{}).forEach(([k,src])=>dok.append(tbl(["Lihat "+(k=="bukti"?"bukti transfer":k.toUpperCase()),()=>lihatGambar(src,k),"in"])));
 d.append(dok);
-if(p.scan&&(p.status=="Dikonfirmasi"||p.status=="Jalan"))d.append(el("small","Ganti surat bertanda tangan:"),unggahSurat(p,pesan),pesan);
-if(p.status!="Batal"){const [l,i]=isianRp("Total uang yang sudah diterima (Rp)",p.bayar);d.append(l,tbl(["Simpan pembayaran",()=>ubahPesanan(p.kode,q=>q.bayar=Math.max(0,+i.value||0)),"in"]));
+if(p.status!="Menunggu"&&p.status!="Batal")d.append(statusSurat(p));
+if(p.status=="Jalan"||p.scan&&p.status=="Dikonfirmasi")d.append(el("small",p.scan?"Ganti surat bertanda tangan:":"Unggah surat bertanda tangan:"),unggahSurat(p,pesan),pesan);
+d.append(kotakRiwayat(p));
+if(p.status!="Batal"){if(p.status!="Menunggu"&&sisaBayar(p))d.append(tbl(["Catat pembayaran",()=>catatBayar(p),"in"]));
 [["nik","NIK penyewa"],["alamat","Alamat penyewa"]].forEach(([k,t])=>{const l=buatP("label",{textContent:t}),i=buatP("input",{className:"in wide",value:p[k]||""});l.append(i);i.onchange=()=>{const q=P.find(x=>x.kode==p.kode);q[k]=i.value.trim();simpan("pesanan",P)};d.append(l)})}
 const l=buatP("label",{textContent:"Perbaiki status (hanya jika salah tekan)"}),s=el("select","","in wide");ST.forEach(x=>s.add(new Option(x)));s.value=p.status;s.onchange=()=>ubahPesanan(p.kode,q=>q.status=s.value);l.append(s);d.append(l);
 if(p.status=="Menunggu"||p.status=="Dikonfirmasi")d.append(dua(tbl(["Batalkan pesanan",()=>ubahPesanan(p.kode,q=>q.status="Batal"),"in bahaya"])));
