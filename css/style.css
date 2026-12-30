@@ -831,3 +831,65 @@ body.diadmin #admin .isiadm::after{content:"© 2026 Malinau Prestige Rent Car  �
 body.diadmin #admin [data-p=dash] #ring .c{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center}body.diadmin #admin #ring .c>*{grid-column:2}body.diadmin #admin #ring .c::before{grid-area:1/1/span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 1.4rem system-ui}body.diadmin #admin #ring .c:nth-child(1)::before{content:"≡";background:#0866df}body.diadmin #admin #ring .c:nth-child(2)::before{content:"✓";background:#12924a}body.diadmin #admin #ring .c:nth-child(3)::before{content:"◷";background:#f59312}body.diadmin #admin #ring .c:nth-child(4)::before{content:"Rp";background:#5b2be0}
 @media(min-width:801px){body.diadmin #admin.adm aside{height:100vh!important;max-height:none!important}}body.diadmin #admin #ring .c *{border:0!important;padding-left:0!important}
 body.diadmin #admin.adm aside button.am-keluar{margin-top:8px;border:1px solid #ff9a92;color:#b3261e;text-align:center;font-weight:700}@media(min-width:801px){body.diadmin #admin.adm aside button.am-keluar{margin-top:auto;flex:none;color:#ffb4ae}}
+/* login sesuai contoh */
+#masukAdm form{width:min(520px,100% - 32px);gap:clamp(8px,1.8vh,14px);padding:2vh 0 56px}
+#masukAdm .kepala,#masukAdm .am-kepala{gap:1.5vh}
+#masukAdm .am-kepala img.am-logo{width:auto;height:clamp(100px,22vh,160px);max-width:90vw}
+#masukAdm .am-label{font-size:1.1rem;padding:11px 46px}
+#masukAdm .kartu{padding:clamp(18px,3.5vh,32px) clamp(18px,3vw,34px)}
+#masukAdm .am-kaki{position:fixed;bottom:12px;left:0;right:0;background:none;padding:0 12px}
+/* lonceng */
+body.diadmin #admin .isiadm>.baru{display:none!important}
+body.diadmin #admin .am-atas{position:relative;align-self:flex-end;display:flex;align-items:center;gap:10px;margin-bottom:-52px;z-index:5}
+body.diadmin #admin .am-atas button.am-lonceng{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0b3f94;display:grid;place-items:center;box-shadow:0 4px 14px rgba(8,39,107,.2);cursor:pointer}
+body.diadmin #admin .am-lonceng svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+body.diadmin #admin .am-lonceng b{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#d92d20;color:#fff;font-size:.72rem;display:grid;place-items:center}
+body.diadmin #admin .am-lonceng b[hidden],body.diadmin #admin .am-panel[hidden],body.diadmin #admin .am-panel .btn[hidden]{display:none}
+body.diadmin #admin .am-siapa{background:#fff;border-radius:99px;padding:11px 18px;font-weight:700;box-shadow:0 4px 14px rgba(8,39,107,.2)}
+body.diadmin #admin .am-panel{position:absolute;top:54px;right:0;width:min(300px,85vw);background:#fff;border:1px solid #dbe6f7;border-radius:14px;padding:14px;display:grid;gap:10px;box-shadow:0 14px 34px rgba(8,39,107,.25)}
+/* form pengaturan */
+body.diadmin #admin [data-p=set] details.lipat{max-width:980px}
+body.diadmin #admin [data-p=set] details.lipat>.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start;border:0;box-shadow:none;background:none;padding:12px 0 0}
+body.diadmin #admin [data-p=set] .c>label{display:flex;flex-direction:column;gap:6px;margin:0!important;font-weight:600;font-size:.9rem}
+body.diadmin #admin [data-p=set] .c>label:has(textarea),body.diadmin #admin [data-p=set] .c>:is(p,.dua2,.pratinjau){grid-column:1/-1}
+body.diadmin #admin [data-p=set] .c>.btn{justify-self:start;align-self:end}
+body.diadmin #admin .am-unggah{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px dashed #b9c8e4;border-radius:12px;padding:14px;background:#f8fbff}
+body.diadmin #admin .am-unggah label{margin:0!important;font-weight:600;font-size:.9rem;width:100%}
+body.diadmin #admin .am-unggah input{width:100%}
+/* tambah kendaraan */
+#admin .am-form{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+#admin .am-form label{display:flex;flex-direction:column;gap:5px;margin:0;font-weight:600;font-size:.88rem}
+#admin .am-form label[hidden]{display:none}
+#admin .am-form :is(.penuh,.am-info,#tambah,.am-pratinjau){grid-column:1/-1}
+#admin .am-form :is(input,select,textarea){width:100%}
+#admin .am-form .am-pratinjau{max-height:140px;max-width:100%;justify-self:center}
+#admin .am-form .am-pratinjau[hidden]{display:none}
+#admin .am-form .am-info{margin:0;color:#b3261e}#admin .am-form .am-info:empty{display:none}
+#admin details.kotak>.c{max-height:88vh;overflow-y:auto}
+/* logo samping sama dengan logo login */
+@media(min-width:801px){body.diadmin #admin.adm aside::before{content:"";white-space:normal;height:84px;padding:0;background:url(/assets/logo-admin.webp?v=2) center/contain no-repeat;filter:brightness(0) invert(1)}}
+#masukAdm .am-kaki{bottom:6px;text-shadow:0 1px 4px #041843,0 0 8px #041843}
+body.diadmin #admin .am-unggah img{max-width:100%!important}
+
+/* semua form admin */
+#admin #kelola details.kotak>.c,#admin #isiHal details.kotak>.c{width:min(680px,94vw);max-width:94vw;box-sizing:border-box}
+#admin .c.am-edit,#admin .am-edit .am-grup{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+#admin .am-edit>:is(.kepala,.am-grup,.alat),#admin .am-edit>label:has(textarea,[type=file]),#admin .am-grup>:is(label:first-of-type,button,p){grid-column:1/-1}
+#admin .am-grup{padding-bottom:12px;border-bottom:1px solid #dbe6f7}
+#admin .am-grup p:empty{display:none}
+#admin .am-kolom{display:flex;flex-direction:column;gap:5px;margin:0;font-weight:600;font-size:.88rem}
+#admin .am-edit :is(input,select,textarea){width:100%}
+#admin .am-edit .alat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#admin input[type=file]{border-style:dashed!important;background:#f8fbff!important;width:100%}
+#admin .pk-rinci[open]::details-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:end}
+#admin .pk-rinci[open]>:is(.alat,small,p){grid-column:1/-1}
+#admin .pk-rinci>label{display:flex;flex-direction:column;gap:5px;margin:0;font-weight:600;font-size:.88rem}
+#admin .pk-rinci>button{justify-self:start;min-height:44px}
+body.diadmin #lapis .kertas:has(form.langsung){max-width:720px;border-radius:18px;font-family:"Plus Jakarta Sans",sans-serif;color:#0b1f4d;color-scheme:light;background:#fff}
+body.diadmin #lapis .kertas:has(form.langsung) h2{font:800 1.3rem "Plus Jakarta Sans",sans-serif;border-left:5px solid #0866df;padding-left:12px}
+body.diadmin #lapis form.langsung{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;border:0;box-shadow:none;background:none;padding:2px 4px;align-items:end}
+body.diadmin #lapis form.langsung label{display:flex;flex-direction:column;gap:5px;margin:0;font-weight:600;font-size:.88rem}
+body.diadmin #lapis form.langsung :is(input,select,.tombol-tgl){width:100%;min-height:44px;margin:0;box-sizing:border-box;border:1px solid #b9c8e4;border-radius:10px;padding:10px 12px;background:#fff;color:#0b1f4d;font:400 .95rem "Plus Jakarta Sans",sans-serif;text-align:left}
+body.diadmin #lapis form.langsung>p{grid-column:1/-1;margin:0}body.diadmin #lapis form.langsung>p:empty{display:none}
+body.diadmin #lapis form.langsung>button{min-height:46px;margin:0;border-radius:10px}
+@media(max-width:600px){#admin .c.am-edit,#admin .am-edit .am-grup{grid-template-columns:1fr}}
