@@ -1429,12 +1429,24 @@ function tambahBayar(q,n,isi,total){const sudah=q.bayar||0;q.riwayat=[...daftarB
 function isianCara(){const lc=buatP("label",{textContent:"Cara bayar"}),c=el("select","","in wide");c.add(new Option("Pilih cara bayar",""));CARA.forEach(x=>c.add(new Option(x)));lc.append(c);
 let nama="";try{nama=localStorage.getItem("penerima")||""}catch(e){}
 const lo=buatP("label",{textContent:"Diterima oleh (nama admin)"}),o=buatP("input",{className:"in wide",value:nama});lo.append(o);
-const lk=buatP("label",{textContent:"Catatan (opsional, misalnya bank pengirim)"}),k=buatP("input",{className:"in wide"});lk.append(k);
+const lk=buatP("label",{textContent:"Catatan (opsional, misalnya bank pengirim)"}),k=buatP("textarea",{className:"in wide",rows:2,placeholder:"Tambahkan catatan jika ada..."});lk.append(k);o.placeholder="Ketik nama admin";
 return{el:[lc,lo,lk],kurang:()=>!c.value?"Pilih cara bayar.":!o.value.trim()?"Isi nama penerima uang.":"",nilai:()=>({cara:c.value,oleh:o.value.trim(),catatan:k.value.trim()})}}
-function catatBayar(p){const sisa=sisaBayar(p),[l,i]=isianRp("Jumlah dibayar sekarang (Rp)",""),f=isianCara(),err=el("p","","pk-pesan"),ket=el("p");
+/* jendela Catat Pembayaran */
+const GB={dompet:"M3 6h15v3M3 6v13h18V9H3M15 14h3",orang:"M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0",sudah:"M5 5h14v16H5zM8 3v4M16 3v4M8 11h8M8 15h8",cek:"M5 13l4 4 10-10",uang:"M3 7h18v10H3zM12 9a3 3 0 100 6 3 3 0 000-6z",kartu:"M3 6h18v13H3zM3 10h18",catat:"M5 4h14v17H5zM8 9h8M8 13h8M8 17h5",simpan:"M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7",batal:"M6 6l12 12M18 6L6 18"};
+const gb=n=>{const s=el("span","","gb");s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GB[n]}"/></svg>`;return s};
+function catatBayar(p){const sisa=sisaBayar(p),[l,i]=isianRp("Jumlah dibayar sekarang (Rp)",""),f=isianCara(),err=el("p","","pk-pesan"),ket=el("p","","ket");
+err.setAttribute("role","alert");i.placeholder="Masukkan jumlah pembayaran";l.classList.add("am-rp");
 i.oninput=()=>{const n=+i.value;ket.textContent=n>0&&n<=sisa?`Dicatat sebagai: ${jenisBayar(p.bayar||0,n,p.total)}. Sisa setelah ini: ${rp(sisa-n)}`:""};
-buka(el("h2","Catat pembayaran"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa",rp(sisa),"tebal"),l,ket,...f.el,err,
-tbl(["Simpan pembayaran",()=>{const n=+i.value,q=P.find(x=>x.kode==p.kode);if(!q)return;const salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(q)?"Jumlah melebihi sisa "+rp(sisaBayar(q))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>tambahBayar(q,n,f.nilai(),q.total));tutup()}]),tbl(["Batal",tutup,"in"]))}
+const isian=[[l,"uang",1],[f.el[0],"kartu",1],[f.el[1],"orang",1],[f.el[2],"catat",0]].map(([x,n,wajib])=>{const teks=x.firstChild,j=el("span","","judul");j.append(gb(n),teks.textContent);if(wajib)j.append(el("em"," *"));teks.replaceWith(j);return x});
+const kepala=el("div","","bk"),judul=el("div");judul.append(el("h2","Catat Pembayaran"),el("p","Masukkan detail pembayaran penyewa"));kepala.append(gb("dompet"),judul);
+const sel=(nama,nilai,ket)=>{const d=el("div");d.append(el("small",nama),el("b",nilai));if(ket)d.append(el("span",ket));return d};
+const m=M.find(x=>x[0]==p.unit),ringkas=el("div","","br"),penyewa=sel("Penyewa",p.nama),unit=el("div");
+penyewa.prepend(gb("orang"));if(m&&m[5]){const g=buatP("img",{src:m[5],alt:""});unit.append(g)}const teksUnit=el("div");teksUnit.append(el("b",p.unit),el("span",p.plat||p.kode));unit.append(teksUnit);ringkas.append(penyewa,unit,sel("Total Sewa",rp(p.total)));
+const kotak=(c,n,nama,nilai)=>{const d=el("div","",c),t=el("div");t.append(el("small",nama),el("b",nilai));d.append(gb(n),t);return d},dua=el("div","","bd");
+dua.append(kotak("sudah","sudah","Sudah Dibayar",rp(p.bayar||0)),kotak("sisa","cek","Sisa Pembayaran",rp(sisa)));
+const simpanT=tbl(["Simpan Pembayaran",()=>{const n=+i.value,q=P.find(x=>x.kode==p.kode);if(!q)return;const salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(q)?"Jumlah melebihi sisa "+rp(sisaBayar(q))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>tambahBayar(q,n,f.nilai(),q.total));tutup()}]),batalT=tbl(["Batal",tutup,"in"]);
+simpanT.prepend(gb("simpan"));batalT.prepend(gb("batal"));const kaki=el("div","","bt");kaki.append(batalT,simpanT);
+const badan=el("div","","bb"),w=el("div","","am-bayar");badan.append(ringkas,dua,isian[0],ket,...isian.slice(1),err,kaki);w.append(kepala,badan);buka(w)}
 function batalBayar(p,ke){const r=daftarBayar(p)[ke],l=buatP("label",{textContent:"Alasan dibatalkan"}),i=buatP("input",{className:"in wide"}),err=el("p","","pk-pesan");l.append(i);
 buka(el("h2","Batalkan catatan pembayaran"),el("p",`${r.jenis} ${rp(r.jumlah)}. Catatan tetap terlihat di riwayat sebagai dibatalkan.`),l,err,
 tbl(["Batalkan catatan ini",()=>{if(!i.value.trim())return err.textContent="Isi alasannya.";ubahPesanan(p.kode,q=>{const d=daftarBayar(q).map(x=>({...x}));if(!d[ke]||d[ke].batal)return;d[ke].batal=i.value.trim();q.riwayat=d;q.bayar=Math.max(0,(q.bayar||0)-d[ke].jumlah)});tutup()}]),tbl(["Tutup",tutup,"in"]))}

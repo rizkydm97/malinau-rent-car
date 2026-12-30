@@ -1030,3 +1030,28 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #admin .am-langkah{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#eef4ff;font-weight:600}
 .am-tunggu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:12px;border:2px solid #e8a317;border-radius:10px;background:#fff8e8}.am-tunggu[hidden]{display:none}.am-tunggu b{flex:1 0 100%;overflow-wrap:anywhere}
 #admin .am-tunggu button{width:auto;margin:0;padding:10px 18px;border:1.5px solid #0857c9;border-radius:8px;background:#fff;color:#0857c9;font-weight:700;cursor:pointer}#admin .am-tunggu .am-simpan{background:#0857c9;color:#fff}
+
+/* jendela Catat Pembayaran */
+#lapis .kertas:has(.am-bayar){position:relative;max-width:700px;padding:0;overflow:hidden;background:#fff;color:#0d2250;color-scheme:light;font-family:"Plus Jakarta Sans",sans-serif}
+#lapis .kertas:has(.am-bayar) .xtutup{position:absolute;top:18px;right:18px;z-index:2;display:grid;place-items:center;float:none;width:42px;height:42px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;color:#0d2250;font-size:1.1rem}
+.am-bayar .gb{display:inline-grid;place-items:center;flex:none}.am-bayar .gb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.am-bayar .bk{display:flex;align-items:center;gap:18px;padding:18px 76px 18px 26px;color:#fff;background:linear-gradient(160deg,transparent 58%,#1677f055 59%,#1677f000 90%),linear-gradient(100deg,#072a70,#0b62cf)}
+.am-bayar .bk .gb svg{width:42px;height:42px}.am-bayar .bk h2{margin:0;color:#fff;font-size:1.35rem}.am-bayar .bk p{margin:2px 0 0;color:#fff;font-size:.9rem}
+.am-bayar .bb{padding:16px 26px 30px;background:radial-gradient(120% 60px at 0 100%,#4aa3ff 0 40%,transparent 41%),radial-gradient(120% 50px at 100% 100%,#1677f0 0 40%,transparent 41%)}
+.am-bayar .br{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;padding:14px;border-radius:12px;background:#e5efff}
+.am-bayar .br>div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;min-width:0;overflow-wrap:anywhere}.am-bayar .br>div+div{border-left:1px solid #b7cdf0}
+.am-bayar .br>div:first-child{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.am-bayar .br>div:first-child .gb{grid-row:span 2;color:#0857c9}.am-bayar .br .gb svg{width:36px;height:36px}
+.am-bayar .br>div:nth-child(2){flex-direction:row;align-items:center;gap:12px}.am-bayar .br img{width:80px;height:54px;object-fit:contain}.am-bayar .br>div:nth-child(2)>div{display:flex;flex-direction:column;min-width:0}
+.am-bayar b{font-size:1.15rem}.am-bayar .br span:not(.gb){font-size:.8rem}.am-bayar small{font-size:.85rem;font-weight:600}
+.am-bayar .bd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.am-bayar .bd>div{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;background:#e5efff;color:#0b3f94}.am-bayar .bd>div>div{display:flex;flex-direction:column}
+.am-bayar .bd small{color:#0d2250}.am-bayar .bd .gb{width:42px;height:42px;border-radius:50%;background:#0866e0;color:#fff}.am-bayar .bd .sisa{background:#dcf3e5;color:#117a3d}.am-bayar .bd .sisa .gb{background:#16934a}
+#lapis .am-bayar label{display:block;margin:12px 0 0;font-weight:700;font-size:.92rem}.am-bayar .judul{display:flex;align-items:center;gap:8px;margin-bottom:5px}.am-bayar .judul .gb{color:#0857c9}.am-bayar em{color:#d00d1f;font-style:normal}
+#lapis .am-bayar .in{display:block;width:100%;min-height:46px;margin:0;padding:10px 14px;box-sizing:border-box;border:1px solid #b9c8e4;border-radius:10px;background:#fff;color:#0d2250;font:400 .95rem "Plus Jakarta Sans",sans-serif}
+#lapis .am-bayar textarea.in{resize:vertical}.am-bayar .ket{margin:6px 0 0;font-size:.88rem;font-weight:600;color:#0857c9}.am-bayar .ket:empty,.am-bayar .pk-pesan:empty{display:none}.am-bayar .pk-pesan{color:#b3261e;font-weight:700}
+.am-bayar .bt{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding:0 30px}
+#lapis .am-bayar .bt button{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;min-width:180px;min-height:48px;margin:0;border:1.5px solid #9dbbe8;border-radius:10px;background:#fff;color:#0857c9;font:700 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#lapis .am-bayar .bt button:last-child{min-width:300px;border-color:#082a6e;background:linear-gradient(90deg,#082a6e,#0b4aa8);color:#fff}
+@media(max-width:640px){.am-bayar .bb{padding:12px 14px 28px}.am-bayar .br,.am-bayar .bd{grid-template-columns:1fr;gap:10px}.am-bayar .br>div+div{border-left:0;border-top:1px solid #b7cdf0;padding-top:8px}.am-bayar .bt{flex-direction:column-reverse;padding:0}#lapis .am-bayar .bt button:last-child{min-width:0}}
+#lapis .kertas:has(.am-bayar)>.xbar{position:absolute;top:16px;right:16px;z-index:2;margin:0;padding:0;border:0;background:none}#lapis .kertas:has(.am-bayar) .xbar .xtutup{position:static}
+#lapis .am-bayar .bk h2{font:800 1.35rem "Plus Jakarta Sans",sans-serif}
+#lapis .am-bayar .am-rp{position:relative}#lapis .am-bayar .am-rp .in{padding-right:60px}.am-bayar .am-rp::after{content:"Rp";position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:8px;background:#e5efff;color:#0b3f94;font-weight:700}
