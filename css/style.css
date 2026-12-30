@@ -1120,3 +1120,11 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 .am-panel .am-daftar>button:hover,.am-panel .am-daftar>button:focus-visible{border-color:#0866df;background:#eef5ff}
 .am-daftar strong,.am-daftar small{display:block}.am-daftar small{color:#5b6b8c}.am-daftar i{font-style:normal;font-size:1.3rem;color:#0866df}
 .am-daftar em{flex:none;width:34px}.am-daftar em svg{width:100%;display:block;fill:none;stroke:#0866df;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.am-panel .am-daftar>button>span{flex:1;min-width:0}
+/* tempat kartu booking selama gambarnya disiapkan */
+.tk .kartukode:not([src]){background:#e3efff;color:#0b2a63;font-weight:700;text-align:center;line-height:120px}
+/* mode gelap: nama kendaraan terpilih harus terang */
+@media(prefers-color-scheme:dark){#f #bukaMobil.terisi{color:#eef3fa!important}}
+/* tombol WhatsApp yang masih terkunci tetap terbaca */
+#lapis .wakirim.kunci{opacity:1!important;background:#dbe5e0!important;color:#3f5a4c!important}
+/* label di atas tombol hijau pada daftar kendaraan */
+#daftar i{opacity:.85}

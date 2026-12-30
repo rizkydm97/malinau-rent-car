@@ -174,7 +174,7 @@ function sukses(p){let wa;const buka_wa=()=>{wa.classList.remove("kunci");wa.rem
 const salin=tbl(["1. Salin kode",()=>{buka_wa();const gagal=()=>salin.textContent="Salin manual kodenya";navigator.clipboard?navigator.clipboard.writeText(p.kode).then(()=>salin.textContent="✓ Tersalin",gagal):gagal()},"btn"]);
 const petunjuk=el("p","Jangan lupa: salin atau unduh kode booking dulu, baru tombol WhatsApp bisa diketuk.","ingat");petunjuk.setAttribute("role","status");
 wa=el("a","2. Kirim pesanan via WhatsApp","btn wakirim kunci");wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-disabled","true");
-const kartu=el("img","","kartukode");kartu.alt="Kartu kode booking "+p.kode;kartuBooking(p).then(c=>kartu.src=c.toDataURL("image/jpeg",.92)).catch(()=>kartu.remove());
+const kartu=el("img","","kartukode");kartu.alt="Menyiapkan gambar kartu booking…";kartuBooking(p).then(c=>{kartu.src=c.toDataURL("image/jpeg",.92);kartu.alt="Kartu kode booking "+p.kode}).catch(()=>kartu.remove());
 const kepala=el("div","","tk-kepala"),judul=el("div");judul.append(el("h2","Pesanan Diterima"),el("p","Simpan kode booking Anda dengan baik"));kepala.append(judul);
 const kodenya=el("div","","tk-kode"),baris=el("div","","tk-label"),kopi=tbl(["",()=>salin.click(),"tk-kopi"]);kopi.setAttribute("aria-label","Salin kode");baris.append(el("span","Kode Booking Anda:"),kopi);kodenya.append(baris,el("h1",p.kode,"kodebesar"));
 buka(kepala,kodenya,kartu,petunjuk,salin,tombolUnduh(p,"foto",buka_wa),tombolUnduh(p,"pdf",buka_wa),el("p","Terima kasih telah memilih Malinau Prestige Rent Car","tk-makasih"),wa,el("p",`${p.unit} · ${tgl(p.mulai)} s.d. ${tgl(p.akhir)} · perkiraan ${rp(p.total)}`),el("p",`Uang muka: ${rp(p.dp||Math.min(p.total,dpUntuk(p.unit)))}`,"ingat"),el("p",CFG.bayar?"Cara bayar: "+CFG.bayar:"Cara bayar dikonfirmasi admin lewat WhatsApp.","carabayar"),el("p","Setelah transfer, ketuk Unggah bukti transfer."),tbl(["Unggah bukti transfer",()=>{tutup();location.hash="cek";setTimeout(()=>{$("kode").value=p.kode;$("cari").click()},60)},"in"]),tbl(["Tutup",tutup,"in"]));$("lapis").firstChild.classList.add("tk")}
@@ -1404,7 +1404,10 @@ segarTanggal();tandaBentrok();["mulai","akhir"].forEach(i=>$(i).parentElement.cl
 segarTanggal();
 
 /* kartu kode booking memakai template, logo diambil dari pengaturan admin */
-const muatGambar=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+/* gambar dari /assets diingat, jadi kartu booking tidak menunggu unduhan lagi */
+const ingatan={},muatGambar=src=>{if(ingatan[src])return ingatan[src];const j=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=e=>{delete ingatan[src];no(e)};i.src=src});if(src.startsWith("/assets/"))ingatan[src]=j;return j};
+/* bahan kartu diunduh duluan saat halaman pelanggan dibuka */
+if(!location.pathname.startsWith("/admin"))setTimeout(()=>{["/assets/kartu-booking.jpg","/assets/kartu-motor.jpg","/assets/logo-admin.webp"].forEach(u=>muatGambar(u).catch(()=>{}));document.fonts?.load('800 80px "Plus Jakarta Sans"').catch(()=>{})},1200);
 /* buang tepi kosong/putih di sekitar logo supaya tidak tampak kekecilan */
 async function potongLogo(src){
 const i=await muatGambar(src),k=Math.min(1,2400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k)||900;c.height=Math.round(i.height*k)||450;
@@ -1428,9 +1431,9 @@ x.drawImage(latar,0,0,1456,819);x.textAlign="center";x.textBaseline="middle";
 if(!motor&&logo){const f=skala||skalaLogo("tiketLogo"),k=Math.min(420*f/logo.width,150*f/logo.height),w=logo.width*k,h=logo.height*k;x.drawImage(logo,728-w/2,Math.max(16,Math.min(204-h,112-h/2)),w,h)}
 const tulis=(t,cx,cy,u,maks,warna)=>{x.fillStyle=warna;x.font=`800 ${u}px "Plus Jakarta Sans",Arial,sans-serif`;x.fillText(t,cx,cy,maks)};
 if(!motor&&!logo)tulis("Malinau Prestige Rent Car",728,110,56,700,"#0b2a63");
-tulis(p.kode,728+(motor?2:0),motor?486:387,92,motor?1120:1180,"#fff");
-tulis(p.unit,motor?832:826,motor?621:549,motor?54:58,motor?500:590,"#0b2a63");
-tulis(tgl(p.mulai)+" s.d. "+tgl(p.akhir),802,motor?716:666,motor?45:46,motor?890:920,"#0b2a63");
+tulis(p.kode,motor?737:728,motor?495:387,92,motor?1130:1180,"#fff");
+tulis(p.unit,motor?841:826,motor?629:549,motor?54:58,motor?430:590,"#0b2a63");
+tulis(tgl(p.mulai)+" s.d. "+tgl(p.akhir),motor?806:802,motor?729:666,motor?45:46,motor?890:920,"#0b2a63");
 return c}
 /* PDF satu halaman berisi gambar JPEG kartu */
 function pdfDariKartu(c){
