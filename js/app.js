@@ -1431,13 +1431,15 @@ for(const [k,v] of Object.entries(baca("teks",{}))){if(k.startsWith("k:"))tambah
 const i=baca("isi",{});["faq","antar","lepas","sopir"].forEach(k=>(i[k]||[]).forEach(x=>{tambah(x[0]);tambah(x[1])}));["wisata","testimoni"].forEach(k=>(i[k]||[]).forEach(x=>tambah(x[1])));
 const p=baca("profil",{});[p.visi,p.misi,p.cerita,p.kaki].forEach(tambah);(p.jalan||[]).forEach(x=>tambah(x[1]));tambah(baca("atur",{}).bayar);
 const semua=v=>{if(typeof v=="string"){if(!/^(data:|https?:|url\()/.test(v))tambah(v)}else if(v&&typeof v=="object")Object.values(v).forEach(semua)};semua(baca("spanduk",{}));
+/* keterangan mobil disimpan utuh (bisa beberapa baris), sama seperti yang tampil di halaman */
+M.forEach(m=>{const k=String(m[8]||"").trim();if(isNaN(k)&&/\p{L}{3}/u.test(k))l.add(k)});
 const sudah=baca("terjemah",{});return [...l].filter(t=>!sudah[t]&&!window.adaEN(t))}
 /* layanan membatasi panjang tiap permintaan, jadi teks panjang dipotong per kalimat atau kata */
 const potong=t=>t.match(/[\s\S]{1,400}(?=\s|$)|[\s\S]{1,400}/g).map(x=>x.trim()).filter(Boolean);
 async function satu(q){const r=await fetch("https://api.mymemory.translated.net/get?langpair=id|en&q="+encodeURIComponent(q)),j=await r.json(),h=j.responseData&&j.responseData.translatedText;
 if(!r.ok||j.responseStatus!=200||!h||/MYMEMORY WARNING/i.test(h))throw new Error("gagal");const x=document.createElement("textarea");x.innerHTML=h;return x.value}
 async function jalan(){if(sibuk||Date.now()<jeda)return;const l=daftar();if(!l.length)return;sibuk=true;kabar("Menerjemahkan ke Inggris…");
-try{for(const t of l){const h=[];for(const q of potong(t))h.push(await satu(q));const c=baca("terjemah",{});c[t]=h.join(" ");simpan("terjemah",c)}kabar("Terjemahan Inggris tersimpan.")}
+try{for(const t of l){const baris=[];for(const b of t.split("\n")){const h=[];if(b.trim())for(const q of potong(b.trim()))h.push(await satu(q));baris.push(h.join(" "))}const c=baca("terjemah",{});c[t]=baris.join("\n");simpan("terjemah",c)}kabar("Terjemahan Inggris tersimpan.")}
 catch(e){jeda=Date.now()+36e5;kabar("Terjemahan otomatis gagal (bisa karena batas harian). Dicoba lagi nanti.")}sibuk=false}
 setInterval(jalan,4000);jalan()})();
 
