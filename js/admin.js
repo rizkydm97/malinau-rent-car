@@ -95,3 +95,21 @@ tambah.onclick=async()=>{const n=nama.value.trim(),s=+kursi.value,h=+harga.value
   }catch(e){console.error(e);info.textContent='Foto tidak bisa dibaca. Pakai JPG atau PNG.'}
   tambah.disabled=false};
 })();
+
+/* daftar pesanan: nomor urut (terbaru = 1) dan halaman */
+(()=>{const PER=10;
+[['pesanan',PER],['dekat',5]].forEach(([id,per])=>{const w=document.getElementById(id);if(!w)return;
+  let hal=1,kunci='';const nav=document.createElement('div');nav.className='am-hal';w.after(nav);
+  const pantau=new MutationObserver(()=>susun()),amati=()=>pantau.observe(w,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  function susun(){pantau.disconnect();
+    const semua=[...w.children].filter(c=>c.matches('.pk')),l=semua.filter(c=>!c.classList.contains('lain'));
+    const k=[document.getElementById('fs').value,document.getElementById('q').value,document.querySelector('#tabK .on')?.dataset.v].join('|');
+    if(id=='pesanan'&&k!=kunci){kunci=k;hal=1}
+    const n=Math.max(1,Math.ceil(l.length/per));hal=Math.min(hal,n);
+    l.forEach((c,i)=>{let b=c.querySelector('.am-no');if(!b){b=document.createElement('span');b.className='am-no';c.querySelector('.pk-kepala').prepend(b)}
+      if(b.textContent!='No. '+(i+1))b.textContent='No. '+(i+1);c.hidden=i<(hal-1)*per||i>=hal*per});
+    const tombol=(t,ke,mati)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=mati;b.onclick=()=>{hal=ke;susun();w.scrollIntoView({block:'start'})};return b};
+    const info=document.createElement('span');info.textContent=`Halaman ${hal} dari ${n} (${l.length} pesanan)`;
+    nav.hidden=n<2;nav.replaceChildren(tombol('‹ Sebelumnya',hal-1,hal<2),info,tombol('Berikutnya ›',hal+1,hal>=n));
+    amati()}
+  susun()})})();

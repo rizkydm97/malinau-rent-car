@@ -925,3 +925,25 @@ body.diadmin #admin #ring .c>*{grid-column:1;min-width:0}
 body.diadmin #admin #ring .c::before{grid-area:auto!important;width:44px!important;height:44px!important;font-size:1.1rem!important}
 #admin .am-ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}#admin .am-ringkas div{padding:14px}#admin .am-ringkas strong{font-size:1.1rem}
 }
+
+/* admin: nomor, halaman, tombol hapus, isi halaman, pengaturan */
+#admin .pk[hidden]{display:none!important}
+#admin .pk-kepala{justify-content:flex-start}#admin .pk-kepala>.lencana,#admin .pk-kepala>:last-child{margin-left:auto}
+.am-no{background:#eaf2ff;color:#0d2250;font-weight:700;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.am-hal{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:16px 0}.am-hal[hidden]{display:none}
+.am-hal button{padding:10px 16px;border:1px solid #b9c8e4;border-radius:10px;background:#fff;color:#0a58ca;font:inherit;font-weight:700;cursor:pointer}.am-hal button:disabled{opacity:.4;cursor:default}
+body.diadmin #admin button.hapus,body.diadmin #admin .am-foto button{width:100%;min-height:42px;padding:10px 16px;border:1px solid #e6a19c;border-radius:10px;background:#fff5f4;color:#b3261e;font-weight:700;cursor:pointer}
+body.diadmin #admin button.hapus:hover{background:#b3261e;color:#fff}
+#admin button.hapus[hidden]{display:none!important}
+#admin #isiHal details.kotak>.c{width:min(960px,96vw);max-width:96vw;min-height:min(560px,88vh);max-height:92vh;padding:0 28px 28px;gap:14px;font-size:1.02rem}
+#admin #isiHal .ubin{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+#admin #isiHal .ubin i{height:140px}
+#admin #isiHal :is(select,input,textarea).in{font-size:1rem;min-height:46px;width:100%;box-sizing:border-box}
+#admin dialog.popisi{width:min(680px,94vw);max-width:94vw;box-sizing:border-box}#admin dialog.popisi textarea{min-height:110px}
+.pv-layanan{height:220px;flex-shrink:0;border-radius:12px;background:#f1f6ff center/contain no-repeat;border:1px solid #dbe6f7;display:grid;place-items:center;color:#6b7a90}
+body.diadmin #admin [data-p=set] details.lipat{max-width:none;width:100%}
+body.diadmin #admin [data-p=set] details.lipat>.c{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:end;max-width:none}
+body.diadmin #admin [data-p=set] .c>.btn{grid-column:1/-1;justify-self:end;min-width:180px;min-height:46px}
+body.diadmin #admin [data-p=set] .c>label .in{min-height:46px;margin:0;box-sizing:border-box}
+#admin table:has(#unitTabel), #admin #unitTabel{width:100%}
+#layanan .baris ul{list-style:none;padding-left:0}
