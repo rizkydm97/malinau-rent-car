@@ -48,7 +48,7 @@ e=>{b.disabled=false;info.textContent=e.code==1?"Izin lokasi ditolak. Aktifkan i
 function atur(){const jv=$("f").elements.jenis.value,l=jv=="Lepas kunci",i=$("jemput");i.readOnly=l;if(l)i.value=KANTOR;else if(i.value==KANTOR)i.value="";$("wj").hidden=jv!="Dengan sopir";$("kantor").hidden=!l;peta()}
 $("jemput").oninput=peta;atur();
 function kecil(x,jadi){const im=new Image(),u=URL.createObjectURL(x);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,800/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);jadi(c.toDataURL("image/webp",.7))};im.src=u}
-function sinkron(){const u=M.find(m=>m[0]==$("unit").value);if(u)V=u[1]=="Motor"?"Motor":"Mobil";$("bukaMobil").textContent=$("unit").value||"Pilih mobil atau motor… ▾";$("bukaMobil").classList.toggle("terisi",!!$("unit").value);$("gantiMobil").hidden=!$("unit").value;$("bukaMobil").parentElement.classList.toggle("sudah",!!$("unit").value)}
+function sinkron(){const u=M.find(m=>m[0]==$("unit").value);if(u)V=u[1]=="Motor"?"Motor":"Mobil";$("bukaMobil").textContent=$("unit").value||(kunciJ=="Motor"?"Pilih motor… ▾":kunciJ=="Mobil"?"Pilih mobil… ▾":"Pilih mobil atau motor… ▾");$("bukaMobil").classList.toggle("terisi",!!$("unit").value);$("gantiMobil").hidden=!$("unit").value;$("bukaMobil").parentElement.classList.toggle("sudah",!!$("unit").value)}
 function cekSedia(m){const a=$("mulai").value,b=$("akhir").value;if(!a||!b||b<=a)return kosongKah(m)?["Tersedia","Selesai"]:["Sedang disewa","Menunggu"];return sisaUnit(m[0],a,b)<1?["Tidak tersedia","Menunggu"]:["Tersedia","Selesai"]}
 function gbr(src,alt){const d=el("div","","thumb");if(src){const i=new Image();i.alt=alt;i.onerror=()=>d.textContent="Belum ada foto";i.src=src;d.append(i)}else d.textContent="Belum ada foto";return d}
 /* sedang disewa: boleh dipesan, tetapi hanya untuk jadwal setelah kendaraan kosong */
@@ -76,19 +76,22 @@ function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span
 function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled){b.textContent="Tidak tersedia di tanggal ini";b.style.opacity=.55;b.style.cursor="not-allowed"}else if(sewaNanti(m))b.textContent="Pesan jadwal lain";return b}
 /* urutan pilihan: tersedia di atas, yang sedang atau sudah disewa di bawah */
 const peringkat=m=>["Tersedia","Sedang disewa","Tidak tersedia"].indexOf(cekSedia(m)[0]);
-function daftar(balik){let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;l.sort((x,y)=>peringkat(x)-peringkat(y));const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.dataset.n=m[0];c.classList.toggle("disewa",sewaNanti(m));if(m[0]==$("unit").value){c.classList.add("dipilih");a.firstChild.textContent="✓ Dipilih"}c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul,"jdlk");h.style.margin="18px 0 10px";g.dataset.j=judul;isi.push(h,g)});isi.splice(1,0,saringan(isi));buka(...isi,tbl(["Tutup",tutup,"in"]))}
+function daftar(balik){const u=M.find(m=>m[0]==$("unit").value);if(kunciJ&&u)kunciJ=u[1]=="Motor"?"Motor":"Mobil";let urut=0;const isi=[el("h2","Pilih Kendaraan")];[["Mobil",M.filter(m=>m[1]!="Motor")],["Motor",M.filter(m=>m[1]=="Motor")]].forEach(([judul,l])=>{if(!l.length)return;l.sort((x,y)=>peringkat(x)-peringkat(y));const g=el("div","","g");l.forEach(m=>{const c=el("div","","c"),a=el("div","","alat");a.append(tombolPilih(m),tbl(["Detail",()=>detail(m,true),"in"]));c.dataset.n=m[0];c.classList.toggle("disewa",sewaNanti(m));if(m[0]==$("unit").value){c.classList.add("dipilih");a.firstChild.textContent="✓ Dipilih"}c.append(gbr(m[5]||m[4]+".webp",m[0]),el("h3",m[0]),el("p",spek(m[1],m[2])),info(m),a);if(balik!==true){c.classList.add("muncul");c.style.animationDelay=urut++*.12+"s"}g.append(c)});const h=el("h3",judul,"jdlk");h.style.margin="18px 0 10px";g.dataset.j=judul;isi.push(h,g)});isi.splice(1,0,saringan(isi));buka(...isi,tbl(["Tutup",tutup,"in"]))}
 /* pencarian dan filter Mobil/Motor; pilihan tetap diingat saat kembali dari Detail */
 let cariK="",jenisK="Semua";
+/* diisi kalau pelanggan memilih Mobil atau Motor dari menu Produk */
+var kunciJ="";
 function saringan(isi){const bar=el("div");bar.id="saringK";
 const q=el("input","","in wide");q.type="search";q.classList.add("carikendaraan");q.value=cariK;q.placeholder="Cari nama mobil atau motor";q.setAttribute("aria-label","Cari kendaraan");
 const pil=el("div","","alat"),kosong=el("p","Kendaraan tidak ditemukan. Coba kata lain.");
-const saring=()=>{const t=cariK.toLowerCase().trim();let ada=0;isi.filter(x=>x.dataset&&x.dataset.j).forEach(g=>{let n=0;[...g.children].forEach(c=>{const m=M.find(m=>m[0]==c.dataset.n),cocok=(jenisK=="Semua"||jenisK==g.dataset.j)&&(!m||`${m[0]} ${m[1]}`.toLowerCase().includes(t));c.hidden=!cocok;if(cocok)n++});g.hidden=g.previousSib.hidden=!n;ada+=n});kosong.hidden=!!ada;
+const saring=()=>{const t=cariK.toLowerCase().trim();let ada=0;isi.filter(x=>x.dataset&&x.dataset.j).forEach(g=>{let n=0;[...g.children].forEach(c=>{const m=M.find(m=>m[0]==c.dataset.n),cocok=((kunciJ||jenisK)=="Semua"||(kunciJ||jenisK)==g.dataset.j)&&(!m||`${m[0]} ${m[1]}`.toLowerCase().includes(t));c.hidden=!cocok;if(cocok)n++});g.hidden=g.previousSib.hidden=!n;ada+=n});kosong.hidden=!!ada;
 [...pil.children].forEach(b=>{const on=b.dataset.j==jenisK;b.className=on?"btn":"in";b.setAttribute("aria-pressed",on)})};
 ["Semua","Mobil","Motor"].forEach(j=>{const b=tbl([j,()=>{jenisK=j;saring()},"in"]);b.dataset.j=j;pil.append(b)});
 isi.forEach((x,i)=>{if(x.dataset&&x.dataset.j)x.previousSib=isi[i-1]});
 pil.classList.add("saringjenis");
 [...pil.children].forEach(b=>b.dataset.n=isi.filter(g=>g.dataset&&g.dataset.j&&(b.dataset.j=="Semua"||g.dataset.j==b.dataset.j)).reduce((n,g)=>n+g.children.length,0));
-q.oninput=()=>{cariK=q.value;saring()};bar.append(q,pil,kosong);
+q.oninput=()=>{cariK=q.value;saring()};if(kunciJ){pil.hidden=true;q.placeholder="Cari nama "+kunciJ.toLowerCase();isi[0].textContent="Pilih "+kunciJ}
+bar.append(q,pil,jadwalAktif(),kosong);if(kunciJ)bar.append(tbl(["Lihat semua kendaraan",()=>{kunciJ="";jenisK="Semua";sinkron();daftar(true)},"in semua-kendaraan"]));
 bar.style.cssText="position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0;box-shadow:0 -28px 0 var(--card)";saring();return bar}
 function detail(m,asal){const utama=gbr(m[5]||m[4]+".webp",m[0]),kecilan=el("div","","alat");[...(m[5]?[{t:"Utama",src:m[5]}]:[]),...(m[7]||[])].forEach(g=>kecilan.append(tbl([g.t,()=>utama.replaceChildren(...gbr(g.src,m[0]+" "+g.t).childNodes),"in"])));const a=el("div","","alat");a.append(tombolPilih(m));const d=el("p",m[8]&&isNaN(m[8])?m[8]:"Detail mobil belum diisi.");d.style.whiteSpace="pre-line";[utama,kecilan,d,a].forEach((x,i)=>{x.classList.add("muncul");x.style.animationDelay=i*.25+"s"});const kembali=asal?()=>daftar(true):tutup;
 buka(tbl([asal?"← Kembali ke daftar":"← Kembali",kembali,"in"]),el("h2",m[0]),utama,kecilan,el("p",spek(m[1],m[2])),d,info(m),a);if(asal)mundur=kembali}
@@ -793,6 +796,14 @@ Perkiraan total|Estimated total
 Uang muka|Deposit
 ● Tersedia|● Available
 ● Sedang disewa|● Currently rented
+Pilih motor… ▾|Choose a motorbike… ▾
+Pilih mobil… ▾|Choose a car… ▾
+Cari nama motor|Search motorbike name
+Cari nama mobil|Search car name
+Pilih Motor|Choose a Motorbike
+Pilih Mobil|Choose a Car
+Lihat semua kendaraan|See all vehicles
+Reset tanggal|Reset dates
 Pesan jadwal lain|Book another time
 Tidak tersedia di tanggal ini|Not available on these dates
 Jadwal kosong belum pasti, hubungi admin|Free date not confirmed, contact admin
@@ -913,14 +924,14 @@ Antar Jemput Bandara|Airport Transfer
 Antar Jemput Pelabuhan|Harbour Transfer
 Wisata Malinau|Malinau Sightseeing
 Bantuan WhatsApp|WhatsApp Support`.split("\n").map(x=>x.split("|")).concat(Object.values(DESK)));
-const POLA=[[/^Perkiraan kosong: /,"Expected free: "],[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
+const POLA=[[/^Jadwal: /,"Dates: "],[/^Perkiraan kosong: /,"Expected free: "],[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
 const ubahKata=s=>{const t=s.trim();if(!t)return s;let e=EN[t]||(baca("terjemah",{})||{})[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
 const simpanAttr=new WeakMap();
 function terapkanAttr(r,aktif){r.querySelectorAll("[placeholder],[aria-label]").forEach(x=>["placeholder","aria-label"].forEach(a=>{const v=x.getAttribute(a);if(v==null)return;const m=simpanAttr.get(x)||{};let c=m[a];if(!c||v!=c.out)c=m[a]={id:v,en:ubahKata(v)};c.out=c[aktif];simpanAttr.set(x,m);if(v!=c.out)x.setAttribute(a,c.out)}))}
 let bahasa=baca("bahasa","id");const simpanan=new WeakMap();
 const sw=el("div");sw.id="bhs";["id","en"].forEach(x=>{const t=tbl([x.toUpperCase(),()=>{bahasa=x;simpan("bahasa",x);terapkan()},""]);t.dataset.x=x;sw.append(t)});$("menu").after(sw);
 function terapkan(){const aktif=location.hash=="#admin"||$("barTeks")?"id":bahasa;
-document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];{const u=(baca("teks",{})||{})["k:"+s.id.trim()];if(u)o=s.id.replace(s.id.trim(),()=>aktif=="id"?u:(baca("terjemah",{})||{})[u]||s.en.trim())}const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,#saringK,.jdlk,form.langsung,.tk-makasih"))o=o.replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
+document.querySelectorAll(".bar,main,header,footer,#wa,#lapis,#besar").forEach(r=>{terapkanAttr(r,aktif);const w=document.createTreeWalker(r,4);let t;while(t=w.nextNode()){if(t.parentElement.closest(".surat,#bhs,[contenteditable]"))continue;let s=simpanan.get(t);if(!s||t.nodeValue!=s.out){s={id:t.nodeValue,en:ubahKata(t.nodeValue)};simpanan.set(t,s)}let o=s[aktif];{const u=(baca("teks",{})||{})["k:"+s.id.trim()];if(u)o=s.id.replace(s.id.trim(),()=>aktif=="id"?u:(baca("terjemah",{})||{})[u]||s.en.trim())}const p=t.parentElement;if(V=="Motor"&&p.closest("#f,#lapis")&&!p.closest("#lapis .g")&&!p.closest("#jenisK,#jenisF,#saringK,.jdlk,form.langsung,.tk-makasih"))o=o.replace(/\b([Mm])obil atau motor\b/g,(x,h)=>h=="M"?"Motor":"motor").replace(/\bcar or motorbike\b/g,"motorbike").replace(/\bMobil\b/g,"Motor").replace(/\bmobil\b/g,"motor").replace(/\bCar\b/g,"Motorbike").replace(/\bcar\b/g,"motorbike");s.out=o;if(t.nodeValue!=o)t.nodeValue=o}});
 sw.querySelectorAll("button").forEach(b=>b.className=b.dataset.x==bahasa?"on":"");document.documentElement.lang=aktif}
 window.adaEN=t=>!!EN[t];
 window.asliTeks=t=>{const s=simpanan.get(t);return s&&s.id};
@@ -1079,7 +1090,7 @@ atur2()})();
 //@@
 (()=>{const bar=el("div","","pil");bar.id="jenisK";$("kat").before(bar);const h=$("tglArmada")||$("cariMobil");h.before(bar);
 const motor=n=>(M.find(m=>m[0]==n)||[])[1]=="Motor";
-const chip=el("div","","chip");chip.id="jenisF";document.querySelector("#f .pilihan").before(chip);["Mobil","Motor"].forEach(v=>chip.append(Object.assign(tbl([v,()=>{pilihV(v);atur2Segar()},""]),{value:v})));
+const chip=el("div","","chip");chip.id="jenisF";document.querySelector("#f .pilihan").before(chip);["Mobil","Motor"].forEach(v=>chip.append(Object.assign(tbl([v,()=>{kunciJ=v;pilihV(v);sinkron();atur2Segar()},""]),{value:v})));
 const atur2Segar=()=>$("f").dispatchEvent(new Event("change",{bubbles:true}));
 function pilihV(v){V=v;k=v=="Motor"?"Motor":"Semua";n=0;if($("unit").value&&motor($("unit").value)!=(v=="Motor")){$("unit").value="";sinkron()}
 [bar,chip].forEach(x=>x.querySelectorAll("button").forEach(b=>b.className=b.value==v?"on":""));$("cariMobil").value="";gambar();$("cariMobil").dispatchEvent(new Event("input"))}
@@ -1200,6 +1211,8 @@ if(p=="wa"){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, s
 location.hash="pesan";setTimeout(()=>{document.querySelector(`#jenisF button[value="${p=="Motor"?"Motor":"Mobil"}"]`).click();
 setTimeout(()=>{if(p!="Motor")document.querySelector(`[name=jenis][value="${p}"]`).click();$("pesan").scrollIntoView()},60)},80)}));
 document.addEventListener("click",e=>{if(!d.contains(e.target))d.open=false})})();
+/* link layanan di bagian bawah web mengikuti menu Produk */
+document.addEventListener("click",e=>{const a=e.target.closest("[data-kaki]");if(!a)return;const m=document.querySelector(`#produk [data-pr="${a.dataset.kaki}"]`);if(m){e.preventDefault();e.stopPropagation();m.click()}},true);
 //@@
 (()=>{const t=$("tentang"),kiri=t.querySelector(".baris>div"),p=kiri.querySelectorAll("p"),kartu=t.querySelector(".g"),hal=$("halTentang");
 const tmb=Object.assign(document.createElement("a"),{className:"btn",href:"#tentang",textContent:"Lihat selengkapnya"});tmb.style.marginTop="18px";
@@ -1406,7 +1419,7 @@ aksi.append(tbl(["Batal",()=>d.close(),"in"]),tbl(["OK",()=>{selesai(isoLokal(v)
 d.append(el("h3",judul),nav,grid,baris,ket,aksi);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
 
 /* setelah pesanan terkirim, pilihan lama dikosongkan; nama dan nomor WA tetap */
-function kosongkanForm(){window.resetLokasi?.();document.querySelectorAll("#f [name=jenis]").forEach(r=>{r.checked=false;delete r.dataset.tadi});["unit","mulai","akhir","jemput"].forEach(i=>$(i).value="");sinkron();atur();$("err").textContent="";$("lokasiInfo").textContent="";
+function kosongkanForm(){window.resetLokasi?.();document.querySelectorAll("#f [name=jenis]").forEach(r=>{r.checked=false;delete r.dataset.tadi});["unit","mulai","akhir","jemput"].forEach(i=>$(i).value="");kunciJ="";sinkron();atur();$("err").textContent="";$("lokasiInfo").textContent="";
 document.querySelectorAll("[data-l]").forEach(x=>x.className="");$("unit").dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()}
 /* kendaraan yang bentrok dengan tanggal pilihan langsung ditandai */
 function tandaBentrok(){const u=$("unit").value,a=$("mulai").value,b=$("akhir").value,kotak=$("bukaMobil").parentElement;let n=kotak.querySelector(":scope>.dibatalkan");
@@ -1414,7 +1427,13 @@ if(u&&a&&b>a&&sisaUnit(u,a,b)<1){$("unit").value="";sinkron();if(!n){n=el("small
 else if(n&&($("unit").value||!a||!b))n.remove()}
 const daftarTombol=[];
 function segarTanggal(){daftarTombol.forEach(([i,b])=>{const t=i.value?"✓ "+new Date(i.value).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Pilih tanggal dan jam";
-if(b.textContent!==t)b.textContent=t;b.classList.toggle("terisi",!!i.value)})}
+if(b.textContent!==t)b.textContent=t;b.classList.toggle("terisi",!!i.value)});document.querySelectorAll(".reset-tgl").forEach(b=>b.hidden=!($("mulai").value||$("akhir").value))}
+/* mengosongkan tanggal di formulir dan di bagian armada */
+function hapusTanggal(){["mulai","akhir","c_mulai","c_akhir"].forEach(i=>{if($(i))$(i).value=""});["mulai","akhir"].forEach(i=>{$(i).dispatchEvent(new Event("change",{bubbles:true}));$(i).parentElement.classList.remove("sudah")});segarTanggal()}
+function tombolReset(lalu){const b=tbl(["Reset",()=>{hapusTanggal();lalu&&lalu()},"in reset-tgl"]);b.hidden=!($("mulai").value||$("akhir").value);b.setAttribute("aria-label","Reset tanggal");return b}
+/* keterangan jadwal yang sedang dipakai menyaring daftar kendaraan */
+function jadwalAktif(){const d=el("div","","jadwal-aktif"),t=i=>$(i).value?new Date($(i).value).toLocaleString(document.documentElement.lang=="en"?"en-GB":"id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"…";
+d.hidden=!($("mulai").value||$("akhir").value);d.append(el("span","Jadwal: "+t("mulai")+" – "+t("akhir")),tombolReset(()=>daftar(true)));return d}
 /* memasang pemilih tanggal pada pasangan isian mulai dan selesai */
 function pasangJadwal(mulai,akhir){
 const set=(i,v)=>{i.value=v;i.dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()};
@@ -1423,6 +1442,7 @@ const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(
 const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>set(akhir,v))};
 [[mulai,bukaMulai],[akhir,bukaAkhir]].forEach(([i,f])=>{i.type="hidden";const b=tbl(["",f,"tombol-tgl"]);i.after(b);daftarTombol.push([i,b])});segarTanggal()}
 pasangJadwal($("mulai"),$("akhir"));
+$("akhir").parentElement.append(tombolReset());$("c_akhir")?.parentElement.append(tombolReset());
 if($("c_mulai")){
 /* isian tanggal di bagian armada memakai pemilih yang sama */
 const a=$("c_mulai"),b=$("c_akhir");pasangJadwal(a,b)}
