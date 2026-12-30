@@ -9,7 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/api/gambar?jenis=ikon&v=2">
 <link rel="apple-touch-icon" href="/api/gambar?jenis=ikon&v=2">
-<link rel="stylesheet" href="/css/style.css?v=38">
+<link rel="stylesheet" href="/css/style.css?v=43">
 <meta name="claude:search" content="Contoh website rental mobil mewah di Malinau dengan latar video, daftar armada, dan formulir pesan lewat WhatsApp. Bertema gelap dengan aksen emas.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -22,7 +22,7 @@ if(!location.pathname.startsWith('/admin')){document.documentElement.classList.a
 <div class="bar"><nav class="w"><a class="logo" href="#">Malinau Prestige</a><a class="cc" id="cc" href="#pesan">Layanan pelanggan<br><b>Chat WhatsApp</b></a><button type="button" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button><div class="menu" id="menu"><details id="produk"><summary>Produk ▾</summary><div><a href="#pesan" data-pr="Dengan sopir">Mobil dengan sopir</a><a href="#pesan" data-pr="Lepas kunci">Mobil tanpa sopir</a><a href="#pesan" data-pr="Motor">Motor</a><a href="#pesan" data-pr="wa">Sewa bulanan atau proyek</a></div></details><a href="#armada">Armada</a><a href="#tentang">Tentang Kami</a><a href="#layanan">Layanan</a><a href="#antar">Antar Jemput</a><a href="#wisata">Wisata</a><a href="#faq">FAQ</a><a href="#cek">Cek Pesanan</a></div><a class="btn" href="#pesan">Pesan</a></nav></div>
 <header class="hero"><div class="tirai"></div>
 <div class="isi w"><div class="kecil">SEWA MOBIL & MOTOR MALINAU</div><h1>Kendaraan nyaman untuk <span>dinas dan keluarga</span></h1><p>Sewa mobil dan motor. Mobil bisa dengan sopir, dijemput di bandara, pelabuhan, atau alamat Anda. Lepas kunci, ambil di kantor rental kami.</p><a class="btn" href="#armada">Lihat Armada →</a><a class="btn line" id="chat" href="#pesan">Chat WhatsApp</a></div></header>
-<script src="/js/config.js?v=38"></script>
+<script src="/js/config.js?v=43"></script>
 <script>
 /* video latar langsung dimuat, tidak menunggu seluruh data */
 (()=>{if(location.pathname.startsWith('/admin'))return;const h=document.querySelector('header.hero');
@@ -37,7 +37,7 @@ if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?se
 </script>
 <main>
 <section class="w" id="pesan"><form id="f" novalidate>
-<div class="pilihan"><label><input type="radio" name="jenis" value="Dengan sopir" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7M10 15l2 3 2-3"/></svg><span><b>Dengan Sopir</b><small>Kami jemput, Anda tinggal duduk</small></span></label><label><input type="radio" name="jenis" value="Lepas kunci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span><b>Tanpa Sopir</b><small>Ambil di kantor, bawa sendiri</small></span></label></div>
+<div class="pilihan"><label><input type="radio" name="jenis" value="Dengan sopir" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7M10 15l2 3 2-3"/></svg><span><b>Dengan Sopir</b><small>Kami jemput, Anda tinggal duduk</small></span></label><label><input type="radio" name="jenis" value="Lepas kunci" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg><span><b>Tanpa Sopir</b><small>Ambil di kantor, bawa sendiri</small></span></label></div>
 <div class="g" id="isian"><div id="kantor" hidden><div><small>PENGAMBILAN &amp; PENGEMBALIAN</small><strong>Kantor Rental Malinau Prestige</strong><span>Alamat lengkap dan jam buka dikonfirmasi admin</span></div><div class="siap"><b>Wajib dibawa saat ambil mobil</b><ul><li>KTP asli</li><li>SIM A yang masih berlaku</li></ul></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Malinau">Petunjuk Arah</a></div><label class="f">NAMA<input id="nama" placeholder="Nama Anda"></label><label class="f">NOMOR WHATSAPP<input id="hp" type="tel" inputmode="numeric" maxlength="14" placeholder="08xxxxxxxxxx" oninput="this.value=this.value.replace(/\D/g,'')"></label><div id="wj"><div class="jdl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><label for="jemput" id="lj">Titik jemput</label></div><div class="chip"><button type="button" data-l="Bandara R.A. Bessing">Bandara</button><button type="button" data-l="Pelabuhan Speedboat Malinau">Pelabuhan</button><button type="button" data-l="">Alamat lain</button></div><div id="aksiTitik"><button type="button" id="lokasiSaya"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><b>Lokasi saya</b><small>Otomatis dari GPS</small></button><button type="button" id="pilihPeta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><b>Pilih di peta</b><small>Taruh pin sendiri</small></button></div><div class="cari"><input id="jemput" placeholder="Tulis alamat atau tempel tautan Google Maps"><a id="peta" class="btn" target="_blank" rel="noopener" href="#">Cek di Maps</a></div><small id="lokasiInfo" role="status"></small></div><div class="f">KENDARAAN<button type="button" id="bukaMobil" class="in wide" style="border:0;padding:4px 0;margin:0;text-align:left;font-weight:600;cursor:pointer">Pilih mobil atau motor… ▾</button><button type="button" id="gantiMobil" hidden>Ganti kendaraan</button><select id="unit" hidden><option value="">Pilih mobil…</option></select></div><label class="f">TANGGAL MULAI<input type="datetime-local" id="mulai"></label><label class="f">TANGGAL SELESAI<input type="datetime-local" id="akhir"></label><button class="btn">Pesan Sekarang</button></div><p id="err" role="alert"></p></form></section>
 <section class="gelap" id="armada"><div class="w"><h2>Armada untuk setiap kebutuhan</h2><div class="pil" id="kat"></div>
 <div class="panggung"><div class="foto" id="foto"></div><div class="bawah"><div><small id="jn"></small><h3 id="nm"></h3><span id="hg"></span></div><div><button class="bulat" id="kiri" aria-label="Sebelumnya">‹</button> <button class="bulat" id="kanan" aria-label="Berikutnya">›</button> <button class="bulat" id="lihat" type="button">Lihat Detail</button> <a class="btn" href="#pesan" id="pilih">Pesan Unit Ini</a></div></div></div><div class="ths" id="ths"></div></div></section>
@@ -99,7 +99,7 @@ if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?se
 
 
 
-<script src="/js/cloud.js?v=38"></script>
+<script src="/js/cloud.js?v=43"></script>
 
 </body></html>
 

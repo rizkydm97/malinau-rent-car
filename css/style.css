@@ -1104,7 +1104,7 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #antarMotor>strong{grid-column:1/-1;flex-basis:100%;font-size:1rem}
 #isian.belum-lokasi #kantor,#isian.belum-lokasi #wj{display:none!important}
 #antarMotor.kurang-isi{outline:2px solid #c62828;outline-offset:4px;border-radius:12px}#antarMotor>.salah{grid-column:1/-1;flex-basis:100%;color:#c62828}
-.ringkas-lokasi{grid-column:1/-1;margin:12px 0;padding:12px 14px;border-radius:12px;background:#e8f2ff;color:#0b2a63;font-weight:700}
+.ringkas-lokasi{grid-column:1/-1;margin:12px 0;padding:10px 14px;border:1px solid var(--ln);border-left:4px solid var(--blue);border-radius:8px;font-weight:600;font-size:.92rem}.ringkas-lokasi[hidden]{display:none}
 .aksi-unit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.aksi-unit[hidden]{display:none}
 .aksi-unit>button{width:100%!important;min-width:0;min-height:42px;margin:0!important;padding:8px 4px!important;box-sizing:border-box;border-radius:10px}
 .aksi-unit>.hapus-unit{background:#fff;color:#c62828;border:1px solid #d5dbe6;font:700 .9rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
@@ -1112,3 +1112,11 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 @media(max-width:420px){#admin [data-p=set],#admin [data-p=set] :is(.petunjuk,.lipat,summary,.c,label,input,select,textarea){min-width:0!important;max-width:100%;box-sizing:border-box}#admin [data-p=set]{grid-template-columns:minmax(0,1fr)!important;width:100%}#admin [data-p=set] h2{flex-wrap:wrap}}
 @media(max-width:360px){#admin .am-atasan .am-status{position:static;display:inline-block;margin:8px 12px 0}}
 @media(max-width:420px){#admin.adm [data-p=set] details.lipat>.c{grid-template-columns:minmax(0,1fr)!important}}
+
+#f .pilihan.kurang-isi{outline:2px solid #c62828;outline-offset:4px;border-radius:12px}#f .pilihan>.salah{grid-column:1/-1;color:#c62828}
+
+.am-daftar{max-height:min(360px,55vh);overflow:auto;margin-top:8px}
+.am-panel .am-daftar>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 8px;padding:10px 12px;text-align:left;background:#fff;color:#0d2250;border:1px solid #d5dbe6;border-radius:10px;cursor:pointer;font:inherit}
+.am-panel .am-daftar>button:hover,.am-panel .am-daftar>button:focus-visible{border-color:#0866df;background:#eef5ff}
+.am-daftar strong,.am-daftar small{display:block}.am-daftar small{color:#5b6b8c}.am-daftar i{font-style:normal;font-size:1.3rem;color:#0866df}
+.am-daftar em{flex:none;width:34px}.am-daftar em svg{width:100%;display:block;fill:none;stroke:#0866df;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.am-panel .am-daftar>button>span{flex:1;min-width:0}

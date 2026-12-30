@@ -7,14 +7,18 @@ const buat=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e
 const atas=buat('div','am-atas'),lonceng=buat('button','am-lonceng'),angka=buat('b'),panel=buat('div','am-panel'),teks=buat('div');
 lonceng.type='button';lonceng.setAttribute('aria-label','Notifikasi pesanan');
 lonceng.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg>';lonceng.append(angka);
-const lihat=buat('button','btn','Lihat pesanan');lihat.type='button';panel.append(teks,lihat);panel.hidden=true;
+const daftar=buat('div','am-daftar');panel.append(teks,daftar);panel.hidden=true;
 atas.append(lonceng,buat('span','am-siapa','Admin Rental'),panel);adm.querySelector('.isiadm').prepend(atas);
-const sumber=adm.querySelector('.isiadm>.baru'),jumlah=adm.querySelector('aside .lencana');
-function segar(){const n=jumlah&&!jumlah.hidden?+jumlah.textContent:0;angka.textContent=n;angka.hidden=!n;lihat.hidden=!n;
-  teks.textContent=n?n+' pesanan baru: '+(sumber.querySelector('small')?.textContent||''):'Belum ada pesanan baru.'}
+const jumlah=adm.querySelector('aside .lencana');
+function segar(){const n=jumlah&&!jumlah.hidden?+jumlah.textContent:0;angka.textContent=n;angka.hidden=!n;
+  const baru=P.filter(p=>p.status=='Menunggu').reverse();
+  teks.textContent=baru.length?baru.length+' pesanan baru. Pilih untuk melihat detail.':'Belum ada pesanan baru.';
+  daftar.replaceChildren(...baru.map(p=>{const b=buat('button'),isi=buat('span'),motor=(M.find(m=>m[0]==p.unit)||[])[1]=='Motor';b.type='button';
+    isi.append(buat('strong','',p.nama+' · '+p.unit),buat('small','','Mulai '+new Date(p.mulai).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
+    const ik=buat('em');ik.title=motor?'Motor':'Mobil';ik.innerHTML='<svg viewBox="0 0 24 16" aria-hidden="true">'+(motor?'<circle cx="4.5" cy="11" r="3.5"/><circle cx="19.5" cy="11" r="3.5"/><path d="M4.5 11L9 8.5h4.5L16 3l3.5 8M14.5 1.5H17M2 5l6 1.5"/>':'<path d="M2 12V8l3-1 3-5h8l3 5 3 1v4h-2M7 12h10M6 7h12"/><circle cx="5" cy="12.5" r="2"/><circle cx="19" cy="12.5" r="2"/>')+'</svg>';
+    b.append(ik,isi,buat('i','','›'));b.onclick=()=>{panel.hidden=true;window.amBukaPesanan(p.kode)};return b}))}
 if(jumlah)new MutationObserver(segar).observe(jumlah,{childList:true,attributes:true});segar();
-lonceng.onclick=e=>{e.stopPropagation();panel.hidden=!panel.hidden};
-lihat.onclick=()=>{panel.hidden=true;sumber.querySelector('button').click()};
+lonceng.onclick=e=>{e.stopPropagation();segar();panel.hidden=!panel.hidden};
 document.addEventListener('click',e=>{if(!panel.contains(e.target))panel.hidden=true});
 
 /* pengaturan: semua bagian jadi kartu lipat yang sama */
