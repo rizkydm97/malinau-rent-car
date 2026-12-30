@@ -1058,3 +1058,9 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 
 .surat h4.jr{margin:20px 0 8px;padding-left:10px;border-left:4px solid #0b72c9;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:#0d1b30}
 .surat .riw{width:100%;border-collapse:collapse;font-size:.82em}.surat .riw th,.surat .riw td{padding:7px 8px;vertical-align:top;border-color:#d5dce8}.surat .riw th{background:#0d1b30;color:#fff;white-space:nowrap}.surat .riw td:first-child,.surat .riw th:first-child{width:28px;text-align:center}.surat .riw .tot td:first-child{text-align:right}.surat .riw tr{break-inside:avoid}
+
+#lapis .salah,#lapis .am-bayar .in.salah{border:2px solid #d00d1f;background:#fff1f1}.am-bayar .ket.lebih,.am-bayar .ket.kurang{padding:8px 12px;border-radius:8px}.am-bayar .ket.lebih{background:#fde8e8;color:#b3261e}.am-bayar .ket.kurang{background:#fff0d9;color:#8a5200}.am-bayar .ket.pas{color:#117a3d}
+.am-bayar .bd .sisa.hutang{background:#fde8e8;color:#b3261e}.am-bayar .bd .sisa.hutang .gb{background:#d00d1f;color:#fff}
+.am-utang{display:block;margin-top:4px;color:#b3261e;font-weight:700}
+@media(max-height:800px) and (min-width:641px){#lapis:has(.am-bayar){padding-block:8px}.am-bayar .bk{padding-block:10px}.am-bayar .bb{padding-top:10px;padding-bottom:18px}.am-bayar .br{padding:8px}.am-bayar .br img{height:40px}.am-bayar .bd{margin:8px 0}.am-bayar .bd>div{padding:8px 12px}#lapis .am-bayar label{margin-top:6px}.am-bayar .judul{margin-bottom:2px}#lapis .am-bayar .in{min-height:36px;padding-block:6px}#lapis .am-bayar textarea.in{height:36px}.am-bayar .bt{margin-top:10px}#lapis .am-bayar .bt button{min-height:40px}}
+@media(max-height:800px) and (min-width:641px){.am-bayar .am-rp::after{bottom:5px;padding:2px 10px}}

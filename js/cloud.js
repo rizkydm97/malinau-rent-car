@@ -40,9 +40,9 @@ function login(){return new Promise(ok=>{
 const terkirim={};
 let disentuh=0,kotakOk,waktuOk;
 for(const e of ['click','change'])addEventListener(e,()=>disentuh=Date.now(),true);
-function tersimpan(){if(Date.now()-disentuh>60000)return;
+function tersimpan(teks){if(Date.now()-disentuh>60000)return;
   if(!kotakOk){kotakOk=document.createElement('div');kotakOk.className='am-tersimpan';kotakOk.setAttribute('role','status');document.body.append(kotakOk)}
-  kotakOk.textContent='✓ Tersimpan';kotakOk.hidden=false;clearTimeout(waktuOk);waktuOk=setTimeout(()=>kotakOk.hidden=true,2500)}
+  kotakOk.textContent=teks||'✓ Tersimpan';kotakOk.hidden=false;clearTimeout(waktuOk);waktuOk=setTimeout(()=>kotakOk.hidden=true,teks?60000:2500)}
 async function ambilPesanan(){
   if(ADM){
     const rows=await api('/rest/v1/rental_pesanan?select=data&order=dibuat.asc');
@@ -55,18 +55,20 @@ async function ambilPesanan(){
 }
 
 async function kirim(list){
+  let ok=true;
   for(const p of list){
     if(!p.kode||p.kode=='MP-CONTOH')continue;
     const baru=JSON.stringify(p),lama=terkirim[p.kode];if(baru==lama)continue;terkirim[p.kode]=baru;
     try{
-      if(ADM){await api('/rest/v1/rental_pesanan?on_conflict=kode',{kode:p.kode,data:p},{headers:{Prefer:'resolution=merge-duplicates'}});tersimpan()}
+      if(ADM){tersimpan('⏳ Menyimpan…');await api('/rest/v1/rental_pesanan?on_conflict=kode',{kode:p.kode,data:p},{headers:{Prefer:'resolution=merge-duplicates'}});tersimpan()}
       else if(!lama)await api('/rest/v1/rpc/rental_kirim_pesanan',{p});
       else{
         if(p.status=='Batal')await api('/rest/v1/rpc/rental_batal_pesanan',{p_kode:p.kode});
         if(p.berkas)await api('/rest/v1/rpc/rental_unggah_berkas',{p_kode:p.kode,p_berkas:p.berkas});
       }
-    }catch(e){terkirim[p.kode]=lama;gagal(e)}
+    }catch(e){ok=false;terkirim[p.kode]=lama;if(kotakOk)kotakOk.hidden=true;gagal(e)}
   }
+  return ok;
 }
 function simpanKonten(k,v){
   if(!ADM)return;
@@ -86,7 +88,7 @@ Storage.prototype.setItem=function(k,v){
   if(this!==localStorage)return set.call(this,k,v);
   tulis(k,String(v));
   if(KONTEN.includes(k))simpanKonten(k,String(v));
-  if(k=='pesanan')kirim(JSON.parse(v));
+  if(k=='pesanan')window.kirimanPesanan=kirim(JSON.parse(v));
 };
 Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);del.call(this,k);if(this===localStorage&&KONTEN.includes(k))simpanKonten(k,null)};
 
@@ -94,7 +96,7 @@ Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);de
 for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
   const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
-if(ADM){const s=document.createElement('script');s.src='/js/admin.js?v=7';s.async=false;document.body.append(s)}
+if(ADM){const s=document.createElement('script');s.src='/js/admin.js?v=8';s.async=false;document.body.append(s)}
 /* tombol keluar admin */
 const menu=ADM&&document.querySelector('#admin aside');
 if(menu){const k=document.createElement('button');k.type='button';k.className='am-keluar';k.textContent='Keluar';

@@ -122,7 +122,7 @@ let terbuka='';
       const sisa=new Date(p.akhir)-Date.now(),aktif=p.status=='Jalan',segera=aktif&&sisa<=36e5,hari=new Date(p.akhir).toDateString();
       const ket=segera?(sisa<0?'Terlambat':'Kurang dari 1 jam'):aktif&&hari==new Date().toDateString()?'Hari ini':aktif&&hari==new Date(Date.now()+864e5).toDateString()?'Besok':'';
       [[p.mulai,'mulai',''],[p.akhir,'balik'+(segera?' segera':''),ket]].forEach(([x,cls,k])=>{const d=buat('div','am-tgl '+cls,tanggal(x));d.append(buat('small','',new Date(x).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+(k?' · '+k:'')));r.insertCell().append(d)});
-      const sel=r.insertCell();sel.append(buat('span','am-st '+p.status,NAMA[p.status]));if(segera&&window.amWA){const a=window.amWA(p);a.className='am-tanda';a.textContent='🔔 WA pelanggan';sel.append(a)}r.append(buat('td','','Rp '+(+p.total||0).toLocaleString('id-ID')));
+      const sel=r.insertCell();sel.append(buat('span','am-st '+p.status,NAMA[p.status]));if(belumLunas(p))sel.append(buat('small','am-utang','Belum lunas: Rp '+(p.total-(p.bayar||0)).toLocaleString('id-ID')));if(segera&&window.amWA){const a=window.amWA(p);a.className='am-tanda';a.textContent='🔔 WA pelanggan';sel.append(a)}r.append(buat('td','','Rp '+(+p.total||0).toLocaleString('id-ID')));
       const b=buat('button','am-detail','Detail');b.type='button';b.onclick=buka;r.insertCell().append(b)});
     bungkus.replaceChildren(buat('p','am-legenda','Hijau = mulai disewa · Oranye = harus kembali · Merah = segera WA'),t);if(terbuka.startsWith(id))semua.filter(c=>c.classList.contains('buka')).forEach(detail);bungkus.hidden=!l.length;
     const tombol=(x,ke,mati)=>{const b=buat('button','',x);b.type='button';b.disabled=mati;b.onclick=()=>{hal=ke;susun()};return b};

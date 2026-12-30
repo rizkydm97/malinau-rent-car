@@ -111,9 +111,10 @@ r.append(h,el("p",`${p.nama} · ${p.hp||"-"} · ${p.unit} · ${tgl(p.mulai)} s.d
 const titik=p.jemput||p.antar;if(titik&&titik!=KANTOR){const a=el("a","Buka titik jemput/antar di Maps","titikMaps");a.target="_blank";a.rel="noopener";a.href=/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)/.test(titik)?titik:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(titik+" Malinau");r.append(el("p","Titik: "+titik),a)}aksi(p,r);return r}
 function isi(id,list,kosong){$(id).replaceChildren(...list);if(!list.length)$(id).append(el("p",kosong,"note"))}
 function tabStatus(){const fs=$("fs");let b=$("tabS");if(!b){b=el("div");b.id="tabS";fs.parentNode.before(b);fs.hidden=true;fs.value="Menunggu"}
-let h=$("tabH");if(!h){h=el("p");h.id="tabH";b.after(h)}h.textContent=PETUNJUK[fs.value];
-b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);const jml=P.filter(p=>(v=="Semua"||p.status==v)&&sesuaiTab(p.unit)).length;x.append(el("b",jml,v=="Menunggu"&&jml?"baru-merah":""));x.onclick=()=>{fs.value=v;admin()};return x}))}
-const PETUNJUK={Menunggu:"Cek data pelanggan, terima uang muka, lalu tekan Setujui.",Dikonfirmasi:"Cetak surat, minta tanda tangan, unggah fotonya, lalu serahkan kendaraan.",Jalan:"Saat kendaraan pulang, tekan Kendaraan sudah kembali.",Selesai:"Riwayat sewa yang sudah selesai.",Batal:"Pesanan yang dibatalkan.",Semua:"Semua pesanan dari semua tahap."};
+if(![...fs.options].some(o=>o.value=="Belum"))fs.add(new Option("Belum lunas","Belum"));let h=$("tabH");if(!h){h=el("p");h.id="tabH";b.after(h)}h.textContent=PETUNJUK[fs.value];
+b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Belum","Belum lunas"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);const jml=P.filter(p=>cocok(v,p)&&sesuaiTab(p.unit)).length;x.append(el("b",jml,(v=="Menunggu"||v=="Belum")&&jml?"baru-merah":""));x.onclick=()=>{fs.value=v;admin()};return x}))}
+const belumLunas=p=>p.status!="Batal"&&p.status!="Menunggu"&&p.total>(p.bayar||0),cocok=(v,p)=>v=="Semua"||(v=="Belum"?belumLunas(p):p.status==v);
+const PETUNJUK={Belum:"Pesanan yang pembayarannya belum lunas. Tekan Detail, lalu Catat pembayaran.",Menunggu:"Cek data pelanggan, terima uang muka, lalu tekan Setujui.",Dikonfirmasi:"Cetak surat, minta tanda tangan, unggah fotonya, lalu serahkan kendaraan.",Jalan:"Saat kendaraan pulang, tekan Kendaraan sudah kembali.",Selesai:"Riwayat sewa yang sudah selesai.",Batal:"Pesanan yang dibatalkan.",Semua:"Semua pesanan dari semua tahap."};
 function admin(){
 document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!=tab);document.querySelectorAll("[data-t]").forEach(x=>x.className=x.dataset.t==tab?"on":"");
 const done=P.filter(p=>p.status=="Selesai"),aktif=P.filter(p=>p.status!="Batal"&&p.status!="Selesai");
@@ -125,7 +126,7 @@ const dulu=["Menunggu","Jalan","Dikonfirmasi"];isi("dekat",[...aktif].reverse().
 tabStatus();
 const q=$("q").value.toLowerCase(),f=$("fs").value;
 const prio=["Jalan","Menunggu","Dikonfirmasi","Selesai","Batal"];
-isi("pesanan",[...P].reverse().filter(p=>(f=="Semua"||p.status==f)&&`${p.nama} ${p.kode} ${p.unit}`.toLowerCase().includes(q)).map(kartu),"Tidak ada pesanan.");
+isi("pesanan",[...P].reverse().filter(p=>cocok(f,p)&&`${p.nama} ${p.kode} ${p.unit}`.toLowerCase().includes(q)).map(kartu),"Tidak ada pesanan.");
 laporan();
 const hr=[...Array(14)].map((_,i)=>hariIni(i)),baris=(t,a)=>{const r=el("tr");r.append(...a.map(x=>el(t,x)));return r};
 $("tbl").replaceChildren(baris("th",["Kendaraan",...hr.map((d,i)=>i?new Date(d+"T12:00").toLocaleDateString("id-ID",{weekday:"short",day:"numeric"}):"Hari ini")]),...M.map(m=>{const r=baris("td",[m[0],...hr.map(()=>"")]);hr.forEach((d,i)=>{const l=P.filter(p=>p.unit==m[0]&&p.status!="Batal"&&p.status!="Selesai").filter(p=>{const x=masaPakai(p);return x.mulai.slice(0,10)<=d&&x.akhir.slice(0,10)>=d});if(l.length){r.cells[i+1].className="isi1";r.cells[i+1].textContent=jumlahUnit(m)>1?l.length+"/"+jumlahUnit(m):(l[0].nama||"Terpakai").split(" ")[0];r.cells[i+1].title=l.map(p=>p.nama+" · "+p.kode).join(", ")}});return r}));
@@ -1435,21 +1436,31 @@ function isianCara(){const lc=buatP("label",{textContent:"Cara bayar"}),c=el("se
 let nama="";try{nama=localStorage.getItem("penerima")||""}catch(e){}
 const lo=buatP("label",{textContent:"Diterima oleh (nama admin)"}),o=buatP("input",{className:"in wide",value:nama});lo.append(o);
 const lk=buatP("label",{textContent:"Catatan (opsional, misalnya bank pengirim)"}),k=buatP("textarea",{className:"in wide",rows:2,placeholder:"Tambahkan catatan jika ada..."});lk.append(k);o.placeholder="Ketik nama admin";
-return{el:[lc,lo,lk],kurang:()=>!c.value?"Pilih cara bayar.":!o.value.trim()?"Isi nama penerima uang.":"",nilai:()=>({cara:c.value,oleh:o.value.trim(),catatan:k.value.trim()})}}
+return{el:[lc,lo,lk],kurang:()=>!c.value?tandai(c,"Cara bayar belum dipilih."):!o.value.trim()?tandai(o,"Nama penerima uang belum diisi."):"",nilai:()=>({cara:c.value,oleh:o.value.trim(),catatan:k.value.trim()})}}
+/* isian yang salah: diberi garis merah lalu layar diarahkan ke sana */
+function tandai(x,pesan){x.classList.add("salah");x.setAttribute("aria-invalid","true");const lepas=()=>{x.classList.remove("salah");x.removeAttribute("aria-invalid")};x.addEventListener("input",lepas,{once:true});x.addEventListener("change",lepas,{once:true});x.scrollIntoView({block:"center",behavior:"smooth"});x.focus({preventScroll:true});return pesan}
+const cekJumlah=(i,sisa)=>{const n=+i.value;return !(n>0)?tandai(i,"Jumlah uang belum diisi."):n>sisa?tandai(i,"Jumlah melebihi sisa "+rp(sisa)+", tidak bisa disimpan."):""};
+/* tombol menunggu jawaban server; kalau gagal, jendela tetap terbuka dan bisa dikirim lagi */
+async function simpanTunggu(kode,ubah,tombol,err){if(tombol.disabled)return;const asal=[...tombol.childNodes];tombol.disabled=true;err.textContent="";tombol.textContent="⏳ Menyimpan…";await new Promise(r=>setTimeout(r,30));
+ubahPesanan(kode,ubah);const salinan=JSON.stringify(P.find(x=>x.kode==kode));let ok=await window.kirimanPesanan;
+if(ok!==false)return tutup();
+err.textContent="BELUM tersimpan ke server. Periksa internet, lalu tekan Coba kirim lagi.";tombol.textContent="Coba kirim lagi";tombol.disabled=false;
+tombol.onclick=async()=>{tombol.disabled=true;tombol.textContent="⏳ Menyimpan…";const n=P.findIndex(x=>x.kode==kode);if(n>=0)P[n]=JSON.parse(salinan);simpan("pesanan",P);if(await window.kirimanPesanan!==false){admin();return tutup()}tombol.textContent="Coba kirim lagi";tombol.disabled=false}}
+
 /* jendela Catat Pembayaran */
-const GB={dompet:"M3 6h15v3M3 6v13h18V9H3M15 14h3",orang:"M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0",sudah:"M5 5h14v16H5zM8 3v4M16 3v4M8 11h8M8 15h8",cek:"M5 13l4 4 10-10",uang:"M3 7h18v10H3zM12 9a3 3 0 100 6 3 3 0 000-6z",kartu:"M3 6h18v13H3zM3 10h18",catat:"M5 4h14v17H5zM8 9h8M8 13h8M8 17h5",simpan:"M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7",batal:"M6 6l12 12M18 6L6 18"};
+const GB={awas:"M12 3l10 18H2zM12 10v5M12 18v.5",dompet:"M3 6h15v3M3 6v13h18V9H3M15 14h3",orang:"M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0",sudah:"M5 5h14v16H5zM8 3v4M16 3v4M8 11h8M8 15h8",cek:"M5 13l4 4 10-10",uang:"M3 7h18v10H3zM12 9a3 3 0 100 6 3 3 0 000-6z",kartu:"M3 6h18v13H3zM3 10h18",catat:"M5 4h14v17H5zM8 9h8M8 13h8M8 17h5",simpan:"M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7",batal:"M6 6l12 12M18 6L6 18"};
 const gb=n=>{const s=el("span","","gb");s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GB[n]}"/></svg>`;return s};
 function catatBayar(p){const sisa=sisaBayar(p),[l,i]=isianRp("Jumlah dibayar sekarang (Rp)",""),f=isianCara(),err=el("p","","pk-pesan"),ket=el("p","","ket");
 err.setAttribute("role","alert");i.placeholder="Masukkan jumlah pembayaran";l.classList.add("am-rp");
-i.oninput=()=>{const n=+i.value;ket.textContent=n>0&&n<=sisa?`Dicatat sebagai: ${jenisBayar(p.bayar||0,n,p.total)}. Sisa setelah ini: ${rp(sisa-n)}`:""};
+i.oninput=()=>{const n=+i.value;ket.className="ket "+(n>sisa?"lebih":n&&n<sisa?"kurang":"pas");ket.textContent=!n?"":n>sisa?`Jumlah melebihi sisa ${rp(sisa)}. Tidak bisa disimpan.`:n<sisa?`Pembayaran masih kurang ${rp(sisa-n)}. Akan dicatat sebagai ${jenisBayar(p.bayar||0,n,p.total)}.`:`Pas. Akan dicatat sebagai ${jenisBayar(p.bayar||0,n,p.total)}, sisa Rp 0.`};
 const isian=[[l,"uang",1],[f.el[0],"kartu",1],[f.el[1],"orang",1],[f.el[2],"catat",0]].map(([x,n,wajib])=>{const teks=x.firstChild,j=el("span","","judul");j.append(gb(n),teks.textContent);if(wajib)j.append(el("em"," *"));teks.replaceWith(j);return x});
 const kepala=el("div","","bk"),judul=el("div");judul.append(el("h2","Catat Pembayaran"),el("p","Masukkan detail pembayaran penyewa"));kepala.append(gb("dompet"),judul);
 const sel=(nama,nilai,ket)=>{const d=el("div");d.append(el("small",nama),el("b",nilai));if(ket)d.append(el("span",ket));return d};
 const m=M.find(x=>x[0]==p.unit),ringkas=el("div","","br"),penyewa=sel("Penyewa",p.nama),unit=el("div");
 penyewa.prepend(gb("orang"));if(m&&m[5]){const g=buatP("img",{src:m[5],alt:""});unit.append(g)}const teksUnit=el("div");teksUnit.append(el("b",p.unit),el("span",p.plat||p.kode));unit.append(teksUnit);ringkas.append(penyewa,unit,sel("Total Sewa",rp(p.total)));
 const kotak=(c,n,nama,nilai)=>{const d=el("div","",c),t=el("div");t.append(el("small",nama),el("b",nilai));d.append(gb(n),t);return d},dua=el("div","","bd");
-dua.append(kotak("sudah","sudah","Sudah Dibayar",rp(p.bayar||0)),kotak("sisa","cek","Sisa Pembayaran",rp(sisa)));
-const simpanT=tbl(["Simpan Pembayaran",()=>{const n=+i.value,q=P.find(x=>x.kode==p.kode);if(!q)return;const salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(q)?"Jumlah melebihi sisa "+rp(sisaBayar(q))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>tambahBayar(q,n,f.nilai(),q.total));tutup()}]),batalT=tbl(["Batal",tutup,"in"]);
+dua.append(kotak("sudah","sudah","Sudah Dibayar",rp(p.bayar||0)),sisa?kotak("sisa hutang","awas","Belum Lunas, Sisa",rp(sisa)):kotak("sisa","cek","Lunas, Sisa",rp(0)));
+const simpanT=tbl(["Simpan Pembayaran",()=>{const n=+i.value,q=P.find(x=>x.kode==p.kode);if(!q)return;const salah=cekJumlah(i,sisaBayar(q))||f.kurang();if(salah)return err.textContent=salah;simpanTunggu(p.kode,q=>tambahBayar(q,n,f.nilai(),q.total),simpanT,err)}]),batalT=tbl(["Batal",tutup,"in"]);
 simpanT.prepend(gb("simpan"));batalT.prepend(gb("batal"));const kaki=el("div","","bt");kaki.append(batalT,simpanT);
 const badan=el("div","","bb"),w=el("div","","am-bayar");badan.append(ringkas,dua,isian[0],ket,...isian.slice(1),err,kaki);w.append(kepala,badan);buka(w)}
 function batalBayar(p,ke){const r=daftarBayar(p)[ke],l=buatP("label",{textContent:"Alasan dibatalkan"}),i=buatP("input",{className:"in wide"}),err=el("p","","pk-pesan");l.append(i);
@@ -1461,7 +1472,7 @@ if(!r.batal&&p.status!="Batal"){const t=el("button","Batalkan","am-koreksi");t.t
 function statusSurat(p){const i=p.scanInfo;return el("div",p.scan?"✓ Surat bertanda tangan SUDAH diunggah"+(i?` (${i.nama}, ${waktu(i.waktu)})`:""):"✗ Surat bertanda tangan BELUM diunggah","am-surat "+(p.scan?"sudah":"belum"))}
 
 function setujui(p){const [l,i]=isianRp("Uang yang sudah diterima (Rp)",p.dp||Math.min(p.total,dpUntuk(p.unit))),err=el("p","","pk-pesan"),f=isianCara();
-buka(el("h2","Setujui pesanan"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),l,...f.el,err,tbl(["Terima uang dan setujui",()=>{const n=+i.value,salah=!(n>0)?"Isi jumlah uang yang diterima.":n>sisaBayar(p)?"Jumlah melebihi sisa "+rp(sisaBayar(p))+".":f.kurang();if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>{if(!(q.bayar>0))delete q.riwayat;tambahBayar(q,n,f.nilai(),q.total);q.status="Dikonfirmasi"});tutup()}]),tbl(["Batal",tutup,"in"]))}
+buka(el("h2","Setujui pesanan"),el("p",`${p.nama} · ${p.unit}`),barisRp("Total sewa",rp(p.total)),l,...f.el,err,tbl(["Terima uang dan setujui",function(){const n=+i.value,salah=cekJumlah(i,sisaBayar(p))||f.kurang();if(salah)return err.textContent=salah;simpanTunggu(p.kode,q=>{if(!(q.bayar>0))delete q.riwayat;tambahBayar(q,n,f.nilai(),q.total);q.status="Dikonfirmasi"},this,err)}]),tbl(["Batal",tutup,"in"]))}
 
 function serahkan(p){const m=M.find(m=>m[0]==p.unit),luar=P.filter(x=>x.unit==p.unit&&x.status=="Jalan");
 if(m&&luar.length>=jumlahUnit(m))return buka(el("h2","Kendaraan belum kembali"),el("p",`${p.unit} masih dipakai ${luar.map(x=>x.nama+" ("+x.kode+")").join(", ")}. Selesaikan pengembaliannya dulu.`),tbl(["Tutup",tutup]));
@@ -1477,7 +1488,7 @@ const f=isianCara(),err=el("p","","pk-pesan");f.el.forEach(x=>x.hidden=!kurang);
 const isi=[el("h2","Kendaraan kembali"),el("p",`${p.unit} · ${p.nama}`),barisRp("Batas kembali",waktu(p.akhir)),barisRp("Kembali sekarang",waktu(Date.now())),barisRp("Terlambat",jam?jam+" jam":"Tidak"),barisRp("Biaya sewa",rp(p.total))];
 if(jam)isi.push(barisRp("Denda",denda?rp(denda):"Denda per jam belum diisi di Pengaturan"));
 isi.push(barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa yang harus dibayar",rp(kurang),"tebal"),l,...f.el,err,
-tbl(["Selesai, kendaraan sudah diterima",()=>{const n=Math.max(0,+i.value||0),salah=n>kurang?"Jumlah melebihi sisa "+rp(kurang)+".":n?f.kurang():"";if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>{if(q.status!="Jalan")return;q.total=total;if(denda)q.denda=denda;if(n)tambahBayar(q,n,f.nilai(),total);q.status="Selesai";q.kembali=hariIni(0)});tutup()}]),tbl(["Batal",tutup,"in"]));
+tbl(["Selesai, kendaraan sudah diterima",function(){const n=Math.max(0,+i.value||0),salah=n>kurang?cekJumlah(i,kurang):n?f.kurang():"";if(salah)return err.textContent=salah;simpanTunggu(p.kode,q=>{if(q.status!="Jalan")return;q.total=total;if(denda)q.denda=denda;if(n)tambahBayar(q,n,f.nilai(),total);q.status="Selesai";q.kembali=hariIni(0)},this,err)}]),tbl(["Batal",tutup,"in"]));
 buka(...isi)}
 
 /* file dipilih dulu, baru tersimpan setelah tombol Simpan ditekan. Disimpan di luar kartu agar tidak hilang saat daftar disegarkan */
@@ -1486,7 +1497,11 @@ function unggahSurat(p,info){const w=el("div","","am-berkas"),f=buatP("input",{t
 const tampil=()=>{const x=suratPilihan.get(p.kode);tunggu.hidden=!x;if(!x)return tunggu.replaceChildren();
 const tb=(t,fn,c)=>{const b=el("button",t,c);b.type="button";b.onclick=fn;return b};
 tunggu.replaceChildren(el("b",`File dipilih: ${x.nama}. BELUM disimpan.`),tb("Simpan surat",()=>{suratPilihan.delete(p.kode);ubahPesanan(p.kode,q=>{q.scan=x.data;q.scanInfo={nama:x.nama,waktu:new Date().toISOString()}})},"am-simpan"),tb("Lihat dulu",()=>lihatGambar(x.data,"Surat")),tb("Batal",()=>{suratPilihan.delete(p.kode);f.value="";tampil()}))};
-f.onchange=()=>{const x=f.files[0];info.textContent="";suratPilihan.delete(p.kode);tampil();if(!x)return;if(x.size>1e6)return info.textContent="File maksimal 1 MB.";const r=new FileReader();r.onload=()=>{suratPilihan.set(p.kode,{data:r.result,nama:x.name});gambarUlang()};r.onerror=()=>info.textContent="File gagal dibaca, coba lagi.";r.readAsDataURL(x)};
+f.onchange=()=>{const x=f.files[0];info.textContent="";suratPilihan.delete(p.kode);tampil();if(!x)return;const foto=x.type.startsWith("image/");if(x.size>(foto?15e6:1e6))return info.textContent=foto?"Foto maksimal 15 MB.":"File PDF maksimal 1 MB.";
+const pakai=data=>{if(data.length>14e5)return info.textContent="File masih terlalu besar, coba foto ulang.";suratPilihan.set(p.kode,{data,nama:x.name});gambarUlang()},gagalBaca=()=>info.textContent="File gagal dibaca, coba lagi.";
+const r=new FileReader();r.onerror=gagalBaca;r.onload=()=>{if(!foto)return pakai(r.result);
+/* foto diperkecil supaya cepat tersimpan */
+const g=new Image();g.onerror=gagalBaca;g.onload=()=>{const k=Math.min(1,1600/Math.max(g.width,g.height)),c=document.createElement("canvas");c.width=g.width*k;c.height=g.height*k;const z=c.getContext("2d");z.fillStyle="#fff";z.fillRect(0,0,c.width,c.height);z.drawImage(g,0,0,c.width,c.height);const kecil=c.toDataURL("image/jpeg",.75);pakai(kecil.length<r.result.length?kecil:r.result)};g.src=r.result};r.readAsDataURL(x)};
 /* kartu bisa sudah diganti saat file selesai dibaca */
 const gambarUlang=()=>w.isConnected?tampil():admin();
 w.append(el("span",p.scan?"Ganti surat bertanda tangan:":"Unggah surat yang sudah ditandatangani:"),f,tunggu,info);tampil();return w}
