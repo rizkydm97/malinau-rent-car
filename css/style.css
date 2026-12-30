@@ -1025,3 +1025,8 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 .am-waktu{display:flex;flex-direction:column;margin-top:4px}.am-sel .am-waktu b{font-size:.95rem}.am-waktu strong{color:#0857c9}
 .am-riwayat{margin-top:18px}.am-riwayat h5{margin:0 0 6px;font-size:1rem}.am-riwayat>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #dbe6f7}.am-riwayat small{display:block}.am-riwayat .batal b{text-decoration:line-through}
 #admin .am-riwayat .am-koreksi{width:auto;min-height:0;margin:0;padding:6px 12px;border:1px solid #c4372f;border-radius:8px;background:#fff;color:#b3261e;font-size:.8rem;cursor:pointer}
+
+#admin #tabK button{position:relative}#admin b.baru-merah{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:11px;background:#d92d20;color:#fff;font-size:.75rem;margin-left:8px}
+#admin .am-langkah{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#eef4ff;font-weight:600}
+.am-tunggu{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:12px;border:2px solid #e8a317;border-radius:10px;background:#fff8e8}.am-tunggu[hidden]{display:none}.am-tunggu b{flex:1 0 100%;overflow-wrap:anywhere}
+#admin .am-tunggu button{width:auto;margin:0;padding:10px 18px;border:1.5px solid #0857c9;border-radius:8px;background:#fff;color:#0857c9;font-weight:700;cursor:pointer}#admin .am-tunggu .am-simpan{background:#0857c9;color:#fff}

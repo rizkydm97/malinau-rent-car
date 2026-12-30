@@ -110,7 +110,7 @@ const titik=p.jemput||p.antar;if(titik&&titik!=KANTOR){const a=el("a","Buka titi
 function isi(id,list,kosong){$(id).replaceChildren(...list);if(!list.length)$(id).append(el("p",kosong,"note"))}
 function tabStatus(){const fs=$("fs");let b=$("tabS");if(!b){b=el("div");b.id="tabS";fs.parentNode.before(b);fs.hidden=true;fs.value="Menunggu"}
 let h=$("tabH");if(!h){h=el("p");h.id="tabH";b.after(h)}h.textContent=PETUNJUK[fs.value];
-b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);x.append(el("b",P.filter(p=>(v=="Semua"||p.status==v)&&sesuaiTab(p.unit)).length));x.onclick=()=>{fs.value=v;admin()};return x}))}
+b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);const jml=P.filter(p=>(v=="Semua"||p.status==v)&&sesuaiTab(p.unit)).length;x.append(el("b",jml,v=="Menunggu"&&jml?"baru-merah":""));x.onclick=()=>{fs.value=v;admin()};return x}))}
 const PETUNJUK={Menunggu:"Cek data pelanggan, terima uang muka, lalu tekan Setujui.",Dikonfirmasi:"Cetak surat, minta tanda tangan, unggah fotonya, lalu serahkan kendaraan.",Jalan:"Saat kendaraan pulang, tekan Kendaraan sudah kembali.",Selesai:"Riwayat sewa yang sudah selesai.",Batal:"Pesanan yang dibatalkan.",Semua:"Semua pesanan dari semua tahap."};
 function admin(){
 document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!=tab);document.querySelectorAll("[data-t]").forEach(x=>x.className=x.dataset.t==tab?"on":"");
@@ -1054,7 +1054,7 @@ function pisah(){const pakai=["cek","order","kal","arm"].includes(tab);bar.hidde
 if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),t=h&&(h.querySelector(":scope>.petunjuk")||h.querySelector(":scope>h2"));if(t&&t.nextElementSibling!=bar)t.after(bar)}
 const ini=nama(J=="Motor"),lain=pakai?nama(J!="Motor"):[];
 isi.querySelectorAll("#kelola>*,tr,#pesanan>*,#dekat>*,details .alat,li").forEach(e=>{const t=e.textContent+" "+[...e.querySelectorAll("input")].map(x=>x.value).join(" ");e.classList.toggle("lain",lain.some(n=>t.includes(n))&&!ini.some(n=>t.includes(n)))});
-bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length,t=b.dataset.v+(tab=="order"&&j?` (${j} baru)`:"");if(b.textContent!=t)b.textContent=t});
+bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length,t=b.dataset.v+(j?j:"");if(b.textContent!=t){b.textContent=b.dataset.v;if(j){const x=el("b",String(j),"baru-merah");x.title=j+" pesanan baru";b.append(x)}}});
 const k=$("bk");[...k.options].forEach(o=>o.hidden=o.disabled=(o.value=="Motor")!=(J=="Motor"));if(k.selectedOptions[0].disabled)k.value=J=="Motor"?"Motor":"MPV";
 $("bs").hidden=J=="Motor";if(J=="Motor")$("bs").value=2;else if($("bs").value=="2")$("bs").value=""}
 new MutationObserver(pisah).observe(isi,{childList:true,subtree:true});pisah()})();
@@ -1463,8 +1463,16 @@ isi.push(barisRp("Sudah dibayar",rp(p.bayar||0)),barisRp("Sisa yang harus dibaya
 tbl(["Selesai, kendaraan sudah diterima",()=>{const n=Math.max(0,+i.value||0),salah=n>kurang?"Jumlah melebihi sisa "+rp(kurang)+".":n?f.kurang():"";if(salah)return err.textContent=salah;ubahPesanan(p.kode,q=>{if(q.status!="Jalan")return;q.total=total;if(denda)q.denda=denda;if(n)tambahBayar(q,n,f.nilai(),total);q.status="Selesai";q.kembali=hariIni(0)});tutup()}]),tbl(["Batal",tutup,"in"]));
 buka(...isi)}
 
-function unggahSurat(p,info){const f=buatP("input",{type:"file",accept:"image/*,application/pdf",className:"in wide"});f.setAttribute("aria-label","Unggah surat bertanda tangan");
-f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>1e6)return info.textContent="File maksimal 1 MB.";const r=new FileReader();info.textContent="Sedang mengunggah...";r.onload=()=>ubahPesanan(p.kode,q=>{q.scan=r.result;q.scanInfo={nama:x.name,waktu:new Date().toISOString()}});r.onerror=()=>info.textContent="File gagal dibaca, coba lagi.";r.readAsDataURL(x)};return f}
+/* file dipilih dulu, baru tersimpan setelah tombol Simpan ditekan. Disimpan di luar kartu agar tidak hilang saat daftar disegarkan */
+const suratPilihan=new Map();
+function unggahSurat(p,info){const w=el("div","","am-berkas"),f=buatP("input",{type:"file",accept:"image/*,application/pdf",className:"in wide"}),tunggu=el("div","","am-tunggu");f.setAttribute("aria-label","Pilih surat bertanda tangan");
+const tampil=()=>{const x=suratPilihan.get(p.kode);tunggu.hidden=!x;if(!x)return tunggu.replaceChildren();
+const tb=(t,fn,c)=>{const b=el("button",t,c);b.type="button";b.onclick=fn;return b};
+tunggu.replaceChildren(el("b",`File dipilih: ${x.nama}. BELUM disimpan.`),tb("Simpan surat",()=>{suratPilihan.delete(p.kode);ubahPesanan(p.kode,q=>{q.scan=x.data;q.scanInfo={nama:x.nama,waktu:new Date().toISOString()}})},"am-simpan"),tb("Lihat dulu",()=>lihatGambar(x.data,"Surat")),tb("Batal",()=>{suratPilihan.delete(p.kode);f.value="";tampil()}))};
+f.onchange=()=>{const x=f.files[0];info.textContent="";suratPilihan.delete(p.kode);tampil();if(!x)return;if(x.size>1e6)return info.textContent="File maksimal 1 MB.";const r=new FileReader();r.onload=()=>{suratPilihan.set(p.kode,{data:r.result,nama:x.name});gambarUlang()};r.onerror=()=>info.textContent="File gagal dibaca, coba lagi.";r.readAsDataURL(x)};
+/* kartu bisa sudah diganti saat file selesai dibaca */
+const gambarUlang=()=>w.isConnected?tampil():admin();
+w.append(el("span",p.scan?"Ganti surat bertanda tangan:":"Unggah surat yang sudah ditandatangani:"),f,tunggu,info);tampil();return w}
 const lihatGambar=(src,nama)=>{const m=src.startsWith("data:image")?buatP("img",{alt:nama}):buatP("iframe");m.src=src;m.className="pindai";buka(tbl(["Tutup",tutup,"in"]),m)};
 
 kartu=p=>{const r=el("div","","c blk pk "+p.status),kepala=el("div","","pk-kepala"),siapa=el("div");
@@ -1480,7 +1488,7 @@ const aksi=el("div","","pk-aksi"),pesan=el("p","","pk-pesan");
 if(p.status=="Menunggu")aksi.append(tbl(["Setujui dan catat uang muka",()=>setujui(p)]));
 if(p.status=="Dikonfirmasi"){
 if(p.scan)aksi.append(tbl(["Serahkan kendaraan",()=>serahkan(p)]));
-else aksi.append(el("p","Sebelum diserahkan: cetak surat perjanjian, minta tanda tangan, lalu unggah fotonya.","pk-pesan"),tbl(["1. Cetak surat perjanjian",()=>surat(p),"in"]),el("small","2. Unggah surat yang sudah ditandatangani:"),unggahSurat(p,pesan),pesan)}
+}
 if(p.status=="Jalan")aksi.append(tbl(["Kendaraan sudah kembali",()=>terimaKembali(p)]));
 if(p.hp){const w=el("a","WhatsApp pelanggan","btn garis");w.target="_blank";w.rel="noopener";w.href=`https://wa.me/${p.hp.replace(/\D/g,"").replace(/^0/,"62")}?text=${encodeURIComponent(pesanPelanggan(p))}`;aksi.append(w)}
 r.append(aksi);
@@ -1492,7 +1500,8 @@ if(p.scan)dok.append(tbl(["Lihat surat bertanda tangan",()=>lihatGambar(p.scan,"
 Object.entries(p.berkas||{}).forEach(([k,src])=>dok.append(tbl(["Lihat "+(k=="bukti"?"bukti transfer":k.toUpperCase()),()=>lihatGambar(src,k),"in"])));
 d.append(dok);
 if(p.status!="Menunggu"&&p.status!="Batal")d.append(statusSurat(p));
-if(p.status=="Jalan"||p.scan&&p.status=="Dikonfirmasi")d.append(el("small",p.scan?"Ganti surat bertanda tangan:":"Unggah surat bertanda tangan:"),unggahSurat(p,pesan),pesan);
+if(p.status=="Dikonfirmasi"&&!p.scan)d.append(el("p","Sebelum diserahkan: tekan Surat perjanjian untuk mencetak, minta tanda tangan, lalu unggah fotonya dan tekan Simpan surat.","am-langkah"));
+if(p.status=="Jalan"||p.status=="Dikonfirmasi")d.append(unggahSurat(p,pesan));
 d.append(kotakRiwayat(p));
 if(p.status!="Batal"){if(p.status!="Menunggu"&&sisaBayar(p))d.append(tbl(["Catat pembayaran",()=>catatBayar(p),"in"]));
 [["nik","NIK penyewa"],["alamat","Alamat penyewa"]].forEach(([k,t])=>{const l=buatP("label",{textContent:t}),i=buatP("input",{className:"in wide",value:p[k]||""});l.append(i);i.onchange=()=>{const q=P.find(x=>x.kode==p.kode);q[k]=i.value.trim();simpan("pesanan",P)};d.append(l)})}

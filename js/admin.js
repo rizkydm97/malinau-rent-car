@@ -160,7 +160,7 @@ function detail(c){if(c.querySelector('.am-judul'))return;
       else if(/Batalkan/.test(n)){t.classList.add('bahaya');bar.append(t)}
       else{t.prepend(ikon(/Struk/.test(n)?'cetak':/Lihat/.test(n)?'mata':'dok'));if(/Surat perjanjian/.test(n))t.classList.add('utama');dok.append(t)}});
     d.querySelectorAll('label').forEach(l=>isian.append(l));
-    [...d.querySelectorAll('input[type=file]')].forEach(f=>{const g=buat('label','am-berkas',f.previousElementSibling?.textContent||'Unggah surat bertanda tangan:');const info=f.nextElementSibling;g.append(f);kiri.append(g);if(info&&info.tagName!='DIV')kiri.append(info)});
+    d.querySelectorAll('.am-langkah,.am-berkas').forEach(x=>kiri.append(x));
     d.hidden=true}
   if(!dok.children.length)dok.append(buat('p','','Belum ada dokumen. Setujui pesanan dulu.'));
   c.querySelector('.am-tutup').after(judul,ringkas,dua,bar)}
