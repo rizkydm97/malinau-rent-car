@@ -1003,3 +1003,31 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 #admin .pk.buka .pk-rinci .alat{flex-direction:row!important}
 #admin .pk.buka .pk-rinci .alat button{width:auto!important;flex:0 0 auto;min-width:180px}
 @media(max-width:800px){#admin .pk.buka{left:0!important;padding:16px}}
+/* pengingat WA */
+#admin .am-ingat{margin:8px 0 16px;padding:14px 18px;border-radius:14px;background:#fff7e6;border:1px solid #f0c36d;color:#0d2250}
+#admin .am-ingat[hidden]{display:none}#admin .am-ingat h3{margin:0 0 6px;font-size:1.05rem}
+#admin .am-ingat>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f3ddb0}
+#admin .am-ingat small{display:block}#admin .am-ingat .lewat small{color:#b3261e;font-weight:700}
+#admin .am-ingat a{background:#12874a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+#admin .am-ingat{margin-top:60px}
+/* tanggal berwarna dan tanda WA */
+.am-legenda{margin:0;padding:10px 12px;font-size:.82rem}
+.am-tgl{display:inline-block;padding:6px 10px;border-radius:8px;font-weight:700}.am-tgl small{display:block;font-weight:600}
+.am-tgl.mulai{background:#e3f6ea;color:#17693c}.am-tgl.balik{background:#fff0d9;color:#8a5200}.am-tgl.balik.segera{background:#fde5e3;color:#b3261e}
+.am-tanda{display:block;width:max-content;margin-top:6px;padding:5px 10px;border-radius:8px;background:#b3261e;color:#fff;font-weight:700;text-decoration:none;font-size:.82rem}
+.am-saring{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.am-saring .in{min-width:260px;min-height:46px;margin:0}
+/* halaman detail */
+#admin .pk.buka>.pk-info{display:none}
+#admin .pk.buka>.am-judul{padding:22px 24px;border-radius:16px;margin-bottom:12px;background:linear-gradient(90deg,#eef4ff 40%,#eef4ff22),url(/assets/latar-admin.webp) right center/cover}
+#admin .pk.buka>.am-judul h2{margin:0;font-size:1.9rem}#admin .pk.buka>.am-judul p{margin:4px 0 0}
+#admin .pk.buka>.pk-kepala{background:#fff;justify-content:flex-start}
+#admin .pk.buka>.pk-kepala::before{content:"👤";display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#e3efff;font-size:1.7rem}
+#admin .am-rincian{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:18px;margin-block:14px;background:#fff;border:1px solid #dbe6f7;border-radius:16px}
+#admin .am-rincian>div{display:flex;flex-direction:column;justify-content:center;gap:12px}
+#admin .am-rincian .am-unit{flex-direction:row;align-items:center}.am-unit img{width:45%;aspect-ratio:4/3;object-fit:contain;background:#eef4ff;border-radius:12px}
+.am-data{display:flex;align-items:center;gap:12px}.am-data small{display:block}.am-data b{display:block}
+.am-data.kal::before,.am-data.uang::before{content:"📅";display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:10px;background:#e3efff}.am-data.uang::before{content:"💳"}
+.am-data.kurang b{color:#b3261e}.am-data.lunas b{color:#17693c}
+#admin .pk.buka .am-dua{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;align-items:start}
+#admin .pk.buka .am-dua>div{display:flex;flex-direction:column;gap:10px}
+#admin .am-dua h4{margin:0;padding:10px 14px;border-radius:10px;background:#eef4ff;font-size:1rem}

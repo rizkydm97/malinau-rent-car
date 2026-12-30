@@ -118,16 +118,48 @@ let terbuka='';
       if(terbuka==id+kode){const a=adm.querySelector('aside').getBoundingClientRect();c.style.setProperty('--kiri',(a.width<innerWidth/2?a.right:0)+'px');const d=c.querySelector('.pk-rinci');if(d&&!d.open)d.open=true}
       if(!c.querySelector('.am-tutup')){const x=buat('button','am-tutup','← Kembali ke daftar');x.type='button';x.onclick=()=>{terbuka='';c.classList.remove('buka')};c.prepend(x)}
       if(i<(hal-1)*per||i>=hal*per||i<0)return;
-      const r=t.insertRow();[i+1,p.nama,p.unit+(p.plat?' · '+p.plat:''),tanggal(p.mulai),tanggal(p.akhir)].forEach(v=>r.append(buat('td','',v)));
-      r.insertCell().append(buat('span','am-st '+p.status,NAMA[p.status]));r.append(buat('td','','Rp '+(+p.total||0).toLocaleString('id-ID')));
+      const r=t.insertRow();[i+1,p.nama,p.unit+(p.plat?' · '+p.plat:'')].forEach(v=>r.append(buat('td','',v)));
+      const sisa=new Date(p.akhir)-Date.now(),aktif=p.status=='Jalan',segera=aktif&&sisa<=36e5,hari=new Date(p.akhir).toDateString();
+      const ket=segera?(sisa<0?'Terlambat':'Kurang dari 1 jam'):aktif&&hari==new Date().toDateString()?'Hari ini':aktif&&hari==new Date(Date.now()+864e5).toDateString()?'Besok':'';
+      [[p.mulai,'mulai',''],[p.akhir,'balik'+(segera?' segera':''),ket]].forEach(([x,cls,k])=>{const d=buat('div','am-tgl '+cls,tanggal(x));d.append(buat('small','',new Date(x).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+(k?' · '+k:'')));r.insertCell().append(d)});
+      const sel=r.insertCell();sel.append(buat('span','am-st '+p.status,NAMA[p.status]));if(segera&&window.amWA){const a=window.amWA(p);a.className='am-tanda';a.textContent='🔔 WA pelanggan';sel.append(a)}r.append(buat('td','','Rp '+(+p.total||0).toLocaleString('id-ID')));
       const b=buat('button','am-detail','Detail');b.type='button';b.onclick=buka;r.insertCell().append(b)});
-    bungkus.replaceChildren(t);bungkus.hidden=!l.length;
+    bungkus.replaceChildren(buat('p','am-legenda','Hijau = mulai disewa · Oranye = harus kembali · Merah = segera WA'),t);if(terbuka.startsWith(id))semua.filter(c=>c.classList.contains('buka')).forEach(detail);bungkus.hidden=!l.length;
     const tombol=(x,ke,mati)=>{const b=buat('button','',x);b.type='button';b.disabled=mati;b.onclick=()=>{hal=ke;susun()};return b};
     nav.hidden=n<2;nav.replaceChildren(tombol('‹ Sebelumnya',hal-1,hal<2),buat('span','',`Halaman ${hal} dari ${n} (${l.length} pesanan)`),tombol('Berikutnya ›',hal+1,hal>=n));
     amati()}
-  susun()});
+  adm.addEventListener('am-cek',susun);susun()});
 
 adm.querySelector('aside').addEventListener('click',()=>{terbuka='';adm.querySelectorAll('.pk.buka').forEach(c=>c.classList.remove('buka'))});
+
+/* halaman Detail Pesanan */
+function detail(c){if(c.querySelector('.am-judul'))return;
+  const p=P.find(x=>x.kode==c.querySelector('.pk-kepala small').textContent.split(' · ')[0]);if(!p)return;
+  const m=M.find(x=>x[0]==p.unit)||[],rp=x=>'Rp '+(+x||0).toLocaleString('id-ID'),kurang=(+p.total||0)-(+p.bayar||0);
+  const waktu=x=>new Date(x).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const judul=buat('div','am-judul');judul.append(buat('h2','','Detail Pesanan'),buat('p','','Informasi penyewaan, pembayaran, dan data penyewa.'));
+  const data=(cls,label,nilai)=>{const d=buat('div','am-data '+cls),t=buat('div');t.append(buat('small','',label),buat('b','',nilai));d.append(t);return d};
+  const kartu=buat('div','am-rincian'),mobil=buat('div','am-unit'),jadwal=buat('div'),uang=buat('div');
+  if(m[5]){const g=buat('img');g.src=m[5];g.alt=p.unit;mobil.append(g)}
+  const ket=data('','Kendaraan',p.unit+(p.plat?' · '+p.plat:'')+(p.jenis?' · '+p.jenis:''));ket.firstChild.append(buat('span','am-st',m[1]=='Motor'?'Roda dua':'Roda empat'));mobil.append(ket);
+  jadwal.append(data('kal','Mulai Sewa',waktu(p.mulai)),data('kal','Selesai Sewa',waktu(p.akhir)));
+  uang.append(data('uang','Total Sewa',rp(p.total)),data('uang '+(kurang>0?'kurang':'lunas'),'Status Pembayaran',kurang>0?'Kurang '+rp(kurang):'Lunas'));
+  kartu.append(mobil,jadwal,uang);
+  c.querySelector('.pk-kepala').before(judul);c.querySelector('.pk-info').after(kartu);
+  const d=c.querySelector('.pk-rinci');if(!d)return;
+  const kiri=buat('div'),kanan=buat('div'),dua=buat('div','am-dua');kiri.append(buat('h4','','Dokumen'));kanan.append(buat('h4','','Pembayaran & Data Penyewa'));
+  let ke=kiri;[...d.children].forEach(x=>{if(x.tagName=='SUMMARY')return;if(x.tagName=='LABEL')ke=kanan;ke.append(x)});dua.append(kiri,kanan);d.append(dua)}
+
+/* jadwal: cari dan pilih kendaraan */
+const tbl=document.getElementById('tbl'),saring=buat('div','am-saring'),cari=buat('input','in'),pilih=buat('select','in');
+cari.type='search';cari.placeholder='Cari kendaraan atau penyewa';cari.setAttribute('aria-label','Cari jadwal');pilih.setAttribute('aria-label','Pilih kendaraan');saring.append(cari,pilih);tbl.parentElement.before(saring);
+function jadwal(){const j=document.querySelector('#tabK .on')?.dataset.v,nama=M.filter(m=>(m[1]=='Motor')==(j=='Motor')).map(m=>m[0]),lama=pilih.value;
+  if(pilih.dataset.isi!=nama.join()){pilih.dataset.isi=nama.join();pilih.replaceChildren(new Option('Semua kendaraan',''),...nama.map(n=>new Option(n)));pilih.value=nama.includes(lama)?lama:''}
+  const q=cari.value.toLowerCase();[...tbl.rows].slice(1).forEach(r=>{const teks=[...r.cells].map(x=>x.textContent+' '+x.title).join(' ').toLowerCase();r.hidden=!teks.includes(q)||(pilih.value!=''&&r.cells[0].textContent.trim()!=pilih.value)})}
+cari.oninput=pilih.onchange=jadwal;new MutationObserver(jadwal).observe(tbl,{childList:true});
+document.addEventListener('click',e=>{if(e.target.closest('[data-t]'))setTimeout(jadwal);
+  if(e.target.closest('#tabK')){admin();document.querySelector('#sedia input')?.onchange?.();jadwal()}});
+jadwal();
 
 /* sambutan di beranda */
 const dash=adm.querySelector('[data-p=dash]'),halo=buat('div','am-halo');
@@ -146,3 +178,26 @@ function hias(){pantau.disconnect();
     k.append(buat('h3','','Status Pesanan'),o,ul);lap.append(k)}
   amati()}
 hias()})();
+
+/* pengingat: WhatsApp pelanggan 1 jam sebelum jadwal kembali */
+(()=>{const adm=document.getElementById('admin');if(!adm)return;
+const buat=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const kotak=buat('div','am-ingat');kotak.setAttribute('role','status');adm.querySelector('.isiadm>.am-atas').after(kotak);
+const sudah=k=>{try{return localStorage.getItem('diingatkan:'+k)}catch(e){return null}},diberi=new Set();
+window.amWA=p=>{const lewat=new Date(p.akhir)<Date.now(),jam=new Date(p.akhir).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),a=buat('a');a.target='_blank';a.rel='noopener';
+  a.href=`https://wa.me/${String(p.hp||'').replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Halo ${p.nama}, kami dari Malinau Prestige Rent Car. Sewa ${p.unit} (kode ${p.kode}) ${lewat?'sudah melewati batas waktu pada':'akan berakhir pada'} ${jam}. Mohon segera dikembalikan, atau kabari kami jika ingin memperpanjang. Terima kasih.`)}`;return a};
+function cek(){const kini=Date.now(),l=P.filter(p=>p.status=='Jalan'&&new Date(p.akhir)-kini<=36e5).sort((a,b)=>a.akhir.localeCompare(b.akhir));
+  kotak.hidden=!l.length;
+  kotak.replaceChildren(buat('h3','',`Perlu di-WA: ${l.length} penyewa`),...l.map(p=>{
+    const sisa=Math.round((new Date(p.akhir)-kini)/6e4),lewat=sisa<0,jam=new Date(p.akhir).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    const lama=Math.abs(sisa),waktu=lama<60?lama+' menit':Math.floor(lama/60)+' jam '+lama%60+' menit';
+    const r=buat('div',lewat?'lewat':''),ket=buat('span'),tanda=p.kode+':'+p.akhir;
+    ket.append(buat('b','',`${p.nama} · ${p.unit}${p.plat?' · '+p.plat:''}`),buat('small','',`Harus kembali ${jam} (${lewat?'terlambat '+waktu:waktu+' lagi'})${sudah(tanda)?' · ✓ WhatsApp sudah dibuka':''}`));
+    const a=buat('a','',sudah(tanda)?'WA lagi':'WhatsApp pelanggan');a.target='_blank';a.rel='noopener';
+    a.href=`https://wa.me/${String(p.hp||'').replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Halo ${p.nama}, kami dari Malinau Prestige Rent Car. Sewa ${p.unit} (kode ${p.kode}) ${lewat?'sudah melewati batas waktu pada':'akan berakhir pada'} ${jam}. Mohon segera dikembalikan, atau kabari kami jika ingin memperpanjang. Terima kasih.`)}`;
+    a.onclick=()=>{try{localStorage.setItem('diingatkan:'+tanda,'1')}catch(e){}setTimeout(cek,300)};
+    r.append(ket);if(p.hp)r.append(a);
+    if(!diberi.has(tanda)&&!sudah(tanda)){diberi.add(tanda);try{if(window.Notification&&Notification.permission=='granted')new Notification('Waktunya WA penyewa',{body:`${p.nama}, ${p.unit}, kembali ${jam}`})}catch(e){}}
+    return r}))}
+cek();adm.dispatchEvent(new Event('am-cek'));setInterval(()=>{cek();adm.dispatchEvent(new Event('am-cek'))},30000);
+const daftar=document.getElementById('pesanan');new MutationObserver(cek).observe(daftar,{childList:true})})();

@@ -13,7 +13,8 @@ const spek=(t,k)=>t=="Motor"?"Motor · Matic":t+" · "+k+" kursi";let P=baca("pe
 /* uang muka tetap per pesanan, dibedakan mobil dan motor */
 function dpUntuk(unit){const motor=(M.find(m=>m[0]==unit)||[])[1]=="Motor";return motor?+CFG.dpMotor||50000:+CFG.dpMobil||150000}
 function platUnit(n){return String((M.find(m=>m[0]==n)||[])[6]||"").split(",").map(x=>x.trim()).filter(Boolean)}
-function isiPlat(sel,n,a,b,kode){const lama=sel.value,semua=platUnit(n),pakai=dipakai(n,a,b).filter(p=>p.kode!=kode).map(p=>p.plat);sel.length=0;semua.filter(x=>!pakai.includes(x)).forEach(x=>sel.add(new Option(x)));if(!sel.length)sel.add(new Option(semua.length?"Semua plat sedang dipakai":"Plat belum diisi di menu Kendaraan",""));if([...sel.options].some(o=>o.value==lama))sel.value=lama}
+function isiPlat(sel,n,a,b,kode){const lama=sel.value,semua=platUnit(n),pakai=dipakai(n,a,b).filter(p=>p.kode!=kode).map(p=>p.plat);sel.length=0;semua.filter(x=>!pakai.includes(x)).forEach(x=>sel.add(new Option(x)));if(!sel.length)sel.add(new Option(semua.length?"Semua plat sedang disewa":"Plat belum diisi di menu Kendaraan",""));if([...sel.options].some(o=>o.value==lama))sel.value=lama}
+function sesuaiTab(n){const j=document.querySelector("#tabK .on")?.dataset.v||"Mobil";return((M.find(m=>m[0]==n)||[])[1]=="Motor")==(j=="Motor")}
 function jumlahUnit(m){return +m[9]||+m[8]||1}
 function masaPakai(p){if(p.status!="Jalan")return p;const d=new Date(Date.now()+36e5),n=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);return{...p,mulai:"",akhir:p.akhir>n?p.akhir:n,m0:p.mulai,a0:p.akhir}}
 function dipakai(nama,a,b){return P.filter(p=>p.unit==nama&&p.status!="Batal"&&p.status!="Selesai").map(masaPakai).filter(p=>a<p.akhir&&b>p.mulai)}
@@ -109,7 +110,7 @@ const titik=p.jemput||p.antar;if(titik&&titik!=KANTOR){const a=el("a","Buka titi
 function isi(id,list,kosong){$(id).replaceChildren(...list);if(!list.length)$(id).append(el("p",kosong,"note"))}
 function tabStatus(){const fs=$("fs");let b=$("tabS");if(!b){b=el("div");b.id="tabS";fs.parentNode.before(b);fs.hidden=true;fs.value="Menunggu"}
 let h=$("tabH");if(!h){h=el("p");h.id="tabH";b.after(h)}h.textContent=PETUNJUK[fs.value];
-b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);x.append(el("b",P.filter(p=>v=="Semua"||p.status==v).length));x.onclick=()=>{fs.value=v;admin()};return x}))}
+b.replaceChildren(...[["Menunggu","Pesanan masuk"],["Dikonfirmasi","Diproses"],["Jalan","Sedang disewa"],["Selesai","Dikembalikan"],["Batal","Dibatalkan"],["Semua","Semua"]].map(([v,t])=>{const x=el("button",t+" ","");x.type="button";x.className=fs.value==v?"on":"";x.setAttribute("aria-pressed",fs.value==v);x.append(el("b",P.filter(p=>(v=="Semua"||p.status==v)&&sesuaiTab(p.unit)).length));x.onclick=()=>{fs.value=v;admin()};return x}))}
 const PETUNJUK={Menunggu:"Cek data pelanggan, terima uang muka, lalu tekan Setujui.",Dikonfirmasi:"Cetak surat, minta tanda tangan, unggah fotonya, lalu serahkan kendaraan.",Jalan:"Saat kendaraan pulang, tekan Kendaraan sudah kembali.",Selesai:"Riwayat sewa yang sudah selesai.",Batal:"Pesanan yang dibatalkan.",Semua:"Semua pesanan dari semua tahap."};
 function admin(){
 document.querySelectorAll("[data-p]").forEach(x=>x.hidden=x.dataset.p!=tab);document.querySelectorAll("[data-t]").forEach(x=>x.className=x.dataset.t==tab?"on":"");
@@ -400,12 +401,12 @@ const tr=(sel,tag)=>{const r=buat("tr");sel.forEach(v=>r.append(buat(tag,{textCo
 if(!baris.length){tr([kosong],"td");t.rows[1].cells[0].colSpan=kepala.length}w.append(t);ul.append(h,w)}
 function isi(){ul.textContent="";if(!a.value||b.value<=a.value){jumlah.textContent="Tanggal sampai harus setelah tanggal dari.";return}
 let n=0,total=0;const ada=[],pakai=[],tg=v=>new Date(v).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
-M.forEach(m=>{const sisa=Math.max(0,sisaUnit(m[0],a.value,b.value)),jml=jumlahUnit(m);n+=sisa;total+=jml;
+M.filter(m=>sesuaiTab(m[0])).forEach(m=>{const sisa=Math.max(0,sisaUnit(m[0],a.value,b.value)),jml=jumlahUnit(m);n+=sisa;total+=jml;
 if(sisa)ada.push([m[0],`${m[1]}, ${m[2]} kursi`,"Rp "+Number(m[3]).toLocaleString("id-ID"),`${sisa} dari ${jml}`]);
 dipakai(m[0],a.value,b.value).forEach(p=>pakai.push([m[0],p.nama||p.kode,tg(p.m0||p.mulai),tg(p.a0||p.akhir)]))});
 jumlah.textContent=`Total ${total} unit, ${n} kosong.`;
 tabel("Tersedia",["Mobil","Jenis","Harga/hari","Unit kosong"],ada,"Tidak ada unit kosong.");
-tabel("Sedang dipakai",["Mobil","Penyewa","Mulai","Selesai"],pakai,"Tidak ada yang dipakai.")}
+tabel("Sedang disewa",["Mobil","Penyewa","Mulai","Selesai"],pakai,"Tidak ada yang dipakai.")}
 const dash=document.querySelector("[data-p=dash]");(dash.querySelector(".petunjuk")||dash.firstElementChild).after(c);
 document.querySelector("[data-t=dash]").addEventListener("click",isi);addEventListener("hashchange",isi);addEventListener("storage",isi);isi()})();
 //@@
@@ -418,12 +419,12 @@ w.append(tmb("−",-1,"Kurangi"),x,tmb("+",1,"Tambah"));r.insertCell().append(w)
 $("kelola").before(d)})();
 //@@
 (()=>{const c=$("sedia"),isiTab=c.children[3],buat=(t,x)=>Object.assign(document.createElement(t),x);
-const panel=buat("div");panel.dataset.p="cek";panel.hidden=true;panel.append(buat("h2",{textContent:"Cek Mobil"}),buat("p",{className:"petunjuk",textContent:"Lihat mobil yang kosong dan yang sedang dipakai."}),c);
+const panel=buat("div");panel.dataset.p="cek";panel.hidden=true;panel.append(buat("h2",{textContent:"Cek Mobil"}),buat("p",{className:"petunjuk",textContent:"Lihat mobil yang kosong dan yang sedang disewa."}),c);
 document.querySelector("#admin .isiadm").append(panel);c.querySelector("h3").remove();
 const tmb=buat("button",{type:"button",textContent:"Cek Mobil"});tmb.dataset.t="cek";tmb.onclick=()=>{tab="cek";admin();isiTab.dispatchEvent(new Event("segar"));document.querySelector("#sedia input").onchange()};
 document.querySelector("#admin [data-t=order]").before(tmb);
 let lihat=0;const bar=buat("div",{className:"pilih2"}),cari=buat("input",{type:"search",className:"in wide",placeholder:"Cari kendaraan atau nama penyewa"});cari.setAttribute("aria-label","Cari kendaraan atau penyewa");
-const tombol=["Tersedia","Sedang dipakai"].map((n,i)=>{const b=buat("button",{type:"button",textContent:n,onclick:()=>{lihat=i;saring()}});bar.append(b);return b});
+const tombol=["Tersedia","Sedang disewa"].map((n,i)=>{const b=buat("button",{type:"button",textContent:n,onclick:()=>{lihat=i;saring()}});bar.append(b);return b});
 isiTab.before(bar,cari);cari.oninput=saring;
 function saring(){const q=cari.value.toLowerCase();tombol.forEach((b,i)=>b.className=i==lihat?"on":"");
 isiTab.querySelectorAll(".gulir").forEach((g,i)=>{g.hidden=i!=lihat;g.querySelectorAll("tr").forEach((r,j)=>{if(j)r.hidden=!r.textContent.toLowerCase().includes(q)})})}
@@ -1411,7 +1412,7 @@ sesudah&&sesudah()},"in"]);return b}
 /* kartu pesanan admin: satu langkah jelas per status */
 const buatP=(t,o={})=>Object.assign(document.createElement(t),o);
 const bukaRincian=new Set();
-const namaStatus={Menunggu:"Menunggu persetujuan",Dikonfirmasi:"Siap diserahkan",Jalan:"Sedang dipakai",Selesai:"Selesai",Batal:"Batal"};
+const namaStatus={Menunggu:"Menunggu persetujuan",Dikonfirmasi:"Siap diserahkan",Jalan:"Sedang disewa",Selesai:"Selesai",Batal:"Batal"};
 const waktu=x=>new Date(x).toLocaleString("id-ID",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 /* data dibaca ulang saat disimpan, karena daftar pesanan disegarkan tiap 30 detik */
 function ubahPesanan(kode,f){const q=P.find(x=>x.kode==kode);if(!q)return;f(q);ubahP();gambar()}
