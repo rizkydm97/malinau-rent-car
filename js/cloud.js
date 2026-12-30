@@ -21,7 +21,10 @@ async function masuk(tipe,data){
   const r=await fetch(C.url+'/auth/v1/token?grant_type='+tipe,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(data)});
   if(!r.ok)return false;S=await r.json();sessionStorage.setItem('sesi',JSON.stringify(S));return true;
 }
-function pesan(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;z-index:999;background:#b3261e;color:#fff;padding:12px;border-radius:8px';document.body.append(d);setTimeout(()=>d.remove(),6000)}
+function kotakPesan(d,jenis,teks){const judul={ok:'Berhasil',salah:'Terjadi Kesalahan',info:'Informasi'}[jenis],ikon=document.createElement('i'),isi=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),x=document.createElement('button');
+  d.className='kabar '+jenis;d.setAttribute('role',jenis=='salah'?'alert':'status');b.textContent=judul;s.textContent=teks;isi.append(b,s);x.type='button';x.textContent='✕';x.setAttribute('aria-label','Tutup');x.onclick=()=>d.hidden=true;d.replaceChildren(ikon,isi,x);d.hidden=false}
+function wadah(){let w=document.getElementById('kabarWadah');if(!w){w=document.createElement('div');w.id='kabarWadah';document.body.append(w)}return w}
+function pesan(t){const d=document.createElement('div');kotakPesan(d,'salah',t);wadah().append(d);setTimeout(()=>d.remove(),6000)}
 const gagal=e=>{console.error(e);pesan('Gagal tersambung ke database. Perubahan mungkin belum tersimpan online.')};
 
 function login(){return new Promise(ok=>{
@@ -40,9 +43,9 @@ function login(){return new Promise(ok=>{
 const terkirim={};
 let disentuh=0,kotakOk,waktuOk;
 for(const e of ['click','change'])addEventListener(e,()=>disentuh=Date.now(),true);
-function tersimpan(teks){if(Date.now()-disentuh>60000)return;
-  if(!kotakOk){kotakOk=document.createElement('div');kotakOk.className='am-tersimpan';kotakOk.setAttribute('role','status');document.body.append(kotakOk)}
-  kotakOk.textContent=teks||'✓ Tersimpan';kotakOk.hidden=false;clearTimeout(waktuOk);waktuOk=setTimeout(()=>kotakOk.hidden=true,teks?60000:2500)}
+function tersimpan(teks){if(typeof teks!='string')teks='';if(Date.now()-disentuh>60000)return;
+  if(!kotakOk){kotakOk=document.createElement('div');wadah().append(kotakOk)}
+  kotakPesan(kotakOk,teks?'info':'ok',teks?teks.replace(/^⏳\s*/,''):'Data berhasil disimpan.');clearTimeout(waktuOk);waktuOk=setTimeout(()=>kotakOk.hidden=true,teks?60000:2500)}
 async function ambilPesanan(){
   if(ADM){
     const rows=await api('/rest/v1/rental_pesanan?select=data&order=dibuat.asc');
