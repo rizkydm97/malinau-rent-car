@@ -1244,8 +1244,9 @@ const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload
 const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(awalan.dataset.u==list[0].url){v[0].replaceWith(awalan);v[0]=awalan;awalan.autoplay=false}window.videoAwal=null;induk.remove()}
 wadah.prepend(kotak);
 let n=0,aktif=0,pindah=false,mulai=false;
-const siapkan=()=>{if(list.length<2)return;const x=v[1-aktif],u=list[(n+1)%list.length].url;if(x.dataset.u!=u){x.dataset.u=u;x.src=u;x.load()}else x.currentTime=0};
-const ganti=()=>{if(pindah||list.length<2)return;pindah=true;const lama=v[aktif],baru=v[1-aktif];n=(n+1)%list.length;if(baru.dataset.u!=list[n].url){baru.dataset.u=list[n].url;baru.src=list[n].url}
+const acak=()=>(n+1+Math.floor(Math.random()*(list.length-1)))%list.length;let berikut=list.length>1?acak():0;
+const siapkan=()=>{if(list.length<2)return;const x=v[1-aktif],u=list[berikut].url;if(x.dataset.u!=u){x.dataset.u=u;x.src=u;x.load()}else x.currentTime=0};
+const ganti=()=>{if(pindah||list.length<2)return;pindah=true;const lama=v[aktif],baru=v[1-aktif];n=berikut;berikut=acak();if(baru.dataset.u!=list[n].url){baru.dataset.u=list[n].url;baru.src=list[n].url}
 baru.onplaying=()=>{baru.onplaying=null;baru.classList.add("aktif");lama.classList.remove("aktif");aktif=1-aktif;setTimeout(()=>{lama.pause();pindah=false;siapkan()},1300)};baru.play().catch(()=>{pindah=false})};
 v.forEach(x=>{x.ontimeupdate=()=>{if(x==v[aktif]&&x.duration-x.currentTime<1.4)ganti()};x.onended=()=>{if(x==v[aktif])ganti()};x.onerror=()=>{pindah=false;if(x!=v[aktif])n=n%list.length}});
 const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=v[aktif];if(!mulai){mulai=true;if(x.dataset.u!=list[0].url){x.dataset.u=list[0].url;x.src=list[0].url}x.loop=list.length==1;x.classList.add("aktif");x.paused?x.addEventListener("playing",siapkan,{once:true}):siapkan()}if(x.paused&&!x.ended)x.play().catch(()=>{})},300);
