@@ -893,3 +893,35 @@ body.diadmin #lapis form.langsung :is(input,select,.tombol-tgl){width:100%;min-h
 body.diadmin #lapis form.langsung>p{grid-column:1/-1;margin:0}body.diadmin #lapis form.langsung>p:empty{display:none}
 body.diadmin #lapis form.langsung>button{min-height:46px;margin:0;border-radius:10px}
 @media(max-width:600px){#admin .c.am-edit,#admin .am-edit .am-grup{grid-template-columns:1fr}}
+
+.am-tersimpan{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:1000;background:#12703a;color:#fff;padding:12px 22px;border-radius:99px;font:700 .95rem "Plus Jakarta Sans",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.am-tersimpan[hidden]{display:none}
+#admin .am-foto{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+#admin .am-foto figure{margin:0;display:grid;gap:6px;align-content:start}
+#admin .am-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid #dbe6f7;background:#f1f6ff}
+#admin .am-foto button{font-size:.78rem;padding:7px;color:#b3261e;background:#fff;border:1px solid #f0b4af;border-radius:8px;cursor:pointer}
+body.diadmin #lapis form.langsung .am-kelompok{grid-column:1/-1;margin:8px 0 0;padding-bottom:6px;border-bottom:2px solid #dbe6f7;color:#0b3f94;font:800 1rem "Plus Jakarta Sans",sans-serif}
+body.diadmin #lapis form.langsung>p.am-total{display:block;grid-column:1/-1;background:#e7f0ff;border-radius:12px;padding:14px 16px;font-size:1.5rem;font-weight:800;text-align:right}
+body.diadmin #lapis form.langsung>p.am-total:empty::before{content:"Total muncul setelah jadwal dan kendaraan dipilih";font-size:.85rem;font-weight:600;color:#4a5b80}
+#admin [data-p] table{font-size:.95rem}#admin [data-p] table :is(td,th){padding:10px 12px}
+#admin [data-p=lap] #lap>:is(h3,h3+p){display:none}
+#admin .am-ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+#admin .am-ringkas div{background:#fff;border:1px solid #dbe6f7;border-radius:16px;padding:18px;display:grid;gap:6px;box-shadow:0 8px 24px rgba(11,63,148,.08)}
+#admin .am-ringkas span{color:#4a5b80;font-size:.88rem}#admin .am-ringkas strong{font-size:1.4rem}
+#admin #lap .row{background:#fff;padding:12px 16px;border-radius:10px;margin-bottom:8px}
+/* 1. tampilan HP */
+@media(max-width:800px){
+body.diadmin #admin .am-atas{margin-bottom:0}
+body.diadmin #admin .isiadm{min-width:0;max-width:100%}
+body.diadmin #admin [data-p]{min-width:0;max-width:100%}
+body.diadmin #admin :is(input,select,textarea){font-size:16px}
+body.diadmin #lapis form.langsung{grid-template-columns:1fr}
+#admin .c.am-edit,#admin .am-edit .am-grup,#admin .am-form{grid-template-columns:1fr!important}
+}
+@media(max-width:800px){
+body.diadmin #admin .am-atas{justify-content:flex-end}
+body.diadmin #admin [data-p=dash] #ring .c{grid-template-columns:minmax(0,1fr)!important;row-gap:6px;padding:14px;min-width:0}
+body.diadmin #admin #ring .c>*{grid-column:1;min-width:0}
+body.diadmin #admin #ring .c::before{grid-area:auto!important;width:44px!important;height:44px!important;font-size:1.1rem!important}
+#admin .am-ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}#admin .am-ringkas div{padding:14px}#admin .am-ringkas strong{font-size:1.1rem}
+}
