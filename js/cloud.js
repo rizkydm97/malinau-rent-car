@@ -25,12 +25,16 @@ function pesan(t){const d=document.createElement('div');d.textContent=t;d.style.
 const gagal=e=>{console.error(e);pesan('Gagal tersambung ke database. Perubahan mungkin belum tersimpan online.')};
 
 function login(){return new Promise(ok=>{
-  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:998;background:#08182b;display:grid;place-items:center';
-  d.innerHTML='<form style="background:#fff;color:#111;padding:24px;border-radius:12px;width:min(320px,90vw);display:grid;gap:10px"><b>Masuk Admin</b><input type="email" placeholder="Email" required><input type="password" placeholder="Kata sandi" required><button>Masuk</button><small></small></form>';
-  document.body.append(d);const f=d.firstChild;
-  f.onsubmit=async e=>{e.preventDefault();const[a,b]=f.querySelectorAll('input');
-    if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/rental_is_admin',{})){d.remove();ok()}
-    else{S=null;sessionStorage.removeItem('sesi');f.querySelector('small').textContent='Email/sandi salah atau bukan admin.'}};
+  const d=document.createElement('div');d.id='masukAdm';
+  d.innerHTML='<form><div class="am-kepala"><img src="/assets/logo-login.png" alt="Malinau Prestige Rent Car"><span class="am-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12h6v4H9zM10 12v-2a2 2 0 014 0v2"/></svg>Panel Admin</span></div><div class="kartu"><h1>Masuk Admin</h1><p>Silakan login untuk mengakses panel administrasi</p><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" placeholder="Email" aria-label="Email" autocomplete="username" required></label><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"/></svg><input type="password" placeholder="Kata sandi" aria-label="Kata sandi" autocomplete="current-password" required><button type="button" class="mata" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label><button class="masuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h6v16h-6M4 12h11M11 8l4 4-4 4"/></svg>Masuk</button><small role="alert"></small></div><div class=am-kaki>© '+new Date().getFullYear()+' Malinau Prestige Rent Car • Admin Panel</div></form>';
+  document.body.append(d);const f=d.firstChild,[a,b]=f.querySelectorAll('input'),mata=f.querySelector('.mata'),tombol=f.querySelector('.masuk'),info=f.querySelector('small');
+  mata.onclick=()=>{const lihat=b.type=='password';b.type=lihat?'text':'password';mata.setAttribute('aria-pressed',lihat)};
+  f.onsubmit=async e=>{e.preventDefault();tombol.disabled=true;info.textContent='';
+    try{
+      if(await masuk('password',{email:a.value,password:b.value})&&await api('/rest/v1/rpc/rental_is_admin',{})){d.remove();ok();return}
+      S=null;sessionStorage.removeItem('sesi');info.textContent='Email/sandi salah atau bukan admin.';
+    }catch(x){console.error(x);info.textContent='Gagal tersambung. Coba lagi.'}
+    tombol.disabled=false};
 })}
 
 const terkirim={};

@@ -772,3 +772,27 @@ html.siap::before{z-index:10000;pointer-events:none;animation:logo3d .9s cubic-b
 /* menu terbuka: ikon garis tiga berubah jadi tanda tutup, warnanya ikut tombol */
 #burger[aria-expanded=true]{font-size:0}
 #burger[aria-expanded=true]::after{content:"✕";font-size:1.3rem}
+
+/* halaman masuk admin */
+#masukAdm{position:fixed;inset:0;z-index:998;overflow:auto;display:flex;background:#cfe8ff url(/assets/latar-login.webp) center/cover no-repeat;font-family:"Plus Jakarta Sans",sans-serif;color:#0b1f4d;color-scheme:light}
+#masukAdm form{background:none;border:0;border-radius:0;box-shadow:none;margin:auto;width:min(440px,100% - 32px);padding:20px 0;display:grid;gap:12px;justify-items:center}
+#masukAdm .am-kepala{display:grid;justify-items:center;gap:10px}
+#masukAdm .am-kepala img{width:min(300px,72vw);height:auto}
+#masukAdm .am-label{display:flex;align-items:center;gap:10px;background:#08276b;color:#fff;border-radius:99px;padding:9px 30px;font-weight:700}
+#masukAdm svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#masukAdm .kartu{width:100%;box-sizing:border-box;background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:18px;padding:24px;display:grid;gap:14px;box-shadow:0 14px 40px rgba(8,39,107,.22)}
+#masukAdm h1{margin:0;font:800 1.5rem "Plus Jakarta Sans",sans-serif;border-left:5px solid #0d6be0;padding-left:12px}
+#masukAdm p{margin:-10px 0 4px 17px;font-size:.85rem;color:#44557a}
+#masukAdm label{display:flex;align-items:center;margin:0;background:#fff;border:1px solid #b9c8e4;border-radius:10px;height:50px;overflow:hidden}
+#masukAdm label:focus-within{border-color:#0d6be0;box-shadow:0 0 0 3px rgba(13,107,224,.2)}
+#masukAdm label>svg{width:56px;height:22px;border-right:1px solid #b9c8e4;color:#0b3f94}
+#masukAdm input{flex:1;min-width:0;height:100%;margin:0;border:0;outline:0;padding:0 14px;background:transparent;color:#0b1f4d;font:400 1rem "Plus Jakarta Sans",sans-serif}
+#masukAdm button{cursor:pointer;font-family:inherit}
+#masukAdm .mata{border:0;background:none;padding:0 14px;height:100%;color:#44557a}
+#masukAdm .mata[aria-pressed=true]{color:#0d6be0}
+#masukAdm .masuk{display:flex;justify-content:center;align-items:center;gap:10px;height:52px;border:0;border-radius:11px;background:linear-gradient(#0b6fd8,#06389b);color:#fff;font-weight:700;font-size:1rem}
+#masukAdm .masuk:disabled{opacity:.6;cursor:wait}
+#masukAdm small{color:#b3261e;text-align:center}
+#masukAdm small:empty{display:none}
+#masukAdm .am-kaki{font-size:.8rem;text-align:center;color:#fff;background:#08276b;border-radius:99px;padding:6px 16px}
+@media(max-aspect-ratio:1/1){#masukAdm{background:linear-gradient(#d9edff 55%,rgba(217,237,255,0) 75%),url(/assets/latar-login.webp) 8% bottom/auto 45% no-repeat,#d9edff}}
