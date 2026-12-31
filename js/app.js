@@ -162,12 +162,8 @@ file.type="file";file.accept="image/*";file.setAttribute("aria-label","Foto "+m[
 x.onclick=()=>{if(M.length<2)return;if(!x.dataset.yakin){x.dataset.yakin=1;x.textContent="Yakin hapus?";setTimeout(()=>{delete x.dataset.yakin;x.textContent="Hapus mobil"},4000);return}M.splice(i,1);ubah()};
 const ed=formEdit(m);
 const pl=el("input","","in wide");pl.value=m[6]||"";pl.placeholder="Satu plat per unit, pisahkan koma: KU 1234 AB, KU 5678 CD";pl.setAttribute("aria-label","Nomor polisi "+m[0]);pl.onchange=()=>{m[6]=pl.value.trim().toUpperCase();ubah()};
-const ds=el("textarea","","in wide");ds.rows=3;ds.placeholder="Detail: transmisi, bahan bakar, AC, bagasi, dll.";ds.value=m[8]&&isNaN(m[8])?m[8]:"";ds.setAttribute("aria-label","Detail "+m[0]);ds.onchange=()=>{if(!m[9]&&+m[8])m[9]=+m[8];m[8]=ds.value.trim();ubah()};
-const gl=el("div","","alat");["Luar","Dalam"].forEach(t=>{const l=el("label","Tambah foto "+t.toLowerCase()),f=el("input","","in wide");f.type="file";f.accept="image/*";f.multiple=true;f.onchange=()=>[...f.files].forEach(x=>kecil(x,src=>{(m[7]=m[7]||[]).push({t,src});ubah()}));l.append(f);gl.append(l)});
-(m[7]||[]).forEach((g,j)=>gl.append(yakin("Hapus foto "+g.t.toLowerCase()+" "+(j+1),()=>{m[7].splice(j,1);ubah()})));
-if(m[5])gl.append(yakin("Hapus foto utama",()=>{m[5]="";ubah()}));
 const ko=el("details","","kotak"),badan=el("div","","c");ko.append(el("summary","Edit"),badan);
-badan.append(ed,el("b","Harga per hari"),h,pl,ds,el("b","Foto utama (pilih file untuk mengganti)"),file,gl);kotakkan(ko,"Edit "+m[0]);
+badan.append(ed,el("b","Harga per hari"),h,pl,tbl(["Kelola detail & galeri foto",()=>kelolaDetail(m)]));kotakkan(ko,"Edit "+m[0]);
 ko.open=terbuka.has(m);ko.ontoggle=()=>{if(!ko.isConnected)return;ko.open?terbuka.add(m):(terbuka.delete(m),gulir.delete(m))};
 badan.onscroll=()=>gulir.set(m,badan.scrollTop);if(ko.open)requestAnimationFrame(()=>badan.scrollTop=gulir.get(m)||0);
 r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · Rp "+Number(m[3]).toLocaleString("id-ID")+"/hari"),ko,x);return r}))}
