@@ -72,8 +72,8 @@ d.append(el("div","","ik-sewa"),el("h3",m[0]+tr(" sedang disewa"," is currently 
 d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 /* kendaraan baru tersimpan setelah tanggal mulai dipilih */
 function pesanNanti(m,t){tutup();location.hash="pesan";$("pesan").scrollIntoView();
-kotakTanggal("Tanggal mulai",t,new Date(t),v=>{$("unit").value=m[0];sinkron();$("mulai").value=v;if(!$("akhir").value||new Date($("akhir").value)<sehari(v))$("akhir").value=isoLokal(sehari(v));
-["mulai","akhir"].forEach(i=>$(i).dispatchEvent(new Event("change",{bubbles:true})));segarTanggal()},{nama:[m[0]],pilihan:[m[0]],jenis:m[1]=="Motor"?"motor":"mobil"})}
+kotakTanggal("Tanggal mulai",t,new Date(t),v=>{$("unit").value=m[0];sinkron();$("mulai").value=v;if($("akhir").value&&new Date($("akhir").value)<sehari(v))$("akhir").value="";
+["mulai","akhir"].forEach(i=>$(i).dispatchEvent(new Event("change",{bubbles:true})));segarTanggal();setTimeout($("mulai").lanjutSelesai,60)},{nama:[m[0]],pilihan:[m[0]],jenis:m[1]=="Motor"?"motor":"mobil"})}
 function ambil(m){if(cekSedia(m)[0]=="Tidak tersedia")return;if(sewaNanti(m))return tanyaSewa(m);$("unit").value=m[0];sinkron();tutup();location.hash="pesan";$("pesan").scrollIntoView()}
 function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span",t,"lbl "+w),el("b",rp(m[3])+"/hari"));if(sewaNanti(m))a.append(el("small",teksKosong(m),"kosong-kapan"));return a}
 function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled){b.textContent="Tidak tersedia di tanggal ini";b.style.opacity=.55;b.style.cursor="not-allowed"}else if(sewaNanti(m))b.textContent="Pesan jadwal lain";return b}
@@ -1658,6 +1658,7 @@ const bulat5=d=>new Date(Math.ceil(d.getTime()/3e5)*3e5);
 const sehari=x=>{const d=new Date(x);d.setDate(d.getDate()+1);return d};
 const LOK=()=>document.documentElement.lang=="en"?"en-GB":"id-ID";
 function cekJadwal(a,b){
+if(!a||!b)return "Pilih tanggal mulai dan tanggal selesai.";
 if(new Date(a)<Date.now()-6e5)return "Tanggal atau jam mulai sudah lewat. Pilih lagi.";
 if(new Date(b)<sehari(a))return "Sewa minimal 1 hari: selesai paling cepat besok di jam yang sama.";
 return ""}
@@ -1762,8 +1763,11 @@ function pasangJadwal(mulai,akhir){
 const set=(i,v)=>{i.value=v;i.dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()};
 const minMulai=()=>new Date(Date.now()-(mulai.id=="wm"?3e5:0));
 const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(mulai,v);/* tanggal selesai lama yang menabrak jadwal sewa diganti */
-if(!akhir.value||new Date(akhir.value)<sehari(v)||!unitKalender(mulai.id).nama.some(n=>unitBisa(n,v,akhir.value)))set(akhir,isoLokal(sehari(v)))},unitKalender(mulai.id));
+if(akhir.value&&(new Date(akhir.value)<sehari(v)||!unitKalender(mulai.id).nama.some(n=>unitBisa(n,v,akhir.value))))set(akhir,"");
+/* langsung lanjut memilih tanggal selesai */
+setTimeout(bukaAkhir,60)},unitKalender(mulai.id));
 const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>set(akhir,v),{...unitKalender(mulai.id),dari:mulai.value})};
+mulai.lanjutSelesai=bukaAkhir;
 [[mulai,bukaMulai],[akhir,bukaAkhir]].forEach(([i,f])=>{i.type="hidden";const b=tbl(["",f,"tombol-tgl"]);i.after(b);daftarTombol.push([i,b])});segarTanggal()}
 pasangJadwal($("mulai"),$("akhir"));
 $("akhir").parentElement.append(tombolReset());$("c_akhir")?.parentElement.append(tombolReset());
