@@ -39,7 +39,7 @@ detail=(m,asal)=>{
   const meta=`<span>${ic("car")}${esc(m[1])}</span>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span>`;
   const p=el("div","","vp");
   p.innerHTML=`<header><a class="lg" data-go=""><svg viewBox="0 0 140 30"><path d="M4 28C35 4 90-4 136 24M28 24C55 8 90 8 112 18" fill="none" stroke="#fff" stroke-width="3"/></svg><b>MALINAU</b><small>PRESTIGE RENT</small></a>
-  <nav><a data-go="">${ic("home")}Beranda</a><a data-go="armada">${ic("car")}Daftar Kendaraan</a><a data-go="cek">${ic("cal")}Pesanan Saya</a><a data-go="tentang">${ic("i")}Tentang Kami</a></nav>
+  <nav><a data-go="">${ic("home")}Beranda</a><a data-go="semua-armada">${ic("car")}Daftar Kendaraan</a><a data-go="cek">${ic("cal")}Pesanan Saya</a><a data-go="tentang">${ic("i")}Tentang Kami</a></nav>
   <a class="hub" target="_blank" href="https://wa.me/${WA}">${ic("wa")}Hubungi Kami</a>
   <div class="jd"><em>${esc(m[1])}</em><h1>${esc(m[0])}</h1><p>${esc(val(m,"deskripsi"))}</p><div>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span><span class="${off?"no":""}">${ic("ok")}${status}</span></div></div>
   <div class="hc">${hero(m)||m[5]||g[0]?`<img alt="${esc(m[0])}" src="${hero(m)||m[5]||g[0].src}">`:""}</div></header>
@@ -61,7 +61,7 @@ detail=(m,asal)=>{
   if(g.length)besar.onclick=()=>d.showModal();
   d.onclick=e=>{if(e.target==d||e.target.className=="x")d.close()};d.onkeydown=e=>{if(e.key=="ArrowLeft")tampil(i-1);if(e.key=="ArrowRight")tampil(i+1)};
   p.querySelectorAll("[data-go]").forEach(a=>{a.href="#"+a.dataset.go;a.onclick=e=>{e.preventDefault();const h=a.dataset.go;
-    if(h=="armada"&&asal)return daftar(true);tutup();if(!h)return scrollTo(0,0);
+    if(h=="semua-armada"&&asal)return daftar(true);tutup();if(!h)return scrollTo(0,0);
     const l=document.querySelector(`.menu>a[href="#${h}"]`);l?l.click():location.hash=h}});
   q(".ps button").onclick=()=>ambil(m);
   p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);if(asal)mundur=()=>daftar(true)};
@@ -84,7 +84,7 @@ window.kelolaDetail=m=>{
     SLOT.filter(t=>!g.some(x=>x.t==t)).forEach(t=>foto.append(unggah("+ Upload foto "+t.toLowerCase(),1000,src=>g.push({t,src}))));
     const c=el("figure","","hr");if(h){const im=el("img");im.src=h;c.append(im)}
     c.append(el("b","Foto besar di header (PNG tanpa latar)"),unggah(h?"Ganti":"Upload",1200,s=>h=s));if(h)c.append(tb("Hapus",()=>h=""));foto.append(c)}
-  bagian("1. Informasi kendaraan",kolom("nama","Nama",m[0]),kolom("kat","Kategori",m[1],"pilih",[...new Set(["MPV","SUV","4x4","Motor",m[1]])].map(x=>[x])),kolom("kursi","Kapasitas (kursi)",m[2],"number"),kolom("harga","Harga per hari (Rp)",m[3],"number"),kolom("lokasi","Lokasi",lokasi(m)),kolom("status","Status",m[10]?.status||"","pilih",[["Otomatis dari jadwal",""],["Tidak tersedia (nonaktif)","Nonaktif"]]));
+  bagian("1. Informasi kendaraan",kolom("nama","Nama",m[0]),kolom("kat","Kategori",m[1],"pilih",[...new Set(["MPV","SUV","4x4","Motor",m[1]])].map(x=>[x])),kolom("kursi","Kapasitas (kursi)",m[2],"number"),kolom("harga","Harga per hari (Rp)",m[3],"number"),kolom("lokasi","Lokasi",lokasi(m)),kolom("status","Status",m[10]?.status||"","pilih",[["Otomatis dari jadwal",""],["Tidak tersedia (tetap tampil)","Nonaktif"],["Disembunyikan dari situs","Sembunyi"]]));
   bagian("2. Galeri foto",foto);
   [[3,"3. Deskripsi dan informasi"],[4,"4. Ketentuan sewa"],[5,"5. Persyaratan sewa"]].forEach(([n,t])=>bagian(t,...F.filter(x=>x[3]==n).map(x=>kolom(x[0],x[1],val(m,x[0]),"area"))));
   const err=el("p"),simpanB=el("button","Simpan detail","btn"),aksi=el("div","","ak");aksi.append(err,tbl(["Batal",()=>d.close(),"in"]),simpanB);f.append(aksi);
@@ -99,5 +99,6 @@ window.kelolaDetail=m=>{
 if(location.pathname.replace(/\/$/,"").endsWith("/admin")){const t=$("tambah"),a=t.onclick;t.onclick=e=>{const n=M.length;a.call(t,e);if(M.length>n)kelolaDetail(M.at(-1))}}
 
 const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=1";document.head.append(css);
+window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 })();

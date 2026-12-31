@@ -166,7 +166,8 @@ const ko=el("details","","kotak"),badan=el("div","","c");ko.append(el("summary",
 badan.append(ed,el("b","Harga per hari"),h,pl,tbl(["Kelola detail & galeri foto",()=>kelolaDetail(m)]));kotakkan(ko,"Edit "+m[0]);
 ko.open=terbuka.has(m);ko.ontoggle=()=>{if(!ko.isConnected)return;ko.open?terbuka.add(m):(terbuka.delete(m),gulir.delete(m))};
 badan.onscroll=()=>gulir.set(m,badan.scrollTop);if(ko.open)requestAnimationFrame(()=>badan.scrollTop=gulir.get(m)||0);
-r.append(g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · Rp "+Number(m[3]).toLocaleString("id-ID")+"/hari"),ko,x);return r}))}
+const urut=el("div","","alat");[["↑ Naikkan",-1],["↓ Turunkan",1]].forEach(([t,d])=>{let j=i+d;while(M[j]&&(M[j][1]=="Motor")!=(m[1]=="Motor"))j+=d;const b=tbl([t,()=>{[M[i],M[j]]=[M[j],M[i]];ubah()},"in"]);b.disabled=!M[j];urut.append(b)});
+r.append(urut,g,el("h3",m[0]),el("p",m[1]+" · "+m[2]+" kursi · Rp "+Number(m[3]).toLocaleString("id-ID")+"/hari"),ko,x);return r}))}
 function yakin(teks,aksi){const b=tbl([teks,()=>{if(!b.dataset.yakin){b.dataset.yakin=1;b.textContent="Yakin hapus?";setTimeout(()=>{delete b.dataset.yakin;b.textContent=teks},4000);return}aksi()},/^Hapus/.test(teks)?"in hapus":"in"]);return b}
 /* draf disimpan terpisah supaya ketikan tidak hilang kalau daftar digambar ulang */
 const draf=new WeakMap();
