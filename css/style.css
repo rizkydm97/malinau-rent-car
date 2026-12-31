@@ -1185,3 +1185,6 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 :is(button,a,summary):focus-visible{outline:3px solid #48b4ff;outline-offset:2px}
 button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){:is(button,a,summary,label){transition:none}}
+
+/* menu atas sudah punya Beranda: tombol "Kembali ke Beranda" di halaman menu tidak dipakai */
+.tkepala p:has(>a[href="#beranda"]){display:none!important}

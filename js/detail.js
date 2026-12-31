@@ -16,6 +16,7 @@ const F=[ /* [kunci, label, bawaan, bagian] */
 ["sopir","Persyaratan dengan sopir (satu per baris)","",5],
 ["lepas","Persyaratan lepas kunci (satu per baris)","",5],
 ["dokumen","Persyaratan dan dokumen (satu per baris)","Identitas diri (KTP)\nKonfirmasi jadwal pemesanan\nKetentuan lain sesuai jenis penyewaan",5]];
+F.push(...[["transmisi","Transmisi (contoh: Automatic)"],["bahan","Bahan bakar (contoh: Bensin)"],["tahun","Tahun kendaraan"]].map(x=>[...x,"",6]));
 const val=(m,k)=>{const f=F.find(f=>f[0]==k);return m[10]?.[k]??(typeof f[2]=="function"?f[2](m):f[2])};
 const lokasi=m=>m[10]?.lokasi??"Malinau",hero=m=>m[10]?.hero||(!m[5]&&m[10]?.hero===undefined&&avz(m)?"/assets/avanza-hero.webp":"");
 function galeri(m){let g=[...(m[7]||[])];
@@ -61,6 +62,9 @@ detail=(m,asal)=>{
   <div class="th">${g.map((x,j)=>`<button data-j="${j}" aria-label="Foto ${esc(x.t)}"><img src="${x.src}" alt=""></button>`).join("")}</div></div>
   <div class="ket"><div class="jj"><h2>${esc(m[0])}</h2><strong class="${off?"no":""}">${ic("ok")}${status}</strong></div><div class="meta">${meta}</div>
   <small>Harga Sewa</small><div class="hg"><b>${rp(m[3])}</b> / Hari</div><div class="chip">${ic("jam")}Untuk setiap 24 jam</div>${sewaNanti(m)&&!off?`<small>${esc(teksKosong(m))}</small>`:""}
+  <div class="sp"><div class="sj"><h3>${ic("car")}Detail Kendaraan</h3><button type="button" class="si" aria-expanded="false">${ic("i")}Informasi ${m[1]=="Motor"?"motor":"mobil"}<i></i></button></div>
+  <dl>${[["car","Transmisi",val(m,"transmisi")],["bbm","Bahan Bakar",val(m,"bahan")],["org","Kapasitas Penumpang",m[1]=="Motor"?"":m[2]+" Penumpang"],["cal","Tahun Kendaraan",val(m,"tahun")],["car","Tipe Kendaraan",m[1]]].filter(x=>x[2]).map(([n,a,b])=>`<div>${ic(n)}<dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+  <p class="sd">${esc([val(m,"deskripsi"),...baris(val(m,"fasilitas"))].join("\n"))}</p></div>
   <div class="tm"><h3>${ic("jam")}Ketentuan Waktu Sewa</h3><div>${term("jam",esc(val(m,"durasi")),val(m,"durasiKet"))}${term("cal","Perpanjangan",val(m,"panjang"))}${term("awas","Keterlambatan",val(m,"telat"))}</div></div></div></section>
   <section class="bw"><article><h3>${ic("dok")}Persyaratan Sewa</h3><ul>${[...baris(val(m,"dokumen")),...baris(val(m,"sopir")).map(x=>"Dengan sopir: "+x),...baris(val(m,"lepas")).map(x=>"Lepas kunci: "+x)].map(x=>li("ok",x)).join("")}</ul></article>
   <article><h3>${ic("i")}Informasi Tambahan</h3><ul>${[["bbm","Ketentuan BBM : "+val(m,"bbm")],["pin","Lokasi pengambilan : "+val(m,"ambil")],["i","Biaya tambahan : "+val(m,"biaya")],...baris(val(m,"fasilitas")).map(x=>["ok",x]),...baris(val(m,"info")).map(x=>["i",x])].map(x=>li(...x)).join("")}</ul></article>
@@ -86,7 +90,9 @@ detail=(m,asal)=>{
   const asli=document.querySelector(".bar .logo"),lg=q(".lg");
   if(asli?.classList.contains("gambar")){lg.classList.add("gambar");lg.style.backgroundImage=asli.style.backgroundImage}
   else{lg.innerHTML="<i></i><b>Malinau Prestige</b><small>— Rent Car —</small>";if(asli)lg.firstChild.style.backgroundImage=getComputedStyle(asli,"::before").backgroundImage}
-  $("lapis").onscroll=()=>q("[data-kembali]").classList.toggle("kecil",$("lapis").scrollTop>100);
+  const si=q(".si");si.onclick=()=>si.setAttribute("aria-expanded",p.classList.toggle("info-buka"));
+  const th3=q(".tm h3");th3.insertAdjacentHTML("beforeend",`<small>${esc(val(m,"durasi"))} • Perpanjangan • Keterlambatan</small><i></i>`);
+  th3.tabIndex=0;th3.onclick=()=>q(".tm").classList.toggle("buka");th3.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();th3.onclick()}};
   p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);if(asal)mundur=()=>daftar(true)};
 const skala=()=>{const p=document.querySelector(".vp");if(p){const w=$("lapis").clientWidth;p.style.zoom=w>=1000?w/1536:1}};
 addEventListener("resize",skala);
@@ -111,7 +117,7 @@ window.kelolaDetail=m=>{
   bagian("1. Informasi kendaraan",kolom("nama","Nama",m[0]),kolom("kat","Kategori",m[1],"pilih",[...new Set(["MPV","SUV","4x4","Motor",m[1]])].map(x=>[x])),kolom("kursi","Kapasitas (kursi)",m[2],"number"),kolom("harga","Harga per hari (Rp)",m[3],"number"),kolom("lokasi","Lokasi",lokasi(m)),kolom("status","Status",m[10]?.status||"","pilih",[["Otomatis dari jadwal",""],["Tidak tersedia (tetap tampil)","Nonaktif"],["Disembunyikan dari situs","Sembunyi"]]));
   if(baru)f.lastChild.append(kolom("plat","Nomor polisi (boleh kosong)",""),kolom("unit","Jumlah unit",1,"number"));
   bagian("2. Galeri foto",foto);
-  [[3,"3. Deskripsi dan informasi"],[4,"4. Ketentuan sewa"],[5,"5. Persyaratan sewa"]].forEach(([n,t])=>bagian(t,...F.filter(x=>x[3]==n).map(x=>kolom(x[0],x[1],val(m,x[0]),"area"))));
+  [[6,"Spesifikasi kendaraan"],[3,"3. Deskripsi dan informasi"],[4,"4. Ketentuan sewa"],[5,"5. Persyaratan sewa"]].forEach(([n,t])=>bagian(t,...F.filter(x=>x[3]==n).map(x=>kolom(x[0],x[1],val(m,x[0]),n==6?"text":"area"))));
   const err=el("p"),simpanB=el("button",baru?"Simpan kendaraan":"Simpan detail","btn"),aksi=el("div","","ak");aksi.append(err,tbl(["Batal",()=>d.close(),"in"]),simpanB);f.append(aksi);
   f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),nama=v.nama.trim(),lama=m[0];for(const k of ["harga","kursi"])v[k]=v[k].replace(/\D/g,"");
     if(!nama||!(+v.harga>0)||!(+v.kursi>0))return err.textContent="Nama, kapasitas, dan harga wajib diisi dengan benar.";
@@ -126,7 +132,7 @@ window.kelolaDetail=m=>{
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=6";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=7";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 })();

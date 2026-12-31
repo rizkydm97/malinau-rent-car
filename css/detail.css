@@ -108,3 +108,40 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 .vp header .lg{margin:0 auto 0 52px;width:140px}.vp header .lg b{font-size:16px}
 .vp header .hub{font-size:12px;padding:0 10px}
 }
+
+.vp .sp{display:none}.vp .tm h3 small,.vp .tm h3 i{display:none}
+/* tombol Kembali di HP dan tablet diam di tempat, tidak ikut digulir */
+@media(max-width:999px){.vp [data-kembali]{position:absolute}}
+/* tampilan HP */
+@media(max-width:700px){
+.vp header{padding:14px 14px 34px}
+.vp header .lg{margin:0 auto 0 50px}
+.vp .jd{margin-top:14px}.vp h1{font-size:30px}.vp .jd p{font-size:15px;max-width:300px}
+.vp .jd span{height:36px;font-size:14px;padding:0 13px}.vp .jd>div span:last-child{display:none}
+.vp header .hc{width:68%;height:170px;margin:-30px 0 0 auto}.vp .hc img{padding:0 4px 12px}.vp .hc::after{height:60px}
+.vp main{margin-top:-20px;padding:18px 16px}
+.vp .atas{display:flex;flex-direction:column;gap:0}.vp .ket{display:contents}
+.vp .ket>*{order:0}.vp .sp{display:block;order:1}.vp .gl{order:2}.vp .ket>.tm{order:3}
+.vp .gl{display:none}.vp.info-buka:not(.satu) .gl{display:block;margin-top:12px}
+.vp .jj{flex-direction:column;align-items:flex-start;padding:0}.vp h2{font-size:29px}
+.vp .jj strong{margin-top:4px;border-radius:20px;font-size:14px}
+.vp .meta{gap:0;margin-top:12px;flex-wrap:nowrap}.vp .meta span{gap:8px;padding:0 14px;border-left:1px solid #d5e2f5}.vp .meta span:first-child{padding-left:0;border:0}
+.vp .meta svg{width:22px;height:22px}
+.vp .ket>.chip{display:none}
+.vp .hg{padding-bottom:12px;border-bottom:1px solid #d5e2f5}
+.vp .sp{margin-top:14px}.vp .sj{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vp .sp h3{font-size:18px;gap:10px}.vp .sp h3 svg{width:28px;height:28px}
+.vp .si{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:0;border-radius:19px;background:#dceafd;color:#0a55d0;font:500 13px Roboto,sans-serif}.vp .si svg{width:18px;height:18px}
+.vp .si i,.vp .tm h3 i{display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-3px 2px 0 4px}
+.vp .si[aria-expanded=true] i,.vp .tm.buka h3 i{rotate:225deg;margin-top:4px}
+.vp dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vp dl>div{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:center;background:#edf2fd;border-radius:10px;padding:10px}
+.vp dl svg{grid-row:span 2;width:26px;height:26px;color:#0a3f9e}.vp dt{font-size:12px;line-height:1.3;color:#34476f}.vp dd{font-size:15px;font-weight:700}
+.vp .sd{display:none;white-space:pre-line;margin-top:12px;font-size:14px;color:#34476f}.vp.info-buka .sd{display:block}
+.vp .tm{background:none;border:0;border-top:1px solid #d5e2f5;border-radius:0;padding:14px 0 0;margin-top:14px}
+.vp .tm h3{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;column-gap:12px;align-items:center;cursor:pointer;font-size:17px}
+.vp .tm h3>svg{grid-row:span 2}.vp .tm h3 small{display:block;grid-column:2;grid-row:2;font-size:12.5px;font-weight:400;color:#34476f}
+.vp .tm h3 i{grid-column:3;grid-row:1/span 2;color:#0a55d0}
+.vp .tm>div{display:none}.vp .tm.buka>div{display:grid;margin-top:12px}
+}
+@media(max-width:700px){.vp .sp h3{font-size:16px;white-space:nowrap;gap:8px}.vp .sp h3 svg{width:24px;height:24px}.vp .si{white-space:nowrap;font-size:12px;padding:0 9px;gap:5px}}

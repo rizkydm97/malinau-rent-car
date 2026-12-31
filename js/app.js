@@ -389,7 +389,7 @@ $("cari").addEventListener("click",cek);$("kode").addEventListener("input",()=>b
 $("kode").addEventListener("keydown",e=>{if(e.key=="Enter")setTimeout(cek)})})();
 //@@
 (()=>{const sek=$("cek");
-const balik=Object.assign(document.createElement("a"),{href:"#beranda",textContent:"‹ Kembali ke beranda",className:"tl"});balik.style.cssText="display:inline-block;margin-bottom:16px";sek.prepend(balik);
+const balik=Object.assign(document.createElement("a"),{href:"#beranda",textContent:"‹ Kembali ke beranda",className:"tl",hidden:true});balik.style.cssText="display:none";sek.prepend(balik);
 function lihat(){const c=location.hash=="#cek",adm=location.hash=="#admin";
 [...document.querySelector("main").children].forEach(x=>{if(x!=sek&&x.tagName=="SECTION")x.hidden=c});sek.hidden=!c;
 if(!adm)document.querySelector("header").hidden=c;
