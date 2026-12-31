@@ -52,7 +52,7 @@ detail=(m,asal)=>{
   const meta=`<span>${ic("car")}${esc(m[1])}</span>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span>`;
   const p=el("div","","vp");
   p.innerHTML=`<header><a class="lg" data-go="beranda" aria-label="Malinau Prestige Rent Car"></a>
-  <nav><a data-kembali href="#"><svg viewBox="0 0 24 24"><path d="M11 5l1.4 1.4L7.8 11H20v2H7.8l4.6 4.6L11 19l-7-7z"/></svg>Kembali</a><a data-go="beranda">${ic("home")}Beranda</a></nav>
+  <nav><a data-kembali href="#"><svg viewBox="0 0 24 24"><path d="M11 5l1.4 1.4L7.8 11H20v2H7.8l4.6 4.6L11 19l-7-7z"/></svg>Kembali</a></nav>
   <a class="hub" target="_blank" href="https://wa.me/${WA}">${ic("wa")}Hubungi Kami</a>
   <div class="jd"><em>${esc(m[1])}</em><h1>${esc(m[0])}</h1><p>${esc(val(m,"deskripsi"))}</p><div>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span><span class="${off?"no":""}">${ic("ok")}${status}</span></div></div>
   <div class="hc">${hero(m)||m[5]||g[0]?`<img alt="${esc(m[0])}" src="${hero(m)||m[5]||g[0].src}">`:""}</div></header>
@@ -123,7 +123,7 @@ window.kelolaDetail=m=>{
     d.close();ubah()};
   d.append(el("h2","Detail kendaraan: "+m[0]),f);d.onclose=()=>d.remove();document.body.append(d);gambarF();d.showModal()};
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=4";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=5";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 })();

@@ -93,3 +93,6 @@
 .va,.am-rinci{min-width:0}.am-rinci{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;border-top:1px solid #cbd9ef;padding-top:12px}
 .am-rinci h3{margin:0;font-size:1rem}.am-rinci label{display:flex;flex-direction:column;gap:4px}.am-rinci .in{width:100%;box-sizing:border-box;margin:0}
 @media(max-width:999px){.vp .lg{width:150px}.vp nav{justify-content:flex-start}}
+
+/* hanya satu garis gulir saat detail terbuka */
+html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflow:hidden}
