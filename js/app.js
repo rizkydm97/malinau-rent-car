@@ -713,6 +713,37 @@ Cari mobil atau motor|Search cars or motorbikes
 Cari kendaraan|Search vehicles
 Kendaraan tidak ditemukan. Coba kata lain.|No vehicles found. Try another word.
 Detail mobil belum diisi.|No car details yet.
+Lihat|Show
+Detail Kendaraan|Vehicle Details
+Transmisi|Transmission
+Bahan Bakar|Fuel
+Kapasitas Penumpang|Passenger Capacity
+Tahun Kendaraan|Vehicle Year
+Tipe Kendaraan|Vehicle Type
+Informasi mobil|Car information
+Informasi motor|Motorbike information
+Foto mobil|Car photos
+Foto motor|Motorbike photos
+Ketentuan Waktu Sewa|Rental Period Terms
+Perpanjangan|Extension
+Keterlambatan|Late Return
+Informasi Tambahan|Additional Information
+Pesan Kendaraan Ini|Book This Vehicle
+2 Penumpang|2 Passengers
+3 Penumpang|3 Passengers
+4 Penumpang|4 Passengers
+5 Penumpang|5 Passengers
+6 Penumpang|6 Passengers
+7 Penumpang|7 Passengers
+8 Penumpang|8 Passengers
+9 Penumpang|9 Passengers
+10 Penumpang|10 Passengers
+11 Penumpang|11 Passengers
+12 Penumpang|12 Passengers
+13 Penumpang|13 Passengers
+14 Penumpang|14 Passengers
+15 Penumpang|15 Passengers
+16 Penumpang|16 Passengers
 Utama|Main
 Tersedia|Available
 Tidak tersedia|Unavailable

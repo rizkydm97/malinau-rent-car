@@ -198,3 +198,9 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 .vp .sd.buka h3 i::after,.vp .tm.buka h3 i::after{rotate:225deg;margin-top:3px}
 .vp .sd p{display:none}.vp .sd.buka p{display:block}
 }
+/* rapikan per ukuran layar */
+.vp .hc:not(:has(img)){display:none}
+@media(max-width:999px){.vp header .hc:not(:has(img)){display:none}}
+@media(min-width:701px) and (max-width:999px){.vp .bs{aspect-ratio:auto;height:380px}.vp .th button{height:84px}}
+@media(max-width:999px) and (max-height:500px){.vp header .hc{height:150px}.vp header{padding-bottom:30px}.vp .bs{aspect-ratio:auto;height:260px}}
+@media(max-width:359px){.vp dl>div{grid-template-columns:18px minmax(0,1fr);column-gap:6px;padding:8px 6px}.vp dl svg{width:18px;height:18px}.vp dt{font-size:10.5px}.vp dd{font-size:12.5px}}

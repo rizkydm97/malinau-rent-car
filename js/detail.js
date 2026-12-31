@@ -44,7 +44,7 @@ function masuk(m){balik=null;const h=$("lapis").querySelector(".hc img"),a=fotoA
     balik={m,q,dari:ke};anim.terbang(q.src,anim.muat(awal,q.w,q.h),ke,false,()=>h.style.visibility="")}).catch(()=>h.style.visibility="")}
 function pulang(){if(!balik)return;const{m,q,dari}=balik;balik=null;
   setTimeout(()=>{const a=fotoAsal(m);if(!a)return;a.style.visibility="hidden";anim.terbang(q.src,dari,anim.muat(a.getBoundingClientRect(),q.w,q.h),true,()=>a.style.visibility="")},60)}
-new MutationObserver(()=>{if($("lapis").hidden){if(posisi!==null){const y=posisi,ke=()=>scrollTo({top:y,behavior:"instant"});posisi=null;ke();setTimeout(ke,30)}pulang()}}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if($("lapis").hidden){$("lapis").querySelectorAll("dialog[open]").forEach(x=>x.close());if(posisi!==null){const y=posisi,ke=()=>scrollTo({top:y,behavior:"instant"});posisi=null;ke();setTimeout(ke,30)}pulang()}}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
 
 detail=(m,asal)=>{
   if($("lapis").hidden)posisi=scrollY;
@@ -87,7 +87,7 @@ detail=(m,asal)=>{
   if(g.length<2)p.classList.add("satu");if(!g.length)p.classList.add("tanpa");
   let x0=null;q(".bs").onpointerdown=e=>x0=e.clientX;q(".bs").onpointercancel=()=>x0=null;
   q(".bs").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));besar.onclick=null;setTimeout(()=>besar.onclick=()=>p.querySelector(".vz").showModal(),50)}};
-  q(".ps button").onclick=()=>ambil(m);
+  q(".ps button").onclick=()=>{posisi=null;ambil(m)};
   const asli=document.querySelector(".bar .logo"),lg=q(".lg");
   if(asli?.classList.contains("gambar")){lg.classList.add("gambar");lg.style.backgroundImage=asli.style.backgroundImage}
   else{lg.innerHTML="<i></i><b>Malinau Prestige</b><small>— Rent Car —</small>";if(asli)lg.firstChild.style.backgroundImage=getComputedStyle(asli,"::before").backgroundImage}
@@ -147,7 +147,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=13";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=15";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();
