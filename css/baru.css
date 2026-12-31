@@ -126,3 +126,8 @@ html body.diadmin #admin .isiadm>.am-atas{margin-bottom:4px}
 #admin .am-bulan{display:flex;gap:8px;align-items:center}
 #admin .am-bulan .am-reset{align-self:center}
 #admin [data-p=order]>#tabK{margin:14px 0 4px}
+/* panah armada tetap menempel di foto kendaraan, tidak lari ke atas halaman */
+#armada .panggung{position:relative}
+/* panah Isi Halaman tetap sebaris di HP kecil */
+#admin [data-p=isi] summary{position:relative;padding-right:40px}
+#admin [data-p=isi] summary::after{float:none;position:absolute;right:16px;top:50%;translate:0 -50%}
