@@ -1721,7 +1721,7 @@ tglPilih.textContent=v.toLocaleDateString(LOK(),{weekday:"long",day:"2-digit",mo
 let bisa=true;if(cek){const a=cek.dari||isoLokal(v),b=cek.dari?isoLokal(v):isoLokal(sehari(v));bisa=cek.nama.some(n=>unitBisa(n,a,b))}
 okB.disabled=!bisa;ket.classList.toggle("bentrok",!bisa);
 ket.textContent=!bisa?(en?"Already booked for this time. Pick another date or hour.":"Sudah disewa pada jadwal ini. Pilih tanggal atau jam lain.")
-:selesaiSewa?(en?"Return the vehicle at "+pukul:"Pengembalian kendaraan pukul "+pukul):(en?"Your booking starts at "+pukul:"Reservasi berlaku mulai pukul "+pukul)}
+:selesaiSewa?(en?"Return the vehicle at "+pukul:"Pengembalian kendaraan pukul "+pukul)+(cek&&cek.dari?(en?". Rental length: ":". Lama sewa: ")+Math.ceil((v-new Date(cek.dari))/864e5)+(en?" day(s)":" hari"):""):(en?"Your booking starts at "+pukul:"Reservasi berlaku mulai pukul "+pukul)}
 jam.onchange=()=>{v.setHours(+jam.value);gambarnya()};menit.onchange=()=>{v.setMinutes(+menit.value);gambarnya()};
 const baris=el("div","","jam");baris.append(jam,menit);const aksi=el("div","","aksi"),okB=tbl(["OK",()=>{if(cek&&cek.terapkan&&cek.nama.length==1)cek.terapkan(cek.nama[0]);selesai(isoLokal(v));d.close()},"btn oke"]);
 okB.prepend(ikon('<path d="M5 12l5 5L19 7"/>'));
@@ -1729,13 +1729,14 @@ aksi.append(tbl([LOK()=="en-GB"?"Cancel":"Batal",()=>d.close(),"in"]),okB);
 const legenda=el("div","","legenda");if(cek){for(const s of ["ada","sebagian","penuh"])legenda.append(el("span",ARTI()[s],"k-"+s))}
 const en=LOK()=="en-GB",kepala=el("div","","kepala"),tj=el("div"),foto=el("img","","foto");foto.hidden=true;
 tj.append(el("h3",judul.replace(/\s*\(.*\)/,"").replace(/ (\S)/g,(x,h)=>" "+h.toUpperCase())),
-el("small",selesaiSewa?(en?"Pick your return date (minimum 1 day)":"Pilih tanggal pengembalian (minimal 1 hari)"):(en?"Pick your departure date":"Pilih tanggal keberangkatan kendaraan Anda")));
+el("small",selesaiSewa?(en?"When will you return it? (minimum 1 day)":"Kapan kendaraan dikembalikan? (minimal 1 hari)"):(en?"Pick your departure date":"Pilih tanggal keberangkatan kendaraan Anda")));
 const atas=el("div","","judul");atas.append(ikon(IKON_KALENDER,"lambang"),tj);kepala.append(foto,atas,cek?pitaUnit(cek,foto,gambarnya):"");
 nav.insertBefore(el("span","","bulan"),majuB);nav.querySelector(".bulan").append(ikon(IKON_KALENDER),nama);
 const terpilih=el("div","","terpilih"),tt=el("div");tt.append(el("small",en?"Selected date:":"Tanggal yang dipilih:"),tglPilih);terpilih.append(ikon(IKON_JAM),tt);
 const waktu=el("p","","waktu");waktu.append(ikon(IKON_JAM),el("b",en?"Pick a time":"Pilih Waktu"));
 const info=el("div","","info");info.append(ikon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),ket);
-const badan=el("div","","badan");badan.append(nav,grid,legenda,terpilih,waktu,baris,info,aksi);d.append(kepala,badan);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
+const badan=el("div","","badan");if(selesaiSewa&&cek&&cek.dari)badan.append(el("p",(en?"Start: ":"Mulai: ")+tglPanjang(cek.dari),"mulai-dari"));
+badan.append(nav,grid,legenda,terpilih,waktu,baris,info,aksi);d.append(kepala,badan);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
 
 function ARTI(){return LOK()=="en-GB"?{ada:"Available",sebagian:"Some hours",penuh:"Fully booked"}:{ada:"Tersedia",sebagian:"Sebagian jam",penuh:"Penuh"}}
 
@@ -1755,6 +1756,14 @@ function tombolReset(lalu){const b=tbl(["Reset",()=>{hapusTanggal();lalu&&lalu()
 /* keterangan jadwal yang sedang dipakai menyaring daftar kendaraan */
 function jadwalAktif(){const d=el("div","","jadwal-aktif"),t=i=>$(i).value?new Date($(i).value).toLocaleString(document.documentElement.lang=="en"?"en-GB":"id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"…";
 d.hidden=!($("mulai").value||$("akhir").value);d.append(el("span","Jadwal: "+t("mulai")+" – "+t("akhir")),tombolReset(()=>daftar(true)));return d}
+/* jeda setelah tanggal mulai: beri tahu dulu, kalender selesai dibuka lewat tombol */
+function tanyaSelesai(v,lanjut,ubahMulai){const en=LOK()=="en-GB",d=el("dialog","","lanjut-tgl");
+const tekan=(t,c,f)=>tbl([t,()=>{d.close();f&&f()},c]);
+d.append(el("div","✓","centang"),el("h3",en?"Start date saved":"Tanggal mulai tersimpan"),el("strong",tglPanjang(v)),
+el("p",en?"Now pick when you will return the vehicle.":"Sekarang pilih kapan kendaraan dikembalikan."),
+tekan(en?"Pick return date":"Pilih tanggal selesai","btn",lanjut),tekan(en?"Change start date":"Ubah tanggal mulai","in",ubahMulai));
+d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+const tglPanjang=v=>new Date(v).toLocaleString(LOK(),{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 /* memasang pemilih tanggal pada pasangan isian mulai dan selesai */
 function pasangJadwal(mulai,akhir){
 const set=(i,v)=>{i.value=v;i.dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()};
@@ -1762,9 +1771,9 @@ const minMulai=()=>new Date(Date.now()-(mulai.id=="wm"?3e5:0));
 const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(mulai,v);/* tanggal selesai lama yang menabrak jadwal sewa diganti */
 if(akhir.value&&(new Date(akhir.value)<sehari(v)||!unitKalender(mulai.id).nama.some(n=>unitBisa(n,v,akhir.value))))set(akhir,"");
 /* langsung lanjut memilih tanggal selesai */
-setTimeout(bukaAkhir,60)},unitKalender(mulai.id));
+setTimeout(mulai.lanjutSelesai,60)},unitKalender(mulai.id));
 const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>set(akhir,v),{...unitKalender(mulai.id),dari:mulai.value})};
-mulai.lanjutSelesai=bukaAkhir;
+mulai.lanjutSelesai=()=>tanyaSelesai(mulai.value,bukaAkhir,bukaMulai);
 [[mulai,bukaMulai],[akhir,bukaAkhir]].forEach(([i,f])=>{i.type="hidden";const b=tbl(["",f,"tombol-tgl"]);i.after(b);daftarTombol.push([i,b])});segarTanggal()}
 pasangJadwal($("mulai"),$("akhir"));
 $("akhir").parentElement.append(tombolReset());$("c_akhir")?.parentElement.append(tombolReset());

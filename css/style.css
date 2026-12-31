@@ -1338,3 +1338,14 @@ body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a):hover{background
 body.diadmin :is(#admin .isiadm,#lapis) :is(button,a.btn,label.up).ditekan{background:#0866df!important;color:#fff!important}
 body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah).ditekan{background:#b3261e!important}
 body.diadmin :is(#admin .isiadm,#lapis) .ditekan :not(.baru-merah){color:inherit!important}
+
+/* pemberitahuan sebelum memilih tanggal selesai */
+dialog.lanjut-tgl{box-sizing:border-box;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:22px 20px;border:0;border-radius:18px;background:#fff;color:#0b1f4d;text-align:center;font-family:"Plus Jakarta Sans",sans-serif}
+dialog.lanjut-tgl::backdrop{background:#0b1b3599}
+dialog.lanjut-tgl .centang{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#14924a;color:#fff;font-size:1.6rem;font-weight:800}
+dialog.lanjut-tgl h3{margin:0 0 6px;font-size:1.15rem}dialog.lanjut-tgl p{margin:12px 0 14px;color:#4a5b80}
+dialog.lanjut-tgl button{display:block;width:100%;min-height:48px;margin:8px 0 0;cursor:pointer}
+dialog.lanjut-tgl button.in{background:#fff;color:#1052b5;border:2px solid #1668dc;border-radius:12px;font-weight:700}
+.pilih-tgl .mulai-dari{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#e7f0ff;color:#0b3f94;font-weight:700;font-size:.85rem}
+dialog.lanjut-tgl h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}
+dialog.lanjut-tgl button:not(.btn,.in){position:absolute;top:10px;right:10px;width:40px;min-width:0;height:40px;min-height:40px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3fb;color:#0b1f4d}
