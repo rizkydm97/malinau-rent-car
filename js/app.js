@@ -73,7 +73,7 @@ d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 /* kendaraan baru tersimpan setelah tanggal mulai dipilih */
 function pesanNanti(m,t){tutup();location.hash="pesan";$("pesan").scrollIntoView();
 kotakTanggal("Tanggal mulai",t,new Date(t),v=>{$("unit").value=m[0];sinkron();$("mulai").value=v;if(!$("akhir").value||new Date($("akhir").value)<sehari(v))$("akhir").value=isoLokal(sehari(v));
-["mulai","akhir"].forEach(i=>$(i).dispatchEvent(new Event("change",{bubbles:true})));segarTanggal()})}
+["mulai","akhir"].forEach(i=>$(i).dispatchEvent(new Event("change",{bubbles:true})));segarTanggal()},{nama:[m[0]],judul:m[0]})}
 function ambil(m){if(cekSedia(m)[0]=="Tidak tersedia")return;if(sewaNanti(m))return tanyaSewa(m);$("unit").value=m[0];sinkron();tutup();location.hash="pesan";$("pesan").scrollIntoView()}
 function info(m){const [t,w]=cekSedia(m),a=el("div","","alat");a.append(el("span",t,"lbl "+w),el("b",rp(m[3])+"/hari"));if(sewaNanti(m))a.append(el("small",teksKosong(m),"kosong-kapan"));return a}
 function tombolPilih(m){const b=tbl(["Pilih ini",()=>ambil(m)]);b.disabled=cekSedia(m)[0]=="Tidak tersedia";if(b.disabled){b.textContent="Tidak tersedia di tanggal ini";b.style.opacity=.55;b.style.cursor="not-allowed"}else if(sewaNanti(m))b.textContent="Pesan jadwal lain";return b}
@@ -1320,7 +1320,8 @@ const u=t.nodeValue.replace(/Motor(,| ·) 2 kursi/g,"Motor$1 matic").replace(/\b
 ["Mobil","Motor"].forEach(v=>{const t=tbl([v,()=>{J=v;pisah()},""]);t.dataset.v=v;bar.append(t)});isi.prepend(bar);
 const nama=motor=>M.filter(m=>(m[1]=="Motor")==motor).map(m=>m[0]);
 function pisah(){const pakai=["cek","order","kal","arm"].includes(tab);bar.hidden=!pakai;
-if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),t=h&&(h.querySelector(":scope>.petunjuk")||h.querySelector(":scope>h2"));if(t&&t.nextElementSibling!=bar)t.after(bar)}
+if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),wadah=h&&({cek:$("sedia"),order:$("q").parentElement,kal:h.querySelector(".am-saring"),arm:$("unitTabel")?.parentElement})[tab];
+if(wadah&&bar.parentElement!=wadah){tab=="arm"?$("unitTabel").before(bar):wadah.prepend(bar)}}
 const ini=nama(J=="Motor"),lain=pakai?nama(J!="Motor"):[];
 isi.querySelectorAll("#kelola>*,tr,#pesanan>*,#dekat>*,details .alat,li").forEach(e=>{const t=e.textContent+" "+[...e.querySelectorAll("input")].map(x=>x.value).join(" ");e.classList.toggle("lain",lain.some(n=>t.includes(n))&&!ini.some(n=>t.includes(n)))});
 bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=tab=="order"?P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length:0,t=b.dataset.v+(j?j:"");if(b.textContent!=t){b.textContent=b.dataset.v;if(j){const x=el("b",String(j),"baru-merah");x.title=j+" pesanan baru";b.append(x)}}});
@@ -1661,7 +1662,17 @@ if(new Date(a)<Date.now()-6e5)return "Tanggal atau jam mulai sudah lewat. Pilih 
 if(new Date(b)<sehari(a))return "Sewa minimal 1 hari: selesai paling cepat besok di jam yang sama.";
 return ""}
 
-function kotakTanggal(judul,nilai,min,selesai){
+/* kalender ketersediaan: warna tiap hari dan cek jadwal yang dipilih */
+function unitBisa(nama,a,b){const m=M.find(m=>m[0]==nama);return !!m&&m[10]?.status!="Nonaktif"&&m[10]?.status!="Sembunyi"&&sisaUnit(nama,a,b)>0}
+function statusHari(l,t,batas){const d=isoLokal(t).slice(0,10),awal=d==isoLokal(batas).slice(0,10)?batas.getHours():0;
+if(l.some(n=>unitBisa(n,d+"T"+dua2(awal)+":00",d+"T23:59")))return "ada";
+for(let j=awal;j<24;j++)if(l.some(n=>unitBisa(n,d+"T"+dua2(j)+":00",d+"T"+dua2(j)+":59")))return "sebagian";
+return "penuh"}
+/* formulir pesan: kendaraan yang dipilih (atau semua sejenis); bagian armada: kendaraan yang sedang tampil */
+function unitKalender(diArmada){const u=diArmada?$("nm").textContent:$("unit").value;if(M.some(m=>m[0]==u))return{nama:[u],judul:u};
+const motor=V=="Motor",en=LOK()=="en-GB";return{nama:M.filter(m=>(m[1]=="Motor")==motor).map(m=>m[0]),judul:en?(motor?"all motorbikes":"all cars"):(motor?"semua motor":"semua mobil")}}
+
+function kotakTanggal(judul,nilai,min,selesai,cek){
 const d=el("dialog","","pilih-tgl"),batas=bulat5(min);
 let v=nilai&&new Date(nilai)>=batas?new Date(nilai):new Date(batas),bulan=new Date(v.getFullYear(),v.getMonth(),1);
 const nav=el("div","","nav"),nama=el("b"),grid=el("div","","hari"),jam=el("select","","in"),menit=el("select","","in"),ket=el("p","","catatan");
@@ -1678,16 +1689,23 @@ grid.textContent="";["Min","Sen","Sel","Rab","Kam","Jum","Sab"].forEach(h=>grid.
 for(let i=0;i<bulan.getDay();i++)grid.append(el("span"));
 const akhirBulan=new Date(bulan.getFullYear(),bulan.getMonth()+1,0).getDate();
 for(let h=1;h<=akhirBulan;h++){const t=new Date(bulan.getFullYear(),bulan.getMonth(),h),b=tbl([String(h),()=>{v.setFullYear(t.getFullYear(),t.getMonth(),t.getDate());gambarnya()},""]);
-b.disabled=t<awalHari(batas);if(+t==+awalHari(v))b.className="on";grid.append(b)}
+b.disabled=t<awalHari(batas);
+if(cek&&!b.disabled){const s=statusHari(cek.nama,t,batas);b.className="k-"+s;b.disabled=s=="penuh";b.setAttribute("aria-label",h+", "+ARTI()[s])}
+if(+t==+awalHari(v))b.classList.add("on");grid.append(b)}
 const hariBatas=+awalHari(v)==+awalHari(batas);
 jam.textContent="";for(let j=hariBatas?batas.getHours():0;j<24;j++)jam.add(new Option("Jam "+dua2(j),j));jam.value=v.getHours();
 menit.textContent="";for(let m=hariBatas&&v.getHours()==batas.getHours()?batas.getMinutes():0;m<60;m+=5)menit.add(new Option("Menit "+dua2(m),m));
 const m5=Math.floor(v.getMinutes()/5)*5;menit.value=[...menit.options].some(o=>+o.value==m5)?m5:menit.options[0].value;v.setMinutes(+menit.value,0,0);
-ket.textContent=(LOK()=="en-GB"?"Selected: ":"Dipilih: ")+v.toLocaleString(LOK(),{dateStyle:"full",timeStyle:"short"})}
+ket.textContent=(LOK()=="en-GB"?"Selected: ":"Dipilih: ")+v.toLocaleString(LOK(),{dateStyle:"full",timeStyle:"short"});
+if(cek){const a=cek.dari||isoLokal(v),b=cek.dari?isoLokal(v):isoLokal(sehari(v)),bisa=cek.nama.some(n=>unitBisa(n,a,b));okB.disabled=!bisa;ket.classList.toggle("bentrok",!bisa);
+if(!bisa)ket.textContent=LOK()=="en-GB"?"Already booked for this time. Pick another date or hour.":"Sudah disewa pada jadwal ini. Pilih tanggal atau jam lain."}}
 jam.onchange=()=>{v.setHours(+jam.value);gambarnya()};menit.onchange=()=>{v.setMinutes(+menit.value);gambarnya()};
-const baris=el("div","","jam");baris.append(jam,menit);const aksi=el("div","","aksi");
-aksi.append(tbl([LOK()=="en-GB"?"Cancel":"Batal",()=>d.close(),"in"]),tbl(["OK",()=>{selesai(isoLokal(v));d.close()}]));
-d.append(el("h3",judul),nav,grid,baris,ket,aksi);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
+const baris=el("div","","jam");baris.append(jam,menit);const aksi=el("div","","aksi"),okB=tbl(["OK",()=>{selesai(isoLokal(v));d.close()}]);
+aksi.append(tbl([LOK()=="en-GB"?"Cancel":"Batal",()=>d.close(),"in"]),okB);
+const legenda=el("div","","legenda");if(cek){for(const s of ["ada","sebagian","penuh"])legenda.append(el("span",ARTI()[s],"k-"+s))}
+d.append(el("h3",judul),cek?el("small",(LOK()=="en-GB"?"Availability: ":"Ketersediaan: ")+cek.judul,"untuk"):"",nav,grid,legenda,baris,ket,aksi);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
+
+function ARTI(){return LOK()=="en-GB"?{ada:"Available",sebagian:"Some hours",penuh:"Fully booked"}:{ada:"Tersedia",sebagian:"Sebagian jam",penuh:"Penuh"}}
 
 /* setelah pesanan terkirim, pilihan lama dikosongkan; nama dan nomor WA tetap */
 function kosongkanForm(){window.resetLokasi?.();document.querySelectorAll("#f [name=jenis]").forEach(r=>{r.checked=false;delete r.dataset.tadi});["unit","mulai","akhir","jemput"].forEach(i=>$(i).value="");kunciJ="";sinkron();atur();$("err").textContent="";$("lokasiInfo").textContent="";
@@ -1709,8 +1727,8 @@ d.hidden=!($("mulai").value||$("akhir").value);d.append(el("span","Jadwal: "+t("
 function pasangJadwal(mulai,akhir){
 const set=(i,v)=>{i.value=v;i.dispatchEvent(new Event("change",{bubbles:true}));segarTanggal()};
 const minMulai=()=>new Date(Date.now()-(mulai.id=="wm"?3e5:0));
-const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(mulai,v);if(!akhir.value||new Date(akhir.value)<sehari(v))set(akhir,isoLokal(sehari(v)))});
-const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>set(akhir,v))};
+const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(mulai,v);if(!akhir.value||new Date(akhir.value)<sehari(v))set(akhir,isoLokal(sehari(v)))},unitKalender(mulai.id=="c_mulai"));
+const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>set(akhir,v),{...unitKalender(mulai.id=="c_mulai"),dari:mulai.value})};
 [[mulai,bukaMulai],[akhir,bukaAkhir]].forEach(([i,f])=>{i.type="hidden";const b=tbl(["",f,"tombol-tgl"]);i.after(b);daftarTombol.push([i,b])});segarTanggal()}
 pasangJadwal($("mulai"),$("akhir"));
 $("akhir").parentElement.append(tombolReset());$("c_akhir")?.parentElement.append(tombolReset());

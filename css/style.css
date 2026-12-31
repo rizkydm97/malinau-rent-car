@@ -1217,3 +1217,24 @@ body.diadmin #lapis .kertas.kertas:has(:is(input,select,textarea))>.xbar{margin-
 @media(max-width:640px){#admin #tbl :is(td,th):first-child{min-width:0;padding-inline:6px}#admin #tbl .am-mini{width:36px;height:26px;margin-right:4px}}
 /* panah slider disembunyikan kalau hanya ada satu kendaraan */
 #kiri[hidden],#kanan[hidden]{display:none!important}
+/* tombol Mobil/Motor: kecil, menyatu dengan baris filter */
+#admin #tabK{display:inline-flex;align-self:center;width:fit-content;max-width:100%;gap:4px;margin:0 0 12px;padding:4px;border-radius:12px;background:#e7f0ff}
+#admin .am-saring>#tabK,#admin .alat>#tabK{margin:0}
+#admin #tabK[hidden]{display:none}
+#admin #tabK button{min-height:38px;padding:0 22px;border:0;border-radius:9px;background:transparent;color:#0b1f4d;font-size:.9rem}
+#admin #tabK button.on{background:var(--blue);color:#fff}
+@media(max-width:640px){#admin #tabK{display:flex;width:100%}#admin #tabK button{flex:1}}
+/* kalender ketersediaan */
+.pilih-tgl .untuk{display:block;font-weight:700}
+.pilih-tgl .hari button.k-ada,.pilih-tgl .legenda .k-ada{background:#d9f6e3;color:#0a6a2c}
+.pilih-tgl .hari button.k-sebagian,.pilih-tgl .legenda .k-sebagian{background:#ffedc7;color:#7a4d00}
+.pilih-tgl .hari button.k-penuh,.pilih-tgl .legenda .k-penuh{background:#fbd5d5;color:#a11d16}
+.pilih-tgl .hari button.k-penuh:disabled{opacity:1;text-decoration:line-through}
+.pilih-tgl .hari button.on{background:var(--blue);color:#fff}
+.pilih-tgl .legenda{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:.75rem;font-weight:700}
+.pilih-tgl .legenda:empty{display:none}
+.pilih-tgl .legenda span{border-radius:20px;padding:3px 10px}
+.pilih-tgl .catatan.bentrok{color:#d92d20;font-weight:700}
+.pilih-tgl .aksi button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-height:700px){.pilih-tgl .hari{margin:6px 0;gap:3px}.pilih-tgl .hari button{height:30px}.pilih-tgl select,.pilih-tgl .aksi button{min-height:38px}.pilih-tgl .catatan{margin:6px 0}}
+#admin .c.blk>h3+#tabK{margin-top:10px}
