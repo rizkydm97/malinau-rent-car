@@ -188,3 +188,13 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 .vp.satu .gl .th,.vp.satu .bs button{display:none}
 .vp.tanpa .atas .gl{display:none}
 }
+.vp .tm h3 i,.vp .sd h3 i{display:none}
+@media(max-width:700px){
+.vp .sd h3,.vp .tm h3{cursor:pointer}
+.vp .tm h3{grid-template-columns:34px minmax(0,1fr) auto}
+.vp .sd h3 i,.vp .tm h3 i,.vp .tm.buka h3 i{display:flex;align-items:center;gap:8px;width:auto;height:32px;margin:0;padding:0 12px;border:0;border-radius:16px;rotate:none;background:#0a55d0;color:#fff;font:700 12.5px Roboto,sans-serif}
+.vp .sd h3 i{margin-left:auto}
+.vp .sd h3 i::after,.vp .tm h3 i::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin-top:-3px}
+.vp .sd.buka h3 i::after,.vp .tm.buka h3 i::after{rotate:225deg;margin-top:3px}
+.vp .sd p{display:none}.vp .sd.buka p{display:block}
+}

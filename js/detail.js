@@ -91,8 +91,11 @@ detail=(m,asal)=>{
   const asli=document.querySelector(".bar .logo"),lg=q(".lg");
   if(asli?.classList.contains("gambar")){lg.classList.add("gambar");lg.style.backgroundImage=asli.style.backgroundImage}
   else{lg.innerHTML="<i></i><b>Malinau Prestige</b><small>— Rent Car —</small>";if(asli)lg.firstChild.style.backgroundImage=getComputedStyle(asli,"::before").backgroundImage}
-  const th3=q(".tm h3");th3.insertAdjacentHTML("beforeend",`<small>${esc(val(m,"durasi"))} • Perpanjangan • Keterlambatan</small><i></i>`);
-  th3.tabIndex=0;th3.onclick=()=>q(".tm").classList.toggle("buka");th3.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();th3.onclick()}};
+  const th3=q(".tm h3");th3.insertAdjacentHTML("beforeend",`<small>${esc(val(m,"durasi"))} • Perpanjangan • Keterlambatan</small>`);
+  /* judul yang bisa dibuka-tutup, dengan tanda Lihat / Tutup */
+  const lipat=(h,kotak,awal)=>{const i=el("i",""),atur=b=>{kotak.classList.toggle("buka",b);i.textContent=b?"Tutup":"Lihat";h.setAttribute("aria-expanded",b)};
+    h.append(i);h.tabIndex=0;h.setAttribute("role","button");atur(awal);h.onclick=()=>atur(!kotak.classList.contains("buka"));h.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();h.onclick()}}};
+  lipat(th3,q(".tm"),false);lipat(q(".sd h3"),q(".sd"),true);
   p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);if(asal)mundur=()=>daftar(true)};
 const skala=()=>{const p=document.querySelector(".vp");if(p){const w=$("lapis").clientWidth;p.style.zoom=w>=1000?w/1536:1}};
 addEventListener("resize",skala);
@@ -144,7 +147,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=12";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=13";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();
