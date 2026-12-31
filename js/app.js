@@ -1743,7 +1743,7 @@ const terpilih=el("div","","terpilih"),tt=el("div");tt.append(el("small",en?"Sel
 const waktu=el("p","","waktu");waktu.append(ikon(IKON_JAM),el("b",en?"Pick a time":"Pilih Waktu"));
 const info=el("div","","info");info.append(ikon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),ket);
 const badan=el("div","","badan");if(selesaiSewa&&cek&&cek.dari)badan.append(el("p",(en?"Start: ":"Mulai: ")+tglPanjang(cek.dari),"mulai-dari"));
-badan.append(nav,grid,legenda,terpilih,waktu,baris,info,aksi);d.append(kepala,badan);d.onclose=()=>d.remove();document.body.append(d);gambarnya();d.showModal()}
+badan.append(nav,grid,legenda,terpilih,waktu,baris,info,aksi);d.append(kepala,badan);d.onclose=()=>d.remove();sambungTgl(d);document.body.append(d);gambarnya();d.showModal()}
 
 function ARTI(){return LOK()=="en-GB"?{ada:"Available",sebagian:"Some hours",penuh:"Fully booked"}:{ada:"Tersedia",sebagian:"Sebagian jam",penuh:"Penuh"}}
 
@@ -1769,9 +1769,11 @@ const tekan=(t,c,f)=>tbl([t,()=>{d.close();f&&f()},c]);
 d.append(el("div","✓","centang"),el("h3",en?"Start date saved":"Tanggal mulai tersimpan"),el("strong",tglPanjang(v)),
 el("p",en?"Now pick when you will return the vehicle.":"Sekarang pilih kapan kendaraan dikembalikan."),
 tekan(en?"Pick return date":"Pilih tanggal selesai","btn",lanjut),tekan(en?"Change start date":"Ubah tanggal mulai","in",ubahMulai));
-d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+d.onclose=()=>d.remove();sambungTgl(d);document.body.append(d);d.showModal()}
+/* bila kotak tanggal lain baru saja ditutup, latar gelap langsung penuh (tidak memudar ulang) */
+function sambungTgl(d){if(document.querySelector("dialog.pilih-tgl,dialog.lanjut-tgl"))d.classList.add("sambung")}
 /* setelah tanggal kembali dipilih: tampilkan ringkasan mulai, kembali, dan lama sewa */
-function ringkasJadwal(a,b,ubahSelesai,ubahMulai){const en=LOK()=="en-GB",d=el("dialog","","lanjut-tgl ringkas-tgl");
+function ringkasJadwal(a,b,ubahSelesai,ubahMulai,pilihUnit){const en=LOK()=="en-GB",d=el("dialog","","lanjut-tgl ringkas-tgl");
 const jam=(new Date(b)-new Date(a))/36e5,hari=Math.ceil(jam/24),penuh=Math.floor(jam/24),lebih=Math.floor(jam%24),menit=Math.round(jam*60)%60;
 const tekan=(t,c,f)=>tbl([t,()=>{d.close();f&&f()},c]);
 const baris=(label,v)=>{const r=el("div","","baris-tgl");r.append(el("small",label),el("b",tglPanjang(v)));return r};
@@ -1779,8 +1781,8 @@ const lama=el("div","","lama");lama.append(el("small",en?"Rental length":"Lama s
 d.append(el("div","✓","centang"),el("h3",en?"Your rental schedule":"Jadwal sewa Anda"),baris(en?"Start":"Mulai",a),baris(en?"Return":"Kembali",b),lama);
 if(lebih||menit){const sisa=[penuh&&penuh+(en?" day(s)":" hari"),lebih&&lebih+(en?" hour(s)":" jam"),menit&&menit+(en?" min":" menit")].filter(Boolean).join(" ");
 d.append(el("p",en?`Actual time is ${sisa}, counted as ${hari} days.`:`Waktu sebenarnya ${sisa}, dihitung ${hari} hari.`))}
-d.append(tekan(en?"Looks right":"Sudah benar","btn"),tekan(en?"Change return date":"Ubah tanggal kembali","in",ubahSelesai),tekan(en?"Change start date":"Ubah tanggal mulai","in",ubahMulai));
-d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+d.append(tekan(pilihUnit?(en?"Continue: choose vehicle":"Lanjut pilih kendaraan"):(en?"Looks right":"Sudah benar"),"btn",pilihUnit?()=>$("bukaMobil").click():null),tekan(en?"Change return date":"Ubah tanggal kembali","in",ubahSelesai),tekan(en?"Change start date":"Ubah tanggal mulai","in",ubahMulai));
+d.onclose=()=>d.remove();sambungTgl(d);document.body.append(d);d.showModal()}
 const tglPanjang=v=>new Date(v).toLocaleString(LOK(),{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 /* memasang pemilih tanggal pada pasangan isian mulai dan selesai */
 function pasangJadwal(mulai,akhir){
@@ -1789,8 +1791,8 @@ const minMulai=()=>new Date(Date.now()-(mulai.id=="wm"?3e5:0));
 const bukaMulai=()=>kotakTanggal("Tanggal mulai",mulai.value,minMulai(),v=>{set(mulai,v);/* tanggal selesai lama yang menabrak jadwal sewa diganti */
 if(akhir.value&&(new Date(akhir.value)<sehari(v)||!unitKalender(mulai.id).nama.some(n=>unitBisa(n,v,akhir.value))))set(akhir,"");
 /* langsung lanjut memilih tanggal selesai */
-setTimeout(mulai.lanjutSelesai,60)},unitKalender(mulai.id));
-const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>{set(akhir,v);setTimeout(()=>ringkasJadwal(mulai.value,v,bukaAkhir,bukaMulai),60)},{...unitKalender(mulai.id),dari:mulai.value})};
+queueMicrotask(mulai.lanjutSelesai)},unitKalender(mulai.id));
+const bukaAkhir=()=>{if(!mulai.value||new Date(mulai.value)<minMulai()-3e5)return bukaMulai();kotakTanggal("Tanggal selesai (minimal 1 hari)",akhir.value,sehari(mulai.value),v=>{set(akhir,v);queueMicrotask(()=>ringkasJadwal(mulai.value,v,bukaAkhir,bukaMulai,mulai.id=="mulai"&&!$("unit").value))},{...unitKalender(mulai.id),dari:mulai.value})};
 mulai.lanjutSelesai=()=>tanyaSelesai(mulai.value,bukaAkhir,bukaMulai);
 [[mulai,bukaMulai],[akhir,bukaAkhir]].forEach(([i,f])=>{i.type="hidden";const b=tbl(["",f,"tombol-tgl"]);i.after(b);daftarTombol.push([i,b])});segarTanggal()}
 pasangJadwal($("mulai"),$("akhir"));

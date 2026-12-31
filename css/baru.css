@@ -156,3 +156,11 @@ html body.diadmin #admin .br-kepala{min-height:200px;margin-bottom:-2px}}
 .ringkas-tgl .lama{margin-top:10px;border-radius:12px;background:#e7f0ff}
 .ringkas-tgl .lama b{font-size:1.4rem;color:#0b3f94}
 dialog.ringkas-tgl p{margin:8px 0 0;font-size:.85rem}
+
+/* perpindahan antar kotak tanggal dibuat halus */
+@media(prefers-reduced-motion:no-preference){
+dialog:is(.pilih-tgl,.lanjut-tgl)[open]{animation:tgl-masuk .26s cubic-bezier(.2,.8,.3,1) both}
+dialog:is(.pilih-tgl,.lanjut-tgl)[open]:not(.sambung)::backdrop{animation:tgl-latar .26s ease both}}
+@keyframes tgl-masuk{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes tgl-latar{from{opacity:0}}
+dialog:is(.pilih-tgl,.lanjut-tgl)::backdrop{background:#0b1b3599}
