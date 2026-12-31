@@ -51,8 +51,8 @@ detail=(m,asal)=>{
   const li=(n,t)=>`<li>${ic(n)}<span>${esc(t)}</span></li>`,term=(n,a,b)=>`<div>${ic(n)}<p><b>${a}</b>${esc(b)}</p></div>`;
   const meta=`<span>${ic("car")}${esc(m[1])}</span>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span>`;
   const p=el("div","","vp");
-  p.innerHTML=`<header><a class="lg" data-go=""><svg viewBox="0 0 140 30"><path d="M4 28C35 4 90-4 136 24M28 24C55 8 90 8 112 18" fill="none" stroke="#fff" stroke-width="3"/></svg><b>MALINAU</b><small>PRESTIGE RENT</small></a>
-  <nav><a data-kembali href="#">‹ Kembali</a><a data-go="semua-armada">${ic("car")}Daftar Kendaraan</a></nav>
+  p.innerHTML=`<header><a class="lg" data-go="beranda" aria-label="Malinau Prestige Rent Car"></a>
+  <nav><a data-kembali href="#"><svg viewBox="0 0 24 24"><path d="M11 5l1.4 1.4L7.8 11H20v2H7.8l4.6 4.6L11 19l-7-7z"/></svg>Kembali</a><a data-go="beranda">${ic("home")}Beranda</a></nav>
   <a class="hub" target="_blank" href="https://wa.me/${WA}">${ic("wa")}Hubungi Kami</a>
   <div class="jd"><em>${esc(m[1])}</em><h1>${esc(m[0])}</h1><p>${esc(val(m,"deskripsi"))}</p><div>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span><span class="${off?"no":""}">${ic("ok")}${status}</span></div></div>
   <div class="hc">${hero(m)||m[5]||g[0]?`<img alt="${esc(m[0])}" src="${hero(m)||m[5]||g[0].src}">`:""}</div></header>
@@ -75,18 +75,27 @@ detail=(m,asal)=>{
   d.onclick=e=>{if(e.target==d||e.target.className=="x")d.close()};d.onkeydown=e=>{if(e.key=="ArrowLeft")tampil(i-1);if(e.key=="ArrowRight")tampil(i+1)};
   p.querySelectorAll("[data-go]").forEach(a=>{a.href="#"+a.dataset.go;a.onclick=e=>{e.preventDefault();const h=a.dataset.go;
     if(h=="semua-armada"&&asal)return daftar(true);tutup();if(!h)return scrollTo(0,0);
+    if(h=="beranda"){location.hash=h;return setTimeout(()=>scrollTo(0,0))}
     const l=document.querySelector(`.menu>a[href="#${h}"]`);l?l.click():location.hash=h}});
-  q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else tutup()};
+  q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else{tutup();if(location.hash!="#semua-armada")location.hash="semua-armada"}};
   if(g.length<2)p.classList.add("satu");
   let x0=null;q(".bs").onpointerdown=e=>x0=e.clientX;q(".bs").onpointercancel=()=>x0=null;
   q(".bs").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));besar.onclick=null;setTimeout(()=>besar.onclick=()=>p.querySelector(".vz").showModal(),50)}};
   q(".ps button").onclick=()=>ambil(m);
+  const asli=document.querySelector(".bar .logo"),lg=q(".lg");
+  if(asli?.classList.contains("gambar")){lg.classList.add("gambar");lg.style.backgroundImage=asli.style.backgroundImage}
+  else{lg.innerHTML="<i></i><b>Malinau Prestige</b><small>— Rent Car —</small>";if(asli)lg.firstChild.style.backgroundImage=getComputedStyle(asli,"::before").backgroundImage}
   p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);if(asal)mundur=()=>daftar(true)};
 const skala=()=>{const p=document.querySelector(".vp");if(p){const w=$("lapis").clientWidth;p.style.zoom=w>=1000?w/1536:1}};
 addEventListener("resize",skala);
 
 /* ---------- admin ---------- */
 const olah=(file,px,jadi)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,px/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);jadi(c.toDataURL("image/webp",.8))};im.onerror=()=>alert("Berkas bukan gambar yang bisa dibaca.");im.src=u};
+/* kolom detail di form Tambah kendaraan */
+window.isianDetail=()=>{
+  const kotak=el("div","","am-rinci penuh"),isi={};kotak.append(el("h3","Detail halaman kendaraan"),el("small","Boleh kosong. Yang kosong memakai teks bawaan."));
+  for(const [k,label,bawaan] of [["lokasi","Lokasi","Malinau"],...F]){const l=el("label",label),x=el(k=="lokasi"?"input":"textarea","","in");if(k!="lokasi")x.rows=2;x.placeholder=typeof bawaan=="string"?bawaan:"";l.append(x);kotak.append(l);isi[k]=x}
+  return{kotak,nilai:()=>Object.fromEntries(Object.entries(isi).map(([k,x])=>[k,x.value.trim()]).filter(x=>x[1])),kosongkan:()=>Object.values(isi).forEach(x=>x.value="")}};
 window.kelolaDetail=m=>{
   let g=galeri(m).map(x=>({...x})),utama=m[5]||"",h=hero(m);
   const d=el("dialog","","va"),f=el("form"),foto=el("div","","fg");
@@ -113,9 +122,8 @@ window.kelolaDetail=m=>{
     if(nama!=lama){const ikut=P.filter(p=>p.unit==lama);ikut.forEach(p=>p.unit=nama);if(ikut.length)simpan("pesanan",P);document.querySelectorAll("#unitTabel td:first-child").forEach(t=>{if(t.textContent==lama)t.textContent=nama})}
     d.close();ubah()};
   d.append(el("h2","Detail kendaraan: "+m[0]),f);d.onclose=()=>d.remove();document.body.append(d);gambarF();d.showModal()};
-if(location.pathname.replace(/\/$/,"").endsWith("/admin")){const t=$("tambah"),a=t.onclick;t.onclick=e=>{const n=M.length;a.call(t,e);if(M.length>n)kelolaDetail(M.at(-1))}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=3";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=4";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 })();

@@ -73,12 +73,13 @@ const plat=masuk('text','KU 1234 AB'),unit=masuk('number'),rinci=masuk('textarea
 unit.min=1;unit.value=1;rinci.rows=3;
 const berkas=banyak=>{const i=masuk('file');i.accept='image/*';i.multiple=banyak;return i};
 const utama=berkas(false),luar=berkas(true),dalam=berkas(true),pratinjau=buat('img','am-pratinjau');pratinjau.alt='Pratinjau foto utama';pratinjau.hidden=true;
+const rincian2=window.isianDetail?.();
 utama.onchange=()=>{const f=utama.files[0];pratinjau.hidden=!f;if(f)pratinjau.src=URL.createObjectURL(f)};
 nama.placeholder='Contoh: Toyota Rush';kursi.placeholder='7';harga.placeholder='450000';
 const lKursi=isian('Jumlah kursi',kursi);
 form.append(isian('Nama kendaraan',nama,1),isian('Jenis',kat),lKursi,isian('Harga per hari (Rp)',harga),isian('Jumlah unit',unit),
   isian('Nomor polisi (boleh kosong)',plat,1),isian('Keterangan (boleh kosong)',rinci,1),
-  isian('Foto utama',utama,1),pratinjau,isian('Foto luar (boleh lebih dari satu)',luar,1),isian('Foto dalam (boleh lebih dari satu)',dalam,1),info,tambah);
+  isian('Foto utama',utama,1),pratinjau,isian('Foto luar (boleh lebih dari satu)',luar,1),isian('Foto dalam (boleh lebih dari satu)',dalam,1),...(rincian2?[rincian2.kotak]:[]),info,tambah);
 wadah.querySelectorAll(':scope>:not(.kepala)').forEach(e=>e.remove());wadah.append(form);
 tambah.textContent='Simpan kendaraan';tambah.type='button';
 const jenis=()=>{const motor=kat.value=='Motor';lKursi.hidden=motor;if(motor)kursi.value=2};kat.addEventListener('change',jenis);jenis();
@@ -92,9 +93,9 @@ tambah.onclick=async()=>{const n=nama.value.trim(),s=+kursi.value,h=+harga.value
   try{
     const foto=utama.files[0]?await muat(utama.files[0]):'',lain=[];
     for(const [t,i] of [['Luar',luar],['Dalam',dalam]])for(const f of i.files)lain.push({t,src:await muat(f)});
-    M.push([n,kat.value,s,h,n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),foto,plat.value.trim().toUpperCase(),lain,rinci.value.trim(),Math.max(1,Math.floor(+unit.value)||1)]);
+    M.push([n,kat.value,s,h,n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),foto,plat.value.trim().toUpperCase(),lain,rinci.value.trim(),Math.max(1,Math.floor(+unit.value)||1),rincian2?.nilai()||{}]);
     ubah();
-    [nama,kursi,harga,plat,rinci,utama,luar,dalam].forEach(e=>e.value='');unit.value=1;pratinjau.hidden=true;jenis();
+    [nama,kursi,harga,plat,rinci,utama,luar,dalam].forEach(e=>e.value='');unit.value=1;pratinjau.hidden=true;rincian2?.kosongkan();jenis();
     info.textContent=n+' sudah ditambahkan.';
   }catch(e){console.error(e);info.textContent='Foto tidak bisa dibaca. Pakai JPG atau PNG.'}
   tambah.disabled=false};

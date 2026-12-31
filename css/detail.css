@@ -82,3 +82,14 @@
 .vp .ps button{font-size:15px;gap:8px;padding:0 12px;white-space:nowrap}
 .vp .ps button svg{width:22px;height:22px}.vp .ps button i{display:none}
 }
+
+.vp .lg{display:flex;flex-direction:column;align-items:center;width:175px;left:110px;top:14px;color:#fff;font:800 19px/1.15 "Plus Jakarta Sans",sans-serif;white-space:nowrap}
+.vp .lg i{width:105px;height:20px;background:center/contain no-repeat}
+.vp .lg b{font-size:19px;line-height:1.15}.vp .lg small{font-size:14px;letter-spacing:0;font-weight:800}
+.vp .lg.gambar{height:62px;background:center/contain no-repeat}
+.vp nav{gap:28px;align-items:center}
+.vp nav a[data-kembali]{display:flex;align-items:center;gap:8px;height:42px;padding:0 20px 0 15px;border-radius:21px;background:#fff;color:#0a3f9e;box-shadow:0 6px 18px #0004}
+.vp nav a[data-kembali]:hover{background:#dceafd}.vp nav svg{width:20px;height:20px}
+.va,.am-rinci{min-width:0}.am-rinci{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;border-top:1px solid #cbd9ef;padding-top:12px}
+.am-rinci h3{margin:0;font-size:1rem}.am-rinci label{display:flex;flex-direction:column;gap:4px}.am-rinci .in{width:100%;box-sizing:border-box;margin:0}
+@media(max-width:999px){.vp .lg{width:150px}.vp nav{justify-content:flex-start}}
