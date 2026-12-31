@@ -1326,3 +1326,15 @@ body.diadmin #admin.adm aside button.am-keluar::before{content:"";width:20px;hei
 .lp-tabel table{width:100%;border-collapse:collapse;font-size:.88rem;color:#0d2250}.lp-tabel :is(th,td){padding:9px 10px;text-align:left;border-bottom:1px solid #e5edf9}.lp-tabel th{background:#f1f6ff}
 .lp-kosong{color:#4a5b80;font-size:.85rem}
 .lp-cetak{width:700px;background:#fff;color:#0d2250;font-family:"Plus Jakarta Sans",Arial,sans-serif}.lp-cetak h2{margin:0}.lp-cetak .lp-kartu{grid-template-columns:repeat(2,1fr)}.lp-cetak .lp-tabel{overflow:visible}
+/* admin: warna penuh saat kursor di atas tombol atau saat ditekan. Biru = aksi, merah = hapus/batal */
+@media(hover:hover){
+body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover,body.diadmin :is(#admin .isiadm,#lapis) input[type=file]::file-selector-button:hover{background:#0866df!important;border-color:#063f9c!important;color:#fff!important;filter:none!important;cursor:pointer}
+body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover :not(.baru-merah){color:inherit!important}
+body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah):not(:disabled):hover{background:#b3261e!important;border-color:#8f1c14!important}
+body.diadmin :is(#admin .isiadm,#lapis) summary:hover{background:#0866df!important;color:#fff!important;border-color:#063f9c!important;border-radius:10px;cursor:pointer}
+body.diadmin :is(#admin .isiadm,#lapis) summary:hover *{color:inherit!important}
+body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a):hover{background:#2563c9!important;color:#fff!important}
+}
+body.diadmin :is(#admin .isiadm,#lapis) :is(button,a.btn,label.up).ditekan{background:#0866df!important;color:#fff!important}
+body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah).ditekan{background:#b3261e!important}
+body.diadmin :is(#admin .isiadm,#lapis) .ditekan :not(.baru-merah){color:inherit!important}
