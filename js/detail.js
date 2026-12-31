@@ -91,12 +91,8 @@ addEventListener("resize",skala);
 
 /* ---------- admin ---------- */
 const olah=(file,px,jadi)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,px/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);jadi(c.toDataURL("image/webp",.8))};im.onerror=()=>alert("Berkas bukan gambar yang bisa dibaca.");im.src=u};
-/* kolom detail di form Tambah kendaraan */
-window.isianDetail=()=>{
-  const kotak=el("div","","am-rinci penuh"),isi={};kotak.append(el("h3","Detail halaman kendaraan"),el("small","Boleh kosong. Yang kosong memakai teks bawaan."));
-  for(const [k,label,bawaan] of [["lokasi","Lokasi","Malinau"],...F]){const l=el("label",label),x=el(k=="lokasi"?"input":"textarea","","in");if(k!="lokasi")x.rows=2;x.placeholder=typeof bawaan=="string"?bawaan:"";l.append(x);kotak.append(l);isi[k]=x}
-  return{kotak,nilai:()=>Object.fromEntries(Object.entries(isi).map(([k,x])=>[k,x.value.trim()]).filter(x=>x[1])),kosongkan:()=>Object.values(isi).forEach(x=>x.value="")}};
 window.kelolaDetail=m=>{
+  const baru=!m;if(baru)m=["","MPV",7,"","","","",[],"",1];
   let g=galeri(m).map(x=>({...x})),utama=m[5]||"",h=hero(m);
   const d=el("dialog","","va"),f=el("form"),foto=el("div","","fg");
   const kolom=(nama,label,v,tipe,opsi)=>{const l=el("label",label),x=el(tipe=="area"?"textarea":tipe=="pilih"?"select":"input");x.name=nama;if(opsi)opsi.forEach(o=>x.add(new Option(...o)));else if(tipe!="area")x.type=tipe||"text";x.value=v;l.append(x);return l};
@@ -106,22 +102,27 @@ window.kelolaDetail=m=>{
   function gambarF(){foto.textContent="";
     g.forEach((x,j)=>{const c=el("figure"),im=el("img");im.src=x.src;const geserF=n=>[g[j],g[j+n]]=[g[j+n],g[j]];
       const kiri=tb("←",()=>geserF(-1)),kanan=tb("→",()=>geserF(1));kiri.disabled=!j;kanan.disabled=j==g.length-1;
-      c.append(im,el("b",x.t+(x.src==utama?" · Utama":"")),kiri,kanan,tb("Jadikan utama",()=>utama=x.src),unggah("Ganti",1000,s=>{if(utama==x.src)utama=s;x.src=s}),tb("Hapus",()=>{g.splice(j,1);if(utama==x.src)utama=""}));foto.append(c)});
+      c.append(im,el("b",x.t+(x.src==utama&&x.t!="Utama"?" · Utama":"")),kiri,kanan,tb("Jadikan utama",()=>utama=x.src),unggah("Ganti",1000,s=>{if(utama==x.src)utama=s;x.src=s}),tb("Hapus",()=>{g.splice(j,1);if(utama==x.src)utama=""}));foto.append(c)});
     SLOT.filter(t=>!g.some(x=>x.t==t)).forEach(t=>foto.append(unggah("+ Upload foto "+t.toLowerCase(),1000,src=>g.push({t,src}))));
     const c=el("figure","","hr");if(h){const im=el("img");im.src=h;c.append(im)}
     c.append(el("b","Foto besar di header (PNG tanpa latar)"),unggah(h?"Ganti":"Upload",1200,s=>h=s));if(h)c.append(tb("Hapus",()=>h=""));foto.append(c)}
   bagian("1. Informasi kendaraan",kolom("nama","Nama",m[0]),kolom("kat","Kategori",m[1],"pilih",[...new Set(["MPV","SUV","4x4","Motor",m[1]])].map(x=>[x])),kolom("kursi","Kapasitas (kursi)",m[2],"number"),kolom("harga","Harga per hari (Rp)",m[3],"number"),kolom("lokasi","Lokasi",lokasi(m)),kolom("status","Status",m[10]?.status||"","pilih",[["Otomatis dari jadwal",""],["Tidak tersedia (tetap tampil)","Nonaktif"],["Disembunyikan dari situs","Sembunyi"]]));
+  if(baru)f.lastChild.append(kolom("plat","Nomor polisi (boleh kosong)",""),kolom("unit","Jumlah unit",1,"number"));
   bagian("2. Galeri foto",foto);
   [[3,"3. Deskripsi dan informasi"],[4,"4. Ketentuan sewa"],[5,"5. Persyaratan sewa"]].forEach(([n,t])=>bagian(t,...F.filter(x=>x[3]==n).map(x=>kolom(x[0],x[1],val(m,x[0]),"area"))));
-  const err=el("p"),simpanB=el("button","Simpan detail","btn"),aksi=el("div","","ak");aksi.append(err,tbl(["Batal",()=>d.close(),"in"]),simpanB);f.append(aksi);
+  const err=el("p"),simpanB=el("button",baru?"Simpan kendaraan":"Simpan detail","btn"),aksi=el("div","","ak");aksi.append(err,tbl(["Batal",()=>d.close(),"in"]),simpanB);f.append(aksi);
   f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),nama=v.nama.trim(),lama=m[0];for(const k of ["harga","kursi"])v[k]=v[k].replace(/\D/g,"");
     if(!nama||!(+v.harga>0)||!(+v.kursi>0))return err.textContent="Nama, kapasitas, dan harga wajib diisi dengan benar.";
     if(M.some(x=>x!=m&&x[0].toLowerCase()==nama.toLowerCase()))return err.textContent="Nama itu sudah dipakai.";
+    if(baru){if(!utama&&g[0])utama=g[0].src;m[4]=nama.toLowerCase().replace(/[^a-z0-9]+/g,"-");m[6]=v.plat.trim().toUpperCase();m[9]=Math.max(1,Math.floor(+v.unit)||1);M.push(m)}
     m[0]=nama;m[1]=v.kat;m[2]=Math.floor(+v.kursi)||1;m[3]=+v.harga;m[5]=utama;m[7]=g;
     m[10]={lokasi:v.lokasi.trim(),status:v.status,hero:h};F.forEach(x=>m[10][x[0]]=v[x[0]].trim());
-    if(nama!=lama){const ikut=P.filter(p=>p.unit==lama);ikut.forEach(p=>p.unit=nama);if(ikut.length)simpan("pesanan",P);document.querySelectorAll("#unitTabel td:first-child").forEach(t=>{if(t.textContent==lama)t.textContent=nama})}
+    if(!baru&&nama!=lama){const ikut=P.filter(p=>p.unit==lama);ikut.forEach(p=>p.unit=nama);if(ikut.length)simpan("pesanan",P);document.querySelectorAll("#unitTabel td:first-child").forEach(t=>{if(t.textContent==lama)t.textContent=nama})}
     d.close();ubah()};
-  d.append(el("h2","Detail kendaraan: "+m[0]),f);d.onclose=()=>d.remove();document.body.append(d);gambarF();d.showModal()};
+  d.append(el("h2",baru?"Tambah kendaraan":"Detail kendaraan: "+m[0]),f);d.onclose=()=>d.remove();document.body.append(d);gambarF();d.showModal()};
+
+/* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
+{const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
 const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=5";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
