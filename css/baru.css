@@ -131,3 +131,19 @@ html body.diadmin #admin .isiadm>.am-atas{margin-bottom:4px}
 /* panah Isi Halaman tetap sebaris di HP kecil */
 #admin [data-p=isi] summary{position:relative;padding-right:40px}
 #admin [data-p=isi] summary::after{float:none;position:absolute;right:16px;top:50%;translate:0 -50%}
+/* Beranda dan Laporan sudah punya gambar di kotak judul, jadi gambar latar halaman dimatikan */
+body.diadmin #admin .isiadm:has(>[data-p=dash]:not([hidden]),>[data-p=lap]:not([hidden])){background-image:none}
+/* Laporan: empat pilihan dalam satu baris, tiga tombol rata di bawahnya */
+@media(min-width:700px){#admin .br-filter{grid-template-columns:repeat(12,minmax(0,1fr))}
+#admin .br-filter>label{grid-column:span 3}
+#admin .br-filter>:is(.btn,.am-reset){grid-column:span 4;width:100%;min-height:46px}}
+/* gambar judul Beranda dan Laporan penuh sampai atas; menu dan lonceng berada di atas gambar */
+html body.diadmin #admin :is([data-p=dash] .am-halo,.br-kepala){margin:-58px 0 16px;padding-top:70px;border:0;border-radius:0 0 22px 22px;box-shadow:none}
+html body.diadmin #admin .br-kepala{background-size:auto,cover}
+@media(min-width:801px){
+html body.diadmin #admin :is([data-p=dash] .am-halo,.br-kepala){margin:-102px -28px 0;padding:88px 28px 22px}
+html body.diadmin #admin [data-p=dash] .am-halo{min-height:270px;background-size:auto 190px,auto,cover;margin-bottom:16px}
+html body.diadmin #admin .br-kepala{min-height:200px;margin-bottom:-2px}}
+/* layar sempit: mobil dikecilkan supaya tidak menimpa tulisan */
+@media(max-width:1100px){html body.diadmin #admin [data-p=dash] .am-halo{background-size:auto 140px,auto,cover}}
+@media(max-width:480px){html body.diadmin #admin [data-p=dash] .am-halo{background-size:auto 105px,auto,cover;padding-bottom:110px}}
