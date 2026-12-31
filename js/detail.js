@@ -34,7 +34,7 @@ const P_={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",car:"M3 18v-6l3-7h12l3 7v6h-2v2h-
 const ic=n=>`<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${P_[n]}"/></svg>`;
 
 /* animasi mobil: terbang dari foto yang diklik ke header, lalu kembali saat ditutup */
-let balik=null;
+let balik=null,posisi=null; /* posisi gulir halaman asal */
 const fotoAsal=m=>[...document.querySelectorAll("#foto img,.sa-foto img")].find(x=>{const r=x.getBoundingClientRect();return x.alt==m[0]&&x.naturalWidth&&r.width&&r.bottom>0&&r.top<innerHeight});
 function masuk(m){balik=null;const h=$("lapis").querySelector(".hc img"),a=fotoAsal(m);if(!h||!a||anim.diam.matches)return;
   const awal=a.getBoundingClientRect();h.style.visibility="hidden";$("lapis").querySelector(".vp").animate([{opacity:0},{opacity:1}],300);
@@ -44,9 +44,10 @@ function masuk(m){balik=null;const h=$("lapis").querySelector(".hc img"),a=fotoA
     balik={m,q,dari:ke};anim.terbang(q.src,anim.muat(awal,q.w,q.h),ke,false,()=>h.style.visibility="")}).catch(()=>h.style.visibility="")}
 function pulang(){if(!balik)return;const{m,q,dari}=balik;balik=null;
   setTimeout(()=>{const a=fotoAsal(m);if(!a)return;a.style.visibility="hidden";anim.terbang(q.src,dari,anim.muat(a.getBoundingClientRect(),q.w,q.h),true,()=>a.style.visibility="")},60)}
-new MutationObserver(()=>{if($("lapis").hidden)pulang()}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if($("lapis").hidden){if(posisi!==null){const y=posisi,ke=()=>scrollTo({top:y,behavior:"instant"});posisi=null;ke();setTimeout(ke,30)}pulang()}}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
 
 detail=(m,asal)=>{
+  if($("lapis").hidden)posisi=scrollY;
   const g=galeri(m),[st,cls]=cekSedia(m),off=st=="Tidak tersedia",status=off?st:sewaNanti(m)?"Sedang disewa":st;
   let i=Math.max(0,g.findIndex(x=>x.src==m[5]));
   const li=(n,t)=>`<li>${ic(n)}<span>${esc(t)}</span></li>`,term=(n,a,b)=>`<div>${n?ic(n):""}<p><b>${a}</b>${esc(b)}</p></div>`;
@@ -78,11 +79,11 @@ detail=(m,asal)=>{
   for(const w of [q(".bs"),d]){const a=w.querySelector(".pv"),b=w.querySelector(".nx");if(a){a.onclick=()=>tampil(i-1);b.onclick=()=>tampil(i+1)}}
   if(g.length)besar.onclick=()=>d.showModal();
   d.onclick=e=>{if(e.target==d||e.target.className=="x")d.close()};d.onkeydown=e=>{if(e.key=="ArrowLeft")tampil(i-1);if(e.key=="ArrowRight")tampil(i+1)};
-  p.querySelectorAll("[data-go]").forEach(a=>{a.href="#"+a.dataset.go;a.onclick=e=>{e.preventDefault();const h=a.dataset.go;
+  p.querySelectorAll("[data-go]").forEach(a=>{a.href="#"+a.dataset.go;a.onclick=e=>{e.preventDefault();const h=a.dataset.go;posisi=null;
     if(h=="semua-armada"&&asal)return daftar(true);tutup();if(!h)return scrollTo(0,0);
     if(h=="beranda"){location.hash=h;return setTimeout(()=>scrollTo(0,0))}
     const l=document.querySelector(`.menu>a[href="#${h}"]`);l?l.click():location.hash=h}});
-  q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else{tutup();if(location.hash!="#semua-armada")location.hash="semua-armada"}};
+  q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else if(history.state?.l)history.back();else tutup()}; /* kembali ke halaman asal, posisi gulir tetap */
   if(g.length<2)p.classList.add("satu");
   let x0=null;q(".bs").onpointerdown=e=>x0=e.clientX;q(".bs").onpointercancel=()=>x0=null;
   q(".bs").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));besar.onclick=null;setTimeout(()=>besar.onclick=()=>p.querySelector(".vz").showModal(),50)}};
@@ -144,7 +145,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=9";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=10";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();
