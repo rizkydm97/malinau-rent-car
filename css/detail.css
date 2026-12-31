@@ -170,3 +170,10 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 @media(max-width:999px){.vp .tm>div>div:first-child{padding-left:58px}}
 /* tombol Kembali diam di atas pada semua ukuran layar */
 .vp [data-kembali]{position:absolute}
+/* HP: tombol Kembali diperkecil, area sentuh tetap lega */
+@media(max-width:700px){
+.vp [data-kembali]{width:34px;height:34px;left:12px;top:calc(19px + env(safe-area-inset-top,0px));box-shadow:0 3px 10px #0004}
+.vp [data-kembali] svg{width:18px;height:18px}
+.vp [data-kembali]::after{content:"";position:absolute;inset:-6px}
+.vp header .lg{margin-left:40px}
+}

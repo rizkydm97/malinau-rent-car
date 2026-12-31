@@ -145,7 +145,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=10";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=11";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();
