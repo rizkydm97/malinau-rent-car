@@ -26,10 +26,13 @@ const rp=x=>"Rp "+x.toLocaleString("id-ID"),tgl=x=>x.replace("T"," ");
 M.forEach(m=>$("unit").add(new Option(m[0])));
 let V="Mobil",k="Semua",n=0,arah=1;
 function geser(ids,d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;ids.forEach(i=>$(i).animate([{opacity:0,transform:i=="foto"?`perspective(900px) translate3d(${d*55}%,0,-320px) rotateY(${-d*55}deg)`:`translateX(${d*80}px)`},{opacity:1,transform:"none"}],{duration:i=="foto"?900:450,easing:"cubic-bezier(.2,.7,.2,1)"}))}
-let list=()=>M.filter(m=>k=="Semua"||m[1]==k);
+/* kalau sedang mencari, slider hanya berisi kendaraan yang cocok; tanpa hasil, tampilkan semua */
+const cocokCari=(m,t)=>`${m[0]} ${m[1]} ${m[2]} kursi`.toLowerCase().includes(t);
+let list=()=>{const l=M.filter(m=>k=="Semua"||m[1]==k),t=($("cariMobil")?.value||"").toLowerCase().trim(),c=t?l.filter(m=>cocokCari(m,t)):[];return c.length?c:l};
 function tombol(box,teks,on,klik){const b=document.createElement("button");b.textContent=teks;b.className=(box=="ths"?"th":"")+(on?" on":"");b.onclick=klik;$(box).append(b)}
 function gambar(){const l=list();n=(n+l.length)%l.length;const [nm,t,kursi,h,file]=l[n];
 $("kat").textContent=$("ths").textContent="";
+$("kiri").hidden=$("kanan").hidden=l.length<2;
 ["Semua","MPV","SUV","4x4","Motor"].forEach(x=>tombol("kat",x,x==k,()=>{k=x;n=0;gambar()}));
 l.forEach((m,i)=>tombol("ths",m[0],i==n,()=>{n=i;gambar()}));
 const img=new Image();img.alt=nm;img.onerror=()=>img.replaceWith("Foto "+nm+" belum tersedia");img.src=l[n][5]||file+".webp";$("foto").replaceChildren(img);geser(["foto","nm","jn","hg"],arah);
@@ -268,12 +271,14 @@ const q=Object.assign(document.createElement("input"),{id:"cariMobil",className:
 q.setAttribute("aria-label","Cari kendaraan");
 const d=Object.assign(document.createElement("div"),{id:"daftar"});
 $("kat").before(q);$("ths").after(d);
-function hasil(){const t=q.value.toLowerCase().trim();d.textContent="";
-M.forEach((m,i)=>{if(!`${m[0]} ${m[1]} ${m[2]} kursi`.toLowerCase().includes(t))return;
+function hasil(){const t=q.value.toLowerCase().trim(),kini=$("nm").textContent;d.textContent="";
+M.forEach((m,i)=>{if(!cocokCari(m,t))return;
 const b=document.createElement("button"),s=document.createElement("small");b.type="button";b.textContent=m[0];s.textContent=`${m[1]}, ${m[2]} kursi, Rp ${Number(m[3]).toLocaleString("id-ID")}/hari`;b.append(s);const g=new Image();g.alt="";g.src=m[5]||m[4]+".webp";g.onerror=()=>g.replaceWith(Object.assign(document.createElement("i"),{textContent:m[1]=="Motor"?"Motor":"Mobil"}));b.append(g);
 b.onclick=()=>{k="Semua";n=list().indexOf(m);gambar();$("foto").scrollIntoView({behavior:"smooth",block:"center"})};d.append(b)});
 if(!d.children.length)d.textContent="Kendaraan tidak ditemukan. Coba kata lain.";
-else if(t){const cocok=M.find(m=>m[0].toLowerCase().includes(t))||M.find(m=>m[0]==d.firstChild.firstChild.textContent);if(cocok){k="Semua";const i=list().indexOf(cocok);if(i>=0){n=i;gambar()}}}}
+if(t&&d.children.length)k="Semua";
+/* kendaraan yang sedang tampil dipertahankan kalau masih cocok */
+const i=list().findIndex(m=>m[0]==kini);n=i<0?0:i;gambar()}
 q.oninput=hasil;hasil();addEventListener("hashchange",hasil);
 
 const teks=[...document.querySelectorAll(".logo,header .kecil,header h1,header p,main h2,main h3,main p,main li,main summary,main figcaption>*,#tentang .baris>div>div:first-child,footer p")].filter(e=>!e.closest("#pesan,#admin,#hasil,#err,.bawah"));
@@ -1318,7 +1323,7 @@ function pisah(){const pakai=["cek","order","kal","arm"].includes(tab);bar.hidde
 if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),t=h&&(h.querySelector(":scope>.petunjuk")||h.querySelector(":scope>h2"));if(t&&t.nextElementSibling!=bar)t.after(bar)}
 const ini=nama(J=="Motor"),lain=pakai?nama(J!="Motor"):[];
 isi.querySelectorAll("#kelola>*,tr,#pesanan>*,#dekat>*,details .alat,li").forEach(e=>{const t=e.textContent+" "+[...e.querySelectorAll("input")].map(x=>x.value).join(" ");e.classList.toggle("lain",lain.some(n=>t.includes(n))&&!ini.some(n=>t.includes(n)))});
-bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length,t=b.dataset.v+(j?j:"");if(b.textContent!=t){b.textContent=b.dataset.v;if(j){const x=el("b",String(j),"baru-merah");x.title=j+" pesanan baru";b.append(x)}}});
+bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=tab=="order"?P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length:0,t=b.dataset.v+(j?j:"");if(b.textContent!=t){b.textContent=b.dataset.v;if(j){const x=el("b",String(j),"baru-merah");x.title=j+" pesanan baru";b.append(x)}}});
 const k=$("bk");[...k.options].forEach(o=>o.hidden=o.disabled=(o.value=="Motor")!=(J=="Motor"));if(k.selectedOptions[0].disabled)k.value=J=="Motor"?"Motor":"MPV";
 $("bs").hidden=J=="Motor";if(J=="Motor")$("bs").value=2;else if($("bs").value=="2")$("bs").value=""}
 new MutationObserver(pisah).observe(isi,{childList:true,subtree:true});pisah()})();

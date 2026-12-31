@@ -1210,3 +1210,10 @@ body.diadmin #lapis .kertas.kertas:has(:is(input,select,textarea))>.xbar{margin-
 #admin #unitTabel :is(input,select){width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 }
 #admin .kotak .kepala button{white-space:nowrap;flex:none}#admin .kotak .kepala strong{min-width:0}
+/* jadwal: kolom kendaraan mengikuti panjang nama, tidak tertimpa saat di-zoom */
+#admin #tbl :is(td,th):first-child{min-width:130px;white-space:nowrap}
+/* max-width:none: tanpa ini lebar foto tidak dihitung, sehingga nama meluber ke kolom sebelah */
+#admin #tbl .am-mini{max-width:none}
+@media(max-width:640px){#admin #tbl :is(td,th):first-child{min-width:0;padding-inline:6px}#admin #tbl .am-mini{width:36px;height:26px;margin-right:4px}}
+/* panah slider disembunyikan kalau hanya ada satu kendaraan */
+#kiri[hidden],#kanan[hidden]{display:none!important}
