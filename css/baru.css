@@ -113,3 +113,16 @@ button,a.btn,summary,label.up,.menu a{-webkit-tap-highlight-color:transparent;to
 @media print{body.br-print>*:not(#br-cetak){display:none!important}body.br-print{background:#fff!important}
 body.br-print #br-cetak{display:block!important}#br-cetak .br-doc{width:100%;zoom:1;padding:0}#br-cetak tr{break-inside:avoid}#br-cetak *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:A4;margin:12mm}}
+
+/* baris menu dan lonceng tidak menimpa judul halaman */
+html body.diadmin #admin .isiadm>.am-atas{margin-bottom:4px}
+/* pengingat WA paling atas di beranda */
+#admin [data-p=dash] .am-ingat{margin:0 0 16px}
+/* tombol Hari ini, Kemarin, dst. berjajar */
+#admin .br-atas .in{flex:1 1 130px;width:auto}
+/* tombol reset */
+#admin .am-reset{width:auto;flex:none;align-self:end;min-height:44px;margin:0;padding:0 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+#admin .br-filter .am-reset{align-self:end}
+#admin .am-bulan{display:flex;gap:8px;align-items:center}
+#admin .am-bulan .am-reset{align-self:center}
+#admin [data-p=order]>#tabK{margin:14px 0 4px}

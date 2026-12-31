@@ -10,13 +10,20 @@ lonceng.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11
 const daftar=buat('div','am-daftar');panel.append(teks,daftar);panel.hidden=true;
 atas.append(lonceng,buat('span','am-siapa','Admin Rental'),panel);adm.querySelector('.isiadm').prepend(atas);
 const jumlah=adm.querySelector('aside .lencana');
-function segar(){const n=jumlah&&!jumlah.hidden?+jumlah.textContent:0;angka.textContent=n;angka.hidden=!n;
+const dibuka=k=>{try{return localStorage.getItem('diingatkan:'+k)}catch(e){return null}};
+function segar(){const wa=P.filter(p=>p.status=='Jalan'&&new Date(p.akhir)-Date.now()<=36e5).sort((a,b)=>a.akhir.localeCompare(b.akhir));
+  const n=(jumlah&&!jumlah.hidden?+jumlah.textContent:0)+wa.filter(p=>!dibuka(p.kode+':'+p.akhir)).length;angka.textContent=n;angka.hidden=!n;
   const baru=P.filter(p=>p.status=='Menunggu').reverse();
-  teks.textContent=baru.length?baru.length+' pesanan baru. Pilih untuk melihat detail.':'Belum ada pesanan baru.';
-  daftar.replaceChildren(...baru.map(p=>{const b=buat('button'),isi=buat('span'),motor=(M.find(m=>m[0]==p.unit)||[])[1]=='Motor';b.type='button';
+  teks.textContent=[baru.length&&baru.length+' pesanan baru',wa.length&&wa.length+' penyewa perlu di-WA'].filter(Boolean).join(' · ')||'Belum ada pemberitahuan.';
+  const ingatkan=wa.map(p=>{const b=buat('button','am-wa'),isi=buat('span'),tanda=p.kode+':'+p.akhir;b.type='button';
+    isi.append(buat('strong','','WA '+p.nama+' · '+p.unit),buat('small','',(new Date(p.akhir)<Date.now()?'Terlambat kembali':'Segera kembali')+(dibuka(tanda)?' · ✓ sudah dibuka':'')));
+    b.append(buat('em','','🔔'),isi,buat('i','','›'));
+    b.onclick=()=>{if(!window.amWA||!p.hp){panel.hidden=true;return window.amBukaPesanan(p.kode)}window.open(window.amWA(p).href,'_blank','noopener');try{localStorage.setItem('diingatkan:'+tanda,'1')}catch(e){}segar()};return b});
+  daftar.replaceChildren(...ingatkan,...baru.map(p=>{const b=buat('button'),isi=buat('span'),motor=(M.find(m=>m[0]==p.unit)||[])[1]=='Motor';b.type='button';
     isi.append(buat('strong','',p.nama+' · '+p.unit),buat('small','','Mulai '+new Date(p.mulai).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));
     const ik=buat('em');ik.title=motor?'Motor':'Mobil';ik.innerHTML='<svg viewBox="0 0 24 16" aria-hidden="true">'+(motor?'<circle cx="4.5" cy="11" r="3.5"/><circle cx="19.5" cy="11" r="3.5"/><path d="M4.5 11L9 8.5h4.5L16 3l3.5 8M14.5 1.5H17M2 5l6 1.5"/>':'<path d="M2 12V8l3-1 3-5h8l3 5 3 1v4h-2M7 12h10M6 7h12"/><circle cx="5" cy="12.5" r="2"/><circle cx="19" cy="12.5" r="2"/>')+'</svg>';
     b.append(ik,isi,buat('i','','›'));b.onclick=()=>{panel.hidden=true;window.amBukaPesanan(p.kode)};return b}))}
+adm.addEventListener('am-cek',segar);
 if(jumlah)new MutationObserver(segar).observe(jumlah,{childList:true,attributes:true});segar();
 lonceng.onclick=e=>{e.stopPropagation();segar();panel.hidden=!panel.hidden};
 document.addEventListener('click',e=>{if(!panel.contains(e.target))panel.hidden=true});
@@ -170,6 +177,12 @@ cari.oninput=pilih.onchange=jadwal;new MutationObserver(jadwal).observe(tbl,{chi
 document.addEventListener('click',e=>{if(e.target.closest('[data-t]'))setTimeout(jadwal);
   if(e.target.closest('#tabK')){admin();document.querySelector('#sedia input')?.onchange?.();jadwal()}});
 jadwal();
+
+/* tombol reset untuk cari dan filter */
+const tombolReset=f=>{const b=buat('button','in am-reset','↺ Reset');b.type='button';b.onclick=f;return b};
+const q=document.getElementById('q');
+q.parentElement.append(tombolReset(()=>{q.value='';document.getElementById('fs').value='Menunggu';q.dispatchEvent(new Event('input',{bubbles:true}));admin();window.amJenisBaru()}));
+saring.append(tombolReset(()=>{cari.value='';pilih.value='';jadwal()}));
 
 /* sambutan di beranda */
 const dash=adm.querySelector('[data-p=dash]'),halo=buat('div','am-halo');

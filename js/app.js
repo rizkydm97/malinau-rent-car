@@ -462,7 +462,10 @@ isiTab.before(bar,cari);cari.oninput=saring;
 function saring(){const q=cari.value.toLowerCase();tombol.forEach((b,i)=>b.className=i==lihat?"on":"");
 isiTab.querySelectorAll(".gulir").forEach((g,i)=>{g.hidden=i!=lihat;g.querySelectorAll("tr").forEach((r,j)=>{if(j)r.hidden=!r.textContent.toLowerCase().includes(q)})})}
 new MutationObserver(saring).observe(isiTab,{childList:true});
-c.lastElementChild.onclick=()=>{tab="kal";admin()};saring()})();
+c.lastElementChild.onclick=()=>{tab="kal";admin()};
+const reset=buat("button",{type:"button",className:"in am-reset",textContent:"↺ Reset",onclick:()=>{const [dari,sampai]=c.querySelectorAll('input[type="datetime-local"]'),kini=Date.now(),lokal=t=>new Date(t-new Date(t).getTimezoneOffset()*6e4).toISOString().slice(0,16);
+dari.value=lokal(kini);sampai.value=lokal(kini+864e5);cari.value="";lihat=0;dari.onchange();saring()}});
+c.querySelector(".alat").append(reset);saring()})();
 //@@
 (()=>{
 const bersih=v=>String(v).replace(/\D/g,""),titik=v=>bersih(v).replace(/\B(?=(\d{3})+(?!\d))/g,"."),asli=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
@@ -1318,12 +1321,16 @@ const u=t.nodeValue.replace(/Motor(,| ·) 2 kursi/g,"Motor$1 matic").replace(/\b
 const nama=motor=>M.filter(m=>(m[1]=="Motor")==motor).map(m=>m[0]);
 function pisah(){const pakai=["cek","order","kal","arm"].includes(tab);bar.hidden=!pakai;
 if(pakai){const h=isi.querySelector(`[data-p="${tab}"]`),wadah=h&&({cek:$("sedia"),order:$("q").parentElement,kal:h.querySelector(".am-saring"),arm:$("unitTabel")?.parentElement})[tab];
-if(wadah&&bar.parentElement!=wadah){tab=="arm"?$("unitTabel").before(bar):wadah.prepend(bar)}}
+if(tab=="order"&&$("tabS")){if(bar.nextElementSibling!=$("tabS"))$("tabS").before(bar)}
+else if(wadah&&bar.parentElement!=wadah){tab=="arm"?$("unitTabel").before(bar):wadah.prepend(bar)}}
 const ini=nama(J=="Motor"),lain=pakai?nama(J!="Motor"):[];
 isi.querySelectorAll("#kelola>*,tr,#pesanan>*,#dekat>*,details .alat,li").forEach(e=>{const t=e.textContent+" "+[...e.querySelectorAll("input")].map(x=>x.value).join(" ");e.classList.toggle("lain",lain.some(n=>t.includes(n))&&!ini.some(n=>t.includes(n)))});
 bar.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v==J?"on":"";const unit=nama(b.dataset.v=="Motor"),j=tab=="order"?P.filter(p=>p.status=="Menunggu"&&unit.includes(p.unit)).length:0,t=b.dataset.v+(j?j:"");if(b.textContent!=t){b.textContent=b.dataset.v;if(j){const x=el("b",String(j),"baru-merah");x.title=j+" pesanan baru";b.append(x)}}});
 const k=$("bk");[...k.options].forEach(o=>o.hidden=o.disabled=(o.value=="Motor")!=(J=="Motor"));if(k.selectedOptions[0].disabled)k.value=J=="Motor"?"Motor":"MPV";
 $("bs").hidden=J=="Motor";if(J=="Motor")$("bs").value=2;else if($("bs").value=="2")$("bs").value=""}
+const adaBaru=j=>P.some(p=>p.status=="Menunggu"&&nama(j=="Motor").includes(p.unit));
+window.amJenisBaru=()=>{const l=J=="Motor"?"Mobil":"Motor";if($("fs").value=="Menunggu"&&!adaBaru(J)&&adaBaru(l))bar.querySelector(`[data-v="${l}"]`).click()};
+document.querySelector("#admin [data-t=order]").addEventListener("click",()=>setTimeout(window.amJenisBaru));
 new MutationObserver(pisah).observe(isi,{childList:true,subtree:true});pisah()})();
 //@@
 (()=>{const bar=document.querySelector(".bar"),h=document.querySelector("header.hero");

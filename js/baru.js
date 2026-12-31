@@ -34,7 +34,7 @@ function beranda(){const [y,m]=bulan.split('-').map(Number),rentang=k=>[iso(new 
   const g={};P.filter(p=>p.status!='Batal').forEach(p=>g[p.unit]=(g[p.unit]||0)+1);
   const fav=Object.keys(g).sort((a,b)=>g[b]-g[a])[0]||'Belum ada';
   br.replaceChildren(kartu(P),
-    h('div','br-dua',h('div','br-c',h('div','br-baris',judul('lap','Omset Bulan Ini'),pilih),h('strong','br-besar',rup(enam[5][1])),grafik(enam)),
+    h('div','br-dua',h('div','br-c',h('div','br-baris',judul('lap','Omset Bulan Ini'),h('div','am-bulan',pilih,tombol('↺ Reset',()=>{bulan=iso(new Date()).slice(0,7);beranda()},'in am-reset'))),h('strong','br-besar',rup(enam[5][1])),grafik(enam)),
       h('div','br-c',judul('order','Ringkasan Pesanan'),h('div','br-ring',...Object.entries(ST).filter(([s])=>s!='Dikonfirmasi').map(([s,[n,w]])=>{const b=tombol('',()=>buka(s),'br-r');b.style.setProperty('--w',w);b.append(ikon({Menunggu:'ok',Jalan:'jam',Selesai:'selesai',Batal:'batal'}[s]),h('div','',h('span','',n),h('strong','',String(P.filter(p=>p.status==s).length))),ikon('kanan'));return b})))),
     h('div','br-c br-info',judul('kilat','Informasi Cepat'),...[['Total kendaraan',M.reduce((a,x)=>a+jumlahUnit(x),0)+' unit'],['Total pelanggan',new Set(P.map(p=>p.hp||p.nama)).size+' orang'],['Kendaraan favorit',fav],['Rata-rata sewa',(P.length?(P.reduce((a,p)=>a+hari(p),0)/P.length).toLocaleString('id-ID',{maximumFractionDigits:1}):0)+' hari']].map(([a,b],i)=>h('div','',ikon(['mobil','orang','bintang','lap'][i]),h('div','',h('span','',a),h('strong','',b)))),
       tombol('Lihat laporan',()=>adm.querySelector('aside [data-t=lap]').click(),'btn')))}
@@ -89,6 +89,8 @@ function pratinjau(){const l=saring(dari.value,sampai.value);
   d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 lap.append(h('div','br-c br-filter',label('Periode dari',dari),label('Sampai',sampai),label('Jenis Laporan',fj),label('Kendaraan',fk),(()=>{const b=tombol('Tampilkan Laporan',()=>{halaman=0;isi();if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn');b.prepend(ikon('cari'));return b})(),tombol('Export PDF',()=>{if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn br-ekspor')),hasil);
 lap.querySelector('.br-ekspor').prepend(ikon('unduh'));
+lap.querySelector('.br-filter').append(tombol('↺ Reset',()=>{const d=new Date();dari.value=iso(new Date(d.getFullYear(),d.getMonth(),1));sampai.value=iso(d);fj.value=fk.value='';halaman=grup=0;
+  lap.querySelectorAll('.br-atas .on').forEach(b=>b.classList.remove('on'));isi()},'in am-reset'));
 const cepatAtas=h('div','br-cepat br-atas',...['Hari ini','Kemarin','Bulan ini','Bulan lalu'].map((t,i)=>tombol(t,()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth(),n=d.getDate();
   const [x,z]=[[d,d],[new Date(y,m,n-1),new Date(y,m,n-1)],[new Date(y,m,1),d],[new Date(y,m-1,1),new Date(y,m,0)]][i];
   dari.value=iso(x);sampai.value=iso(z);halaman=0;isi();cepatAtas.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j))},'in')));
@@ -108,7 +110,7 @@ function bagi(id,per){const w=typeof id=='string'?adm.querySelector(id):id;if(!w
   const atur=()=>{const a=[...w.children].filter(c=>c.tagName!='H3'&&!c.querySelector(':scope>th')),n=Math.max(1,Math.ceil(a.length/per)),k=a.length+(a[0]?.textContent||'');if(k!=kunci){kunci=k;i=0}
     a.forEach((c,j)=>c.classList.toggle('br-umpet',j<i*per||j>=(i+1)*per));const v=nav(i,n,x=>{i=x;atur();w.scrollIntoView()});kaki.replaceChildren(...(v?[v]:[]))};
   new MutationObserver(atur).observe(w,{childList:true});atur()}
-const ingat=adm.querySelector('.am-ingat');if(ingat)br.after(ingat);
+const ingat=adm.querySelector('.am-ingat');if(ingat)br.before(ingat);
 bagi('#kelola',6);bagi('.am-ingat',2);bagi('#tbl',8);
 const sedia=adm.querySelector('#sedia');if(sedia){const cek=()=>sedia.querySelectorAll('table:not([data-bagi])').forEach(t=>{t.dataset.bagi=1;bagi(t,5)});new MutationObserver(cek).observe(sedia,{childList:true,subtree:true});cek()}
 })();
