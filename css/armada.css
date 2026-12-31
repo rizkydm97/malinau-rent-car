@@ -13,3 +13,4 @@
 @media(max-width:559px){.sa-grid{grid-template-columns:minmax(0,1fr)}.sa-kepala{padding-block:32px}.sa-saring{grid-template-columns:1fr 1fr}.sa-saring #saCari{grid-column:1/-1}}
 .sa-kepala h1,.sa-kepala p{max-width:none}
 .sa-saring>*{min-width:0}@media(max-width:559px){.sa-saring{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-saring label{grid-column:1/-1}}
+.sa-foto{cursor:pointer}

@@ -64,3 +64,5 @@
 @media(max-width:999px){.vp .jd p{width:auto}}
 .va form{box-shadow:none;border:0;padding:0;margin:0;background:none;max-width:none}
 @media(max-width:999px){.vp .hc{left:0;top:0}}
+.vp .hc{touch-action:pan-y;cursor:grab;user-select:none}.vp .hc:active{cursor:grabbing}.vp .hc img{pointer-events:none;object-position:50% 100%}
+.vp .hc .tt{position:absolute;z-index:2;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:8px}.vp .tt button{width:9px;height:9px;border:0;border-radius:50%;background:#fff6;cursor:pointer}.vp .tt button.on{background:#fff}

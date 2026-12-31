@@ -579,6 +579,7 @@ new MutationObserver(tandai).observe($("nm"),{childList:true});new MutationObser
 (()=>{
 const bukaLama=buka;buka=(...x)=>{$("lapis").className="";bukaLama(...x)};
 const DESK={Motor:["Motor matic yang irit dan praktis untuk keliling kota.","A fuel-efficient automatic scooter for getting around town."],MPV:["MPV tiga baris yang nyaman untuk keluarga dan perjalanan dinas.","A comfortable three-row MPV for family and business trips."],SUV:["SUV tangguh dan lega untuk tamu penting dan perjalanan jauh.","A roomy, capable SUV for important guests and long trips."],"4x4":["Penggerak 4x4 untuk lokasi proyek dan medan berat.","A 4x4 for project sites and rough terrain."]};
+window.DESK=DESK;
 detail=(m,asal)=>{
 const kembali=asal?()=>daftar(true):tutup,foto=gbr(m[5]||m[4]+".webp",m[0]);
 const h=el("div","","dh"),remah=el("div","","remah"),atas=el("div","","atas"),kiri=el("div"),pijak=el("div","","pijak"),info4=el("div","","info4"),b=el("div","","db");
@@ -1157,6 +1158,7 @@ foto.forEach((f,i)=>{const b=tbl(["",()=>tampil(i),"titik"]);b.setAttribute("ari
 area.onpointerdown=e=>{x0=e.target.closest(".titikFoto")?null:e.clientX};area.onpointercancel=()=>x0=null;
 area.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)tampil(n+(d<0?1:-1))};
 setTimeout(()=>$("lapis").querySelectorAll(".db .alat button").forEach((b,i)=>b.addEventListener("click",()=>tandai(i))))}
+window.anim={pangkas,muat,diBeranda,terbang,diam};
 const lama=detail;detail=(m,asal)=>{const img=$("foto").querySelector("img"),ada=img&&img.alt==m[0]&&img.complete&&img.naturalWidth,r=ada&&img.getBoundingClientRect(),dari=ada&&diBeranda(img),p=ada&&pangkas(img);
 lama(m,asal);
 const kotak=$("lapis").querySelector(".thumb");

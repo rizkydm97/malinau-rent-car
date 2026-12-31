@@ -23,7 +23,7 @@ function isi(){
   q("saJml").textContent=`${semua.length} kendaraan, ${semua.filter(m=>status(m,a,b)=="Tersedia").length} tersedia ${a?"di jadwal pilihan":"sekarang"}`;
   q("saInfo").textContent=salah?"Lengkapi tanggal mulai dan selesai. Selesai harus setelah mulai.":l.length?"":"Tidak ada kendaraan yang cocok. Ubah pencarian atau filter.";
   grid.replaceChildren(...l.map(([m,st])=>{const c=el("article"),foto=el("div","","sa-foto"),img=new Image();
-    img.alt=m[0];img.loading="lazy";img.onerror=()=>foto.textContent="Belum ada foto";img.src=sampul(m);foto.append(img);
+    img.alt=m[0];img.loading="lazy";img.onerror=()=>foto.textContent="Belum ada foto";img.src=sampul(m);foto.append(img);foto.tabIndex=0;foto.setAttribute("role","button");foto.setAttribute("aria-label","Lihat detail "+m[0]);foto.onclick=()=>detail(m);foto.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();detail(m)}};
     const aksi=el("div","","sa-aksi"),pesan=tbl(["Pesan Sekarang",()=>{if(a){for(const [id,v] of [["mulai",a],["akhir",b]]){$(id).value=v;$(id).dispatchEvent(new Event("change",{bubbles:true}))}}ambil(m)},"utama"]);
     pesan.disabled=st=="Tidak tersedia";aksi.append(tbl(["Lihat Detail",()=>detail(m),"garis"]),pesan);
     c.append(foto,el("h3",m[0]),el("p",m[1]=="Motor"?"Motor":`Mobil · ${m[1]} · ${m[2]} kursi`),el("b",rp(m[3])+" / hari"),el("span",st,"sa-st"+(st=="Tersedia"?"":st=="Sedang disewa"?" sewa":" tidak")),aksi);return c}))}
