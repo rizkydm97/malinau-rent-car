@@ -1402,3 +1402,6 @@ dialog.lp-pratinjau{padding:0!important}dialog.lp-pratinjau::before{display:none
 .lp-kertas{width:740px;box-sizing:border-box;flex:none}
 dialog.lanjut-tgl .pil{flex-direction:row!important;flex-wrap:nowrap}
 dialog.lp-pratinjau[open]{padding:0!important}
+
+/* kotak foto jadi acuan posisi panah geser */
+#armada .panggung{position:relative!important}
