@@ -42,8 +42,6 @@
 .lanjut-tgl .centang{width:78px;height:78px;font-size:2.4rem;box-shadow:0 0 0 10px #16a34a1f;margin-bottom:18px}
 .lanjut-tgl h3{font-size:1.35rem;color:#0b1f4d}
 .lanjut-tgl strong{display:block;background:#e8f1ff;border-radius:12px;padding:10px;color:#0b3f8f}
-.lanjut-tgl strong::before{content:"📅 "}
-.lanjut-tgl button.btn::before{content:"📅 "}.lanjut-tgl button.in::before{content:"↻ "}
 .br-lihat:has([aria-label="Tutup"]) .br-baris:first-of-type>.in{display:none}
 /* mengikuti contoh */
 .br-ik{display:inline-grid;place-items:center;flex:none;font-style:normal}.br-ik svg{width:1.2em;height:1.2em}
@@ -147,3 +145,14 @@ html body.diadmin #admin .br-kepala{min-height:200px;margin-bottom:-2px}}
 /* layar sempit: mobil dikecilkan supaya tidak menimpa tulisan */
 @media(max-width:1100px){html body.diadmin #admin [data-p=dash] .am-halo{background-size:auto 140px,auto,cover}}
 @media(max-width:480px){html body.diadmin #admin [data-p=dash] .am-halo{background-size:auto 105px,auto,cover;padding-bottom:110px}}
+
+/* ikon kalender garis (pengganti emoji) */
+.lanjut-tgl:not(.ringkas-tgl) strong::before,.lanjut-tgl:not(.ringkas-tgl) button:is(.btn,.in)::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat}
+/* ringkasan jadwal sewa */
+.ringkas-tgl .baris-tgl,.ringkas-tgl .lama{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;text-align:left}
+.ringkas-tgl .baris-tgl{border-bottom:1px solid #dbe6f7}
+.ringkas-tgl .baris-tgl b{text-align:right;font-size:.9rem}
+.ringkas-tgl small{color:#4a5b80;font-weight:700}
+.ringkas-tgl .lama{margin-top:10px;border-radius:12px;background:#e7f0ff}
+.ringkas-tgl .lama b{font-size:1.4rem;color:#0b3f94}
+dialog.ringkas-tgl p{margin:8px 0 0;font-size:.85rem}
