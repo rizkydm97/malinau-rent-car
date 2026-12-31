@@ -488,7 +488,7 @@ body>footer{background:linear-gradient(120deg,#041b40,#0a3a7c);border-top:0}
 .kartukode{display:block;width:100%;height:auto;border-radius:12px;margin:10px 0}
 .ingat{border:2px solid #d9a521;border-radius:12px;padding:12px;margin:10px 0;font-weight:700}
 .kertas>.wakirim{display:block;text-align:center;margin:12px 0;background:#128c4a}
-.kertas>.wakirim.kunci{opacity:.4;pointer-events:none}
+.kertas>.wakirim.kunci{opacity:.4;mix-blend-mode:multiply;pointer-events:none}
 /* kartu pesanan admin */
 .pk{border-left:6px solid var(--blue)}.pk.Menunggu{border-left-color:#e0a100}.pk.Selesai{border-left-color:#2e9e66}.pk.Batal{border-left-color:#9aa4b2;opacity:.75}
 .pk-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -1225,7 +1225,6 @@ body.diadmin #lapis .kertas.kertas:has(:is(input,select,textarea))>.xbar{margin-
 #admin #tabK button.on{background:var(--blue);color:#fff}
 @media(max-width:640px){#admin #tabK{display:flex;width:100%}#admin #tabK button{flex:1}}
 /* kalender ketersediaan */
-.pilih-tgl .untuk{display:block;font-weight:700}
 .pilih-tgl .hari button.k-ada,.pilih-tgl .legenda .k-ada{background:#d9f6e3;color:#0a6a2c}
 .pilih-tgl .hari button.k-sebagian,.pilih-tgl .legenda .k-sebagian{background:#ffedc7;color:#7a4d00}
 .pilih-tgl .hari button.k-penuh,.pilih-tgl .legenda .k-penuh{background:#fbd5d5;color:#a11d16}
@@ -1238,3 +1237,48 @@ body.diadmin #lapis .kertas.kertas:has(:is(input,select,textarea))>.xbar{margin-
 .pilih-tgl .aksi button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-height:700px){.pilih-tgl .hari{margin:6px 0;gap:3px}.pilih-tgl .hari button{height:30px}.pilih-tgl select,.pilih-tgl .aksi button{min-height:38px}.pilih-tgl .catatan{margin:6px 0}}
 #admin .c.blk>h3+#tabK{margin-top:10px}
+/* kalender: kepala, pita kendaraan, dan tombol */
+dialog.pilih-tgl{width:min(430px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:0;overflow:auto;border-radius:24px;box-sizing:border-box}
+dialog.pilih-tgl[open]{padding-top:0!important}
+.pilih-tgl>.xtutup{top:14px;right:14px}
+.pilih-tgl .kepala{position:relative;overflow:hidden;padding:16px 16px 12px;background:linear-gradient(135deg,#0b72c903,#0b72c922)}
+.pilih-tgl .kepala .foto{position:absolute;right:-12px;top:34px;width:44%;max-height:100px;object-fit:contain;opacity:.4;mix-blend-mode:multiply;pointer-events:none}
+.pilih-tgl .judul{position:relative;display:flex;gap:14px;padding-right:46px;margin-bottom:12px}
+.pilih-tgl .kepala h3{margin:0 0 4px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.45rem;line-height:1.2}
+.pilih-tgl .kepala small{display:block;max-width:230px;opacity:.75;line-height:1.4}
+.pilih-tgl .lambang{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff}
+.pilih-tgl .lambang svg{width:28px;height:28px}
+.pilih-tgl .ikon{display:inline-flex;flex:none}
+.pilih-tgl .ikon svg{width:22px;height:22px}
+.pilih-tgl .pita{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border-radius:12px;background:#0b72c91f;font-weight:700}
+.pilih-tgl .pita>.ikon{color:var(--blue);margin-right:4px}
+.pilih-tgl .pita select{flex:1;min-width:0;min-height:36px;margin:0;padding:0 4px;border:1px solid #0b72c955;border-radius:8px;background:var(--card);color:inherit;font:inherit}
+.pilih-tgl .badan{padding:12px 16px 0}
+.pilih-tgl .nav .bulan{display:flex;align-items:center;gap:8px}
+.pilih-tgl .nav b{font-size:1.2rem}
+.pilih-tgl .nav button{width:46px;height:42px;padding:0;border-radius:12px;font-size:1.5rem;font-weight:700;cursor:pointer}
+.pilih-tgl .nav button:disabled{opacity:.35;cursor:default}
+.pilih-tgl .hari button{font-weight:700;border-radius:10px}
+.pilih-tgl .legenda span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px}
+.pilih-tgl .legenda span::before{content:"";width:10px;height:10px;border-radius:50%;background:#16a34a}
+.pilih-tgl .legenda .k-sebagian::before{background:#f5b301}
+.pilih-tgl .legenda .k-penuh::before{background:#ef4f55}
+.pilih-tgl .terpilih{display:flex;align-items:center;gap:16px;padding:10px 16px;border-radius:12px;background:#0b72c91a}
+.pilih-tgl .terpilih>.ikon{color:var(--blue)}
+.pilih-tgl .terpilih>.ikon svg{width:34px;height:34px}
+.pilih-tgl .terpilih div{display:flex;flex-direction:column;min-width:0}
+.pilih-tgl .terpilih small{font-weight:600}
+.pilih-tgl .terpilih strong{color:var(--blue);font-size:1.1rem}
+.pilih-tgl .waktu{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+.pilih-tgl .jam select{width:100%;min-width:0;margin:0}
+.pilih-tgl .info{display:flex;gap:8px;align-items:center;margin:8px 0 2px;opacity:.85}
+.pilih-tgl .info .catatan{margin:0}
+.pilih-tgl .info:has(.bentrok){opacity:1;padding:6px 10px;border-radius:10px;background:#fbd5d5;color:#a11d16}
+.pilih-tgl .info .catatan.bentrok{color:inherit}
+/* tombol Batal/OK tetap terlihat di layar pendek */
+.pilih-tgl .aksi{position:sticky;bottom:0;margin:0 -16px;padding:8px 16px 14px;background:var(--card)}
+.pilih-tgl .aksi button{min-height:48px;font-weight:700}
+.pilih-tgl .aksi .oke{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:360px){.pilih-tgl .kepala{padding-inline:10px}.pilih-tgl .badan{padding-inline:10px}.pilih-tgl .aksi{margin-inline:-10px;padding-inline:10px}.pilih-tgl .pita>span:not(.ikon){display:none}.pilih-tgl .legenda span{padding-inline:8px}}
+@media(max-height:760px){.pilih-tgl .kepala{padding-block:10px 8px}.pilih-tgl .judul{margin-bottom:6px}.pilih-tgl .kepala small{display:none}.pilih-tgl .kepala h3{align-self:center;font-size:1.2rem}.pilih-tgl .lambang{width:38px;height:38px}.pilih-tgl .pita{min-height:38px}.pilih-tgl .badan{padding-top:8px}.pilih-tgl .nav button{height:36px}.pilih-tgl .hari button{height:30px}.pilih-tgl .terpilih{padding-block:4px}.pilih-tgl .waktu{display:none}.pilih-tgl .jam{margin-top:8px}.pilih-tgl .legenda{margin-bottom:8px}.pilih-tgl .aksi button{min-height:40px}.pilih-tgl .aksi{padding-bottom:10px}}
+@media(min-height:761px) and (max-height:860px){.pilih-tgl .hari button{height:32px}.pilih-tgl .terpilih{padding-block:4px}.pilih-tgl .waktu{display:none}.pilih-tgl .jam{margin-top:8px}.pilih-tgl .badan{padding-top:8px}}
