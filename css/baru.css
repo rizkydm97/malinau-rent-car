@@ -92,10 +92,6 @@
 .br-kertas .br-doc{margin:auto}
 @media(max-width:760px){.br-kertas .br-doc{zoom:.48}}
 
-/* klik: warna mengisi dari bawah di dalam tombol, tanpa lapisan tambahan */
-.ditekan.ditekan{scale:.97!important;filter:none!important;box-shadow:none!important;background-image:linear-gradient(#0752ad,#0752ad)!important;background-repeat:no-repeat!important;background-position:bottom!important;color:#fff!important;animation:isi .25s ease}
-.ditekan.ditekan *{color:#fff!important}
-@keyframes isi{from{background-size:100% 0}to{background-size:100% 100%}}
 .br-utama{display:grid;gap:4px;padding:18px 20px;border-radius:12px;background:#061a52;color:#fff}.br-utama strong{font-size:2.4rem;line-height:1.15}
 .br-uang .br-ringkas b{font-size:1.15rem}.br-uang h3{margin:14px 0 8px}
 .br-tabel td:last-child,.br-tabel th:last-child{text-align:right}
@@ -103,3 +99,11 @@
 .br-doc .br-utama{background:#eef5ff;color:#061a52;border:1px solid #bcd3f5}.br-doc .br-utama strong{font-size:1.8rem}
 @media(max-width:700px){.br-uang .br-ringkas{grid-template-columns:1fr 1fr}.br-doc .br-ringkas{grid-template-columns:repeat(4,1fr)}.br-utama strong{font-size:1.8rem}}
 .br-atas{grid-column:1/-1}
+
+/* sentuh: tekan halus, warna tetap */
+button,a.btn,summary,label.up,.menu a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tekan.tekan{scale:.96!important;filter:brightness(.9)!important}
+.tekan.tekan{transition:scale .15s,filter .15s}
+/* khusus Pesan: warna mengisi dari bawah */
+.tekan-isi.tekan-isi{background-image:linear-gradient(#0752ad,#0752ad)!important;background-repeat:no-repeat!important;background-position:bottom!important;color:#fff!important;animation:isi .2s ease}
+@keyframes isi{from{background-size:100% 0}to{background-size:100% 100%}}

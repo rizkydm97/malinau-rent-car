@@ -1007,7 +1007,8 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 .am-dok{display:flex;flex-wrap:wrap;gap:12px}
 #admin .pk.buka :is(.am-dok,.am-bar) :is(button,a){display:inline-flex!important;align-items:center;justify-content:center;gap:10px;width:auto!important;min-height:52px!important;margin:0!important;padding:10px 22px!important;border:1.5px solid #0857c9!important;border-radius:10px!important;background:#fff!important;color:#0857c9!important;font:700 .95rem inherit;font-family:inherit!important;text-decoration:none;cursor:pointer}
 #admin .pk.buka .am-dok button{flex:1 1 150px}
-#admin .pk.buka :is(.am-dok,.am-bar) :is(button,a):hover,#admin .pk.buka .am-bar .utama{background:linear-gradient(90deg,#082a6e,#0b4aa8)!important;border-color:#082a6e!important;color:#fff!important}
+@media(hover:hover){#admin .pk.buka :is(.am-dok,.am-bar) :is(button,a):hover,#admin .pk.buka .am-bar .utama{background:linear-gradient(90deg,#082a6e,#0b4aa8)!important;border-color:#082a6e!important;color:#fff!important}}
+
 #admin .pk.buka .am-bar .bahaya{border-color:#c4372f!important;color:#b3261e!important}
 .am-berkas{display:block;margin-top:18px!important;font-weight:700}
 #admin .am-berkas input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:8px;border:1px solid #b9c8e4;border-radius:10px;background:#eef4ff}
@@ -1328,12 +1329,16 @@ body.diadmin #admin.adm aside button.am-keluar::before{content:"";width:20px;hei
 .lp-cetak{width:700px;background:#fff;color:#0d2250;font-family:"Plus Jakarta Sans",Arial,sans-serif}.lp-cetak h2{margin:0}.lp-cetak .lp-kartu{grid-template-columns:repeat(2,1fr)}.lp-cetak .lp-tabel{overflow:visible}
 /* admin: warna penuh saat kursor di atas tombol atau saat ditekan. Biru = aksi, merah = hapus/batal */
 @media(hover:hover){
-body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover,body.diadmin :is(#admin .isiadm,#lapis) input[type=file]::file-selector-button:hover{background:#0866df!important;border-color:#063f9c!important;color:#fff!important;filter:none!important;cursor:pointer}
+@media(hover:hover){body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover,body.diadmin :is(#admin .isiadm,#lapis) input[type=file]::file-selector-button:hover{background:#0866df!important;border-color:#063f9c!important;color:#fff!important;filter:none!important;cursor:pointer}}
+
 body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover :not(.baru-merah){color:inherit!important}
-body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah):not(:disabled):hover{background:#b3261e!important;border-color:#8f1c14!important}
-body.diadmin :is(#admin .isiadm,#lapis) summary:hover{background:#0866df!important;color:#fff!important;border-color:#063f9c!important;border-radius:10px;cursor:pointer}
+@media(hover:hover){body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah):not(:disabled):hover{background:#b3261e!important;border-color:#8f1c14!important}}
+
+@media(hover:hover){body.diadmin :is(#admin .isiadm,#lapis) summary:hover{background:#0866df!important;color:#fff!important;border-color:#063f9c!important;border-radius:10px;cursor:pointer}}
+
 body.diadmin :is(#admin .isiadm,#lapis) summary:hover *{color:inherit!important}
-body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a):hover{background:#2563c9!important;color:#fff!important}
+@media(hover:hover){body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a):hover{background:#2563c9!important;color:#fff!important}}
+
 }
 body.diadmin :is(#admin .isiadm,#lapis) :is(button,a.btn,label.up).ditekan{background:#0866df!important;color:#fff!important}
 body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah).ditekan{background:#b3261e!important}
