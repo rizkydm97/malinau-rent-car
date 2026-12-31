@@ -164,3 +164,6 @@ dialog:is(.pilih-tgl,.lanjut-tgl)[open]:not(.sambung)::backdrop{animation:tgl-la
 @keyframes tgl-masuk{from{opacity:0;transform:translateY(14px) scale(.98)}}
 @keyframes tgl-latar{from{opacity:0}}
 dialog:is(.pilih-tgl,.lanjut-tgl)::backdrop{background:#0b1b3599}
+/* selama ada kotak (notif, pilih tanggal, dll.) terbuka, halaman di belakang tidak ikut tergulir */
+html:has(dialog:modal){overflow:hidden!important;scrollbar-gutter:stable}
+dialog:modal{overscroll-behavior:contain}
