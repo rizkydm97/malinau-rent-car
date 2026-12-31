@@ -9,8 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/api/gambar?jenis=ikon&v=2">
 <link rel="apple-touch-icon" href="/api/gambar?jenis=ikon&v=2">
-<link rel="stylesheet" href="/css/style.css?v=69">
-<link rel="stylesheet" href="/css/rapi.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=66">
 <meta name="claude:search" content="Contoh website rental mobil mewah di Malinau dengan latar video, daftar armada, dan formulir pesan lewat WhatsApp. Bertema gelap dengan aksen emas.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -100,14 +99,14 @@ if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?se
 
 
 
-<script src="/js/cloud.js?v=78"></script>
+<script src="/js/cloud.js?v=76"></script>
 
 <script>/* tombol hapus/batal tanpa kelas khusus juga diberi warna merah */
 addEventListener('pointerover',e=>{const t=e.target.closest('#admin button,#lapis button');if(t)t.classList.toggle('am-merah',/^\W*(Yakin\s)?(hapus|batalkan)/i.test(t.textContent))},{passive:true});</script>
 <script>/* efek tekan: tetap terlihat walau sentuhan sangat singkat */
 addEventListener('pointerdown',e=>{const t=e.target.closest('button:not(:disabled),a.btn,summary,label.up,.va .up,.menu a,#admin aside a');if(!t)return;
   const mulai=Date.now();t.classList.add('ditekan');
-  const lepas=()=>{setTimeout(()=>t.classList.remove('ditekan'),Math.max(0,350-(Date.now()-mulai)));['pointerup','pointercancel'].forEach(n=>removeEventListener(n,lepas))};
+  const lepas=()=>{setTimeout(()=>t.classList.remove('ditekan'),Math.max(0,220-(Date.now()-mulai)));['pointerup','pointercancel'].forEach(n=>removeEventListener(n,lepas))};
   ['pointerup','pointercancel'].forEach(n=>addEventListener(n,lepas))},{passive:true});</script>
 </body></html>
 

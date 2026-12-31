@@ -407,7 +407,7 @@ const segar=()=>{gambar();$("cariMobil").dispatchEvent(new Event("input"))};
 ["mulai","akhir"].forEach(i=>$(i).addEventListener("change",segar));addEventListener("hashchange",segar);addEventListener("storage",segar);segar()})();
 //@@
 (()=>{const adm=$("admin"),q=s=>adm.querySelector(s),buat=(t,x)=>Object.assign(document.createElement(t),x);
-const info={dash:["Beranda","Ringkasan pesanan dan omset."],order:["Pesanan","Setujui pesanan, catat pembayaran, lihat berkas."],kal:["Jadwal Mobil","Lihat mobil mana yang terpakai."],lap:["Laporan","Lihat laporan lengkap penyewaan kendaraan."],arm:["Mobil","Ubah harga, foto, nama, atau tambah mobil."],set:["Pengaturan","Ketuk salah satu bagian untuk membukanya."]};
+const info={dash:["Beranda","Ringkasan pesanan dan omset."],order:["Pesanan","Setujui pesanan, catat pembayaran, lihat berkas."],kal:["Jadwal Mobil","Lihat mobil mana yang terpakai."],lap:["Laporan","Omset menurut tanggal, mobil atau motor."],arm:["Mobil","Ubah harga, foto, nama, atau tambah mobil."],set:["Pengaturan","Ketuk salah satu bagian untuk membukanya."]};
 for(const [k,[n,p]] of Object.entries(info)){q(`[data-t=${k}]`).textContent=n;const h=q(`[data-p=${k}] h2`);if(h){h.textContent=n;h.after(buat("p",{className:"petunjuk",textContent:p}))}}
 const lipat=(judul,isi,induk,buka)=>{const d=buat("details",{className:"lipat",open:!!buka});d.append(buat("summary",{textContent:judul}),isi);induk.append(d)};
 const set=q('[data-p=set]'),kontak=$("swa").closest(".c"),teks=$("tmbTeks").closest(".c"),biaya=[...set.querySelectorAll(".c")].find(c=>c.querySelector("h3")?.textContent.startsWith("Biaya"));
@@ -1309,7 +1309,7 @@ function pilihV(v){V=v;k=v=="Motor"?"Motor":"Semua";n=0;if($("unit").value&&moto
 const form=()=>{const m=V=="Motor";document.querySelector("#f .pilihan").hidden=m};
 ["click","change"].forEach(e=>document.addEventListener(e,()=>setTimeout(form)));pilihV("Mobil")})();
 //@@
-(()=>{const rapikan=()=>{const w=document.createTreeWalker($("admin"),4),x=document.createTreeWalker($("lapis"),4);[w,x].forEach(j=>{let t;while(t=j.nextNode()){if(t.parentElement.closest("select,.surat,.db,.dh,script,style,#tabK,[data-p=lap],.lp-dash")||(j==x&&!$("lapis").querySelector("form.langsung")))continue;
+(()=>{const rapikan=()=>{const w=document.createTreeWalker($("admin"),4),x=document.createTreeWalker($("lapis"),4);[w,x].forEach(j=>{let t;while(t=j.nextNode()){if(t.parentElement.closest("select,.surat,.db,.dh,script,style,#tabK,[data-p=lap],.lp-omset")||(j==x&&!$("lapis").querySelector("form.langsung")))continue;
 const u=t.nodeValue.replace(/Motor(,| ·) 2 kursi/g,"Motor$1 matic").replace(/\bMobil\b/g,"Kendaraan").replace(/\bmobil\b/g,"kendaraan");if(u!=t.nodeValue)t.nodeValue=u}})};
 [$("admin"),$("lapis")].forEach(r=>new MutationObserver(rapikan).observe(r,{childList:true,subtree:true,characterData:true}));rapikan()})();
 //@@
@@ -1759,11 +1759,9 @@ d.hidden=!($("mulai").value||$("akhir").value);d.append(el("span","Jadwal: "+t("
 /* jeda setelah tanggal mulai: beri tahu dulu, kalender selesai dibuka lewat tombol */
 function tanyaSelesai(v,lanjut,ubahMulai){const en=LOK()=="en-GB",d=el("dialog","","lanjut-tgl");
 const tekan=(t,c,f)=>tbl([t,()=>{d.close();f&&f()},c]);
-const tgh=el("strong","","pil");tgh.append(ikon(IKON_KALENDER),el("span",tglPanjang(v)));
-d.append(el("div","✓","centang"),el("h3",en?"Start date saved":"Tanggal mulai tersimpan"),tgh,
+d.append(el("div","✓","centang"),el("h3",en?"Start date saved":"Tanggal mulai tersimpan"),el("strong",tglPanjang(v)),
 el("p",en?"Now pick when you will return the vehicle.":"Sekarang pilih kapan kendaraan dikembalikan."),
 tekan(en?"Pick return date":"Pilih tanggal selesai","btn",lanjut),tekan(en?"Change start date":"Ubah tanggal mulai","in",ubahMulai));
-const b=d.querySelectorAll("button");b[b.length-2].prepend(ikon(IKON_KALENDER));b[b.length-1].prepend(ikon('<path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/>'));
 d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 const tglPanjang=v=>new Date(v).toLocaleString(LOK(),{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 /* memasang pemilih tanggal pada pasangan isian mulai dan selesai */
