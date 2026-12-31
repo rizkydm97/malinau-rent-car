@@ -28,12 +28,15 @@ function isi(){
     pesan.disabled=st=="Tidak tersedia";aksi.append(tbl(["Lihat Detail",()=>detail(m),"garis"]),pesan);
     c.append(foto,el("h3",m[0]),el("p",m[1]=="Motor"?"Motor":`Mobil · ${m[1]} · ${m[2]} kursi`),el("b",rp(m[3])+" / hari"),el("span",st,"sa-st"+(st=="Tersedia"?"":st=="Sedang disewa"?" sewa":" tidak")),aksi);return c}))}
 s.querySelectorAll("[data-j]").forEach(t=>t.onclick=()=>{jenis=t.dataset.j;s.querySelectorAll("[data-j]").forEach(x=>x.classList.toggle("on",x==t));isi()});
-s.querySelector(".sa-saring").oninput=isi;
+s.querySelector(".sa-saring").oninput=s.querySelector(".sa-saring").onchange=isi;
+/* kalender berwarna yang sama dengan bagian lain */
+pasangJadwal(q("saMulai"),q("saAkhir"));
+s.querySelector(".sa-saring").append(tbl(["Reset tanggal",()=>{q("saMulai").value=q("saAkhir").value="";segarTanggal();isi()},"garis"]));
 function lihat(){const aktif=location.hash=="#semua-armada";if(!aktif){s.hidden=true;return}
   [...main.children].forEach(x=>x.hidden=x!=s);hero.hidden=true;isi();scrollTo(0,0);dispatchEvent(new Event("scroll"))}
 document.querySelectorAll('a[href="#armada"]').forEach(a=>a.href="#semua-armada");
 const semuaBtn=Object.assign(el("a","Lihat semua armada","btn"),{href:"#semua-armada"});semuaBtn.style.marginTop="18px";document.querySelector("#armada .w").append(semuaBtn);
 addEventListener("hashchange",lihat);setInterval(()=>{if(!s.hidden&&!document.hidden)isi()},30000);
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/armada.css?v=1";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/armada.css?v=2";document.head.append(css);
 if(!ADM)lihat();
 })();

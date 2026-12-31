@@ -100,7 +100,7 @@ for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()
   const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
 {const s=document.createElement('script');s.src='/js/detail.js?v=20';s.async=false;document.body.append(s)}
-{const s=document.createElement('script');s.src='/js/armada.js?v=2';s.async=false;document.body.append(s)}
+{const s=document.createElement('script');s.src='/js/armada.js?v=4';s.async=false;document.body.append(s)}
 if(ADM){const s=document.createElement('script');s.src='/js/admin.js?v=12';s.async=false;document.body.append(s)}
 /* tombol keluar admin */
 const menu=ADM&&document.querySelector('#admin aside');
