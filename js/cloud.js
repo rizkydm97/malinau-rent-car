@@ -137,7 +137,7 @@ for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()
 }
 {const s=document.createElement('script');s.src='/js/detail.js?v=20';s.async=false;document.body.append(s)}
 {const s=document.createElement('script');s.src='/js/armada.js?v=4';s.async=false;document.body.append(s)}
-if(ADM)for(const f of ['admin.js?v=13','laporan.js?v=1']){const s=document.createElement('script');s.src='/js/'+f;s.async=false;document.body.append(s)}
+if(ADM)for(const f of ['admin.js?v=13','laporan.js?v=2','rapi.js?v=4']){const s=document.createElement('script');s.src='/js/'+f;s.async=false;document.body.append(s)}
 /* tombol keluar admin */
 const menu=ADM&&document.querySelector('#admin aside');
 if(menu){const k=document.createElement('button');k.type='button';k.className='am-keluar';k.textContent='Keluar';

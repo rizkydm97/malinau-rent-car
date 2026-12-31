@@ -1312,28 +1312,14 @@ body.diadmin #admin.adm aside button.am-keluar::before{content:"";width:20px;hei
 @media(hover:hover){body.diadmin #admin.adm aside button.am-keluar:hover{background:#b92318;translate:0}}
 @media(min-width:801px){body.diadmin #admin.adm aside button.am-keluar{margin-top:auto;flex:none}}
 @media(max-width:800px){body.diadmin #admin.adm aside button.am-keluar{grid-column:1/-1;flex-direction:row;font-size:.9rem}}
-/* laporan dan omset */
-.lp-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px;background:#fff;border:1px solid #dbe6f7;border-radius:16px;padding:14px}
-.lp-filter label{display:grid;gap:4px;font-weight:700;font-size:.85rem;color:#0b1f4d;flex:1 1 150px}.lp-filter label input{margin:0;width:100%;min-width:0;box-sizing:border-box}
-.lp-jenis,.lp-cepat{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-.lp-jenis button,.lp-cepat button{min-height:44px;padding:0 20px;border:2px solid #1668dc;border-radius:12px;background:#fff;color:#1052b5;font:700 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
-.lp-jenis button{flex:1}.lp-jenis button.on{background:#0866df;color:#fff;border-color:#063f9c;box-shadow:0 4px 0 #063f9c}
-.lp-info{width:100%;margin:0;color:#b3261e;font-weight:700}.lp-info:empty{display:none}
-.lp-kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
-.lp-kartu div{display:grid;gap:4px;align-content:start;padding:12px;border:1px solid #dbe6f7;border-radius:12px;background:#f5f9ff;color:#0b1f4d}
-.lp-kartu span{font-size:.82rem;color:#4a5b80}.lp-kartu strong{font-size:1.05rem}
-.lp-tabel{overflow-x:auto;background:#fff;border:1px solid #dbe6f7;border-radius:12px}
-.lp-tabel table{width:100%;border-collapse:collapse;font-size:.88rem;color:#0d2250}.lp-tabel :is(th,td){padding:9px 10px;text-align:left;border-bottom:1px solid #e5edf9}.lp-tabel th{background:#f1f6ff}
-.lp-kosong{color:#4a5b80;font-size:.85rem}
-.lp-cetak{width:700px;background:#fff;color:#0d2250;font-family:"Plus Jakarta Sans",Arial,sans-serif}.lp-cetak h2{margin:0}.lp-cetak .lp-kartu{grid-template-columns:repeat(2,1fr)}.lp-cetak .lp-tabel{overflow:visible}
 /* admin: warna penuh saat kursor di atas tombol atau saat ditekan. Biru = aksi, merah = hapus/batal */
 @media(hover:hover){
-body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover,body.diadmin :is(#admin .isiadm,#lapis) input[type=file]::file-selector-button:hover{background:#0866df!important;border-color:#063f9c!important;color:#fff!important;filter:none!important;cursor:pointer}
-body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up):hover :not(.baru-merah){color:inherit!important}
-body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah):not(:disabled):hover{background:#b3261e!important;border-color:#8f1c14!important}
+body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up:not(.geser)):hover,body.diadmin :is(#admin .isiadm,#lapis) input[type=file]::file-selector-button:hover{background:#0866df!important;border-color:#063f9c!important;color:#fff!important;filter:none!important;cursor:pointer}
+body.diadmin :is(#admin .isiadm,#lapis) :is(button:not(:disabled),a.btn,label.up:not(.geser)):hover :not(.baru-merah){color:inherit!important}
+body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah):not(:disabled:not(.geser)):hover{background:#b3261e!important;border-color:#8f1c14!important}
 body.diadmin :is(#admin .isiadm,#lapis) summary:hover{background:#0866df!important;color:#fff!important;border-color:#063f9c!important;border-radius:10px;cursor:pointer}
 body.diadmin :is(#admin .isiadm,#lapis) summary:hover *{color:inherit!important}
-body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a):hover{background:#2563c9!important;color:#fff!important}
+body.diadmin #admin.adm aside :is(button:not(.on,.am-keluar),a:not(.geser)):hover{background:#2563c9!important;color:#fff!important}
 }
 body.diadmin :is(#admin .isiadm,#lapis) :is(button,a.btn,label.up).ditekan{background:#0866df!important;color:#fff!important}
 body.diadmin :is(#admin .isiadm,#lapis) button:is(.hapus,.bahaya,.hapus-unit,.am-koreksi,.am-merah).ditekan{background:#b3261e!important}
@@ -1349,3 +1335,70 @@ dialog.lanjut-tgl button.in{background:#fff;color:#1052b5;border:2px solid #1668
 .pilih-tgl .mulai-dari{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#e7f0ff;color:#0b3f94;font-weight:700;font-size:.85rem}
 dialog.lanjut-tgl h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}
 dialog.lanjut-tgl button:not(.btn,.in){position:absolute;top:10px;right:10px;width:40px;min-width:0;height:40px;min-height:40px;margin:0;padding:0;border:0;border-radius:50%;background:#eef3fb;color:#0b1f4d}
+
+/* tombol geser (seperti button-5): lapisan berwarna naik membawa tulisan */
+.geser{overflow:hidden;isolation:isolate}
+.geser::after{content:attr(data-label);position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;background:#0866df;color:#fff;text-align:center;white-space:nowrap;transform:translateY(101%);border-radius:999px;pointer-events:none;transition:transform .3s,border-radius .3s}
+.geser.gelap::after{background:#063f9c}.geser.merah::after{background:#b3261e}
+@media(hover:hover){.geser:not(:disabled):hover::after{transform:none;border-radius:0}}
+.geser.ditekan::after{transform:none;border-radius:0}
+/* tombol berikon: warna naik dari bawah */
+.isi{background-image:linear-gradient(#1677f02e,#1677f02e)!important;background-repeat:no-repeat!important;background-position:bottom!important;background-size:100% 0;transition:background-size .3s,scale .12s}
+@media(hover:hover){.isi:not(:disabled):hover{background-size:100% 100%!important}}.isi.ditekan{background-size:100% 100%!important}
+/* Beranda dan Laporan */
+body.diadmin #admin [data-p=dash]>#ring,body.diadmin #admin [data-p=dash] .blk:has(#grafik){display:none!important}
+.lp-kartu4{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:14px 0}
+body.diadmin #admin .lp-k{display:flex;gap:14px;align-items:center;padding:18px 14px;border:1px solid #dbe6f7;border-radius:18px;background:linear-gradient(135deg,#fff 45%,color-mix(in srgb,var(--w) 16%,#fff));text-align:left;color:#0b1f4d;min-width:0}
+.lp-k span,.lp-u span,.lp-cepat4 span{display:grid;gap:2px;min-width:0}.lp-k strong{font-size:1.45rem}.lp-k small,.lp-u small,.lp-cepat4 small{font-size:.85rem;color:#31446b}
+.lp-k em,.lp-besar em{font-style:normal;font-size:.75rem;color:#5b6b8c}em.naik{color:#14803c}em.turun{color:#b3261e}
+.lp-ikon{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#e7f0ff;color:#fff;font-style:normal}
+.lp-ikon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lp-dua{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin-bottom:14px}
+.lp-panel{background:#fff;border:1px solid #dbe6f7;border-radius:18px;padding:16px;min-width:0;color:#0b1f4d;margin-bottom:14px}.lp-dua .lp-panel{margin:0}
+.lp-judul{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.lp-judul h3{margin:0;font-size:1.05rem}
+.lp-bulan{padding:8px 12px;border:1px solid #dbe6f7;border-radius:10px;background:#f1f6ff;color:#0b1f4d;font:700 .85rem "Plus Jakarta Sans",sans-serif}
+.lp-besar{margin:0 0 6px;font-size:1.7rem;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lp-grafik svg{width:100%;height:auto;display:block}.lp-grafik text{font-size:11px;fill:#5b6b8c}.lp-grafik text.nilai{fill:#0b3f94;font-weight:700}
+.lp-ubin{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+body.diadmin #admin .lp-u{display:flex;align-items:center;gap:10px;padding:14px 10px;border:1px solid #dbe6f7;border-radius:14px;background:#fff;text-align:left;color:#0b1f4d}
+.lp-u span{flex:1}.lp-u strong{font-size:1.4rem}.lp-u .lp-ikon{width:42px;height:42px}
+.lp-cepat4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:center}.lp-cepat4>div{display:flex;gap:10px;align-items:center}.lp-cepat4 .lp-ikon{color:#0866df;width:42px;height:42px}
+.lp-filter{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:#fff;border:1px solid #dbe6f7;border-radius:18px;padding:14px}
+.lp-kolom{display:grid;gap:6px;flex:1 1 180px;min-width:0;font-size:.85rem;color:#0b1f4d}.lp-kolom:first-child{flex-basis:300px}.lp-kolom>div{display:flex;gap:6px;align-items:center}
+.lp-kolom .in{margin:0;flex:1;width:100%;min-width:0;box-sizing:border-box;padding-inline:8px}
+.lp-aksi{display:flex;gap:10px;flex:1 1 260px}.lp-aksi button{flex:1}
+body.diadmin #admin .lp-biru,.lp-pratinjau .lp-biru{min-height:44px;padding:0 16px;border:2px solid #0866df;border-radius:12px;background:#0866df;color:#fff;font:700 .9rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+body.diadmin #admin .lp-garis,.lp-pratinjau .lp-garis{min-height:44px;padding:0 16px;border:2px solid #0866df;border-radius:12px;background:#fff;color:#0866df;font:700 .9rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+body.diadmin #admin .lp-biru.lp-mini{min-height:36px}
+.lp-info{width:100%;margin:0;color:#b3261e;font-weight:700}.lp-info:empty{display:none}
+.lp-rentang{display:flex;gap:6px;flex-wrap:wrap}
+body.diadmin #admin .lp-rentang button{padding:7px 12px;border:1px solid #c9d8f0;border-radius:9px;background:#fff;color:#0b1f4d;font:700 .8rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+body.diadmin #admin .lp-rentang button.on{background:#0866df;color:#fff}
+.lp-status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.lp-donat{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}.lp-donat>div{width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}.lp-donat strong{font-size:1.7rem}
+.lp-status ul{list-style:none;margin:0;padding:0;flex:1 1 180px;font-size:.85rem}.lp-status li{display:grid;grid-template-columns:12px 1fr 30px 40px;gap:8px;align-items:center;padding:5px 0}.lp-status li i{width:11px;height:11px;border-radius:50%}
+.lp-laris{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:.82rem}.lp-laris span{background:#f1f6ff;border-radius:9px;padding:7px 10px}
+.lp-tabel{overflow-x:auto;border:1px solid #dbe6f7;border-radius:12px}
+.lp-tabel table{width:100%;border-collapse:collapse;font-size:.83rem;color:#0d2250}.lp-tabel :is(th,td){padding:9px 8px;text-align:left;border-bottom:1px solid #e5edf9}.lp-tabel th{background:#f1f6ff}
+.lp-st{display:inline-block;padding:3px 8px;border-radius:7px;font-weight:700;font-size:.75rem}.lp-kosong{color:#4a5b80}
+dialog.lp-pratinjau{box-sizing:border-box;width:min(820px,calc(100vw - 16px));height:calc(100dvh - 24px);max-height:none;padding:0;border:0;border-radius:16px;overflow:hidden;background:#dfe7f3}
+dialog.lp-pratinjau[open]{display:flex;flex-direction:column}dialog.lp-pratinjau::backdrop{background:#0b1b35aa}
+.lp-pkepala{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:#fff;color:#0b1f4d}.lp-pkepala b{flex:1}.lp-pkepala small{order:9;width:100%}.lp-pkepala small:empty{display:none}
+.lp-pbadan{flex:1;overflow:auto;padding:12px}.lp-kertas{width:700px;margin:auto;padding:20px;background:#fff;box-shadow:0 4px 18px #0b1f4d33}
+.lp-cetak{width:700px;background:#fff;color:#0d2250;font-family:"Plus Jakarta Sans",Arial,sans-serif;font-size:.85rem}.lp-cetak h2{margin:0;font-family:inherit}.lp-cetak .lp-tabel{overflow:visible}.lp-cetak .lp-tabel table{font-size:.72rem}
+@media(max-width:1000px){.lp-dua{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.lp-kartu4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.diadmin #admin .lp-k{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.lp-k strong{font-size:1.1rem}.lp-ikon{width:42px;height:42px}
+#admin .lp-tabel tr:first-child{display:none}#admin .lp-tabel tr{display:block;padding:8px 0;border-bottom:2px solid #dbe6f7}#admin .lp-tabel td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 10px;text-align:right}#admin .lp-tabel td::before{content:attr(data-l);color:#5b6b8c;text-align:left}}
+/* notifikasi tanggal mulai */
+dialog.lanjut-tgl{width:min(400px,calc(100vw - 32px));padding:28px 22px 30px;background:linear-gradient(#fff 82%,#dbeafe);border-radius:22px}
+dialog.lanjut-tgl .centang{width:64px;height:64px;font-size:2.2rem;background:#12a150;box-shadow:0 0 0 10px #12a15018,0 0 30px #12a15055}
+dialog.lanjut-tgl h3{font-size:1.3rem;margin-top:18px}
+dialog.lanjut-tgl .pil{display:flex!important;gap:8px;align-items:center;justify-content:center;margin-top:10px;padding:10px;border-radius:12px;background:#dbeafe;font-size:.9rem}
+dialog.lanjut-tgl :is(.btn,.in){display:flex!important;gap:10px;align-items:center;justify-content:center;border-radius:14px}
+dialog.lanjut-tgl .ikon{display:inline-flex;flex:none}dialog.lanjut-tgl .ikon svg{width:22px;height:22px}
+dialog.lp-pratinjau>button{display:none!important}
+dialog.lp-pratinjau{padding:0!important}dialog.lp-pratinjau::before{display:none!important}
+.lp-kertas{width:740px;box-sizing:border-box;flex:none}
+dialog.lanjut-tgl .pil{flex-direction:row!important;flex-wrap:nowrap}
+dialog.lp-pratinjau[open]{padding:0!important}
