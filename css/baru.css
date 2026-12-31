@@ -107,3 +107,9 @@ button,a.btn,summary,label.up,.menu a{-webkit-tap-highlight-color:transparent;to
 /* khusus Pesan: warna mengisi dari bawah */
 .tekan-isi.tekan-isi{background-image:linear-gradient(#0752ad,#0752ad)!important;background-repeat:no-repeat!important;background-position:bottom!important;color:#fff!important;animation:isi .2s ease}
 @keyframes isi{from{background-size:100% 0}to{background-size:100% 100%}}
+.br-doc h3{margin:16px 0 2px;font-size:1rem}.br-doc p{margin:4px 0}
+.br-doc .br-tabel td:nth-child(n+6),.br-doc .br-tabel th:nth-child(n+6){text-align:right}
+#br-cetak{display:none}
+@media print{body.br-print>*:not(#br-cetak){display:none!important}body.br-print{background:#fff!important}
+body.br-print #br-cetak{display:block!important}#br-cetak .br-doc{width:100%;zoom:1;padding:0}#br-cetak tr{break-inside:avoid}#br-cetak *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:12mm}}

@@ -48,8 +48,12 @@ const pil=(l)=>{const s=h('select','in');l.forEach(([v,t])=>{const o=h('option',
 const fj=pil([['','Semua jenis'],['Mobil','Mobil'],['Motor','Motor']]),fk=pil([['','Semua kendaraan']]);
 const label=(t,e)=>h('label','',t,e);let halaman=0;
 const saring=(a,z)=>antara(a,z).filter(p=>(!fj.value||jenis(p.unit)==fj.value)&&(!fk.value||p.unit==fk.value)).sort((a,b)=>b.mulai.localeCompare(a.mulai));
-const tabel=l=>{const t=h('table');[['No','Tanggal','Pelanggan','Kendaraan','Jenis','Durasi','Total','Status'],...l].forEach((b,i)=>t.append(h('tr','',...b.map(x=>h(i?'td':'th','',x)))));return h('div','br-tabel',t)};
-const baris=(p,i)=>[String(i+1),tg(p.mulai),p.nama,p.unit,jenis(p.unit),hari(p)+' hari',rup(p.total),(ST[p.status]||[p.status])[0]];
+const tabel=l=>{const t=h('table');[['No','Tanggal','Pelanggan','Kendaraan','Durasi','Total','Dibayar','Sisa'],...l].forEach((b,i)=>t.append(h('tr','',...b.map(x=>h(i?'td':'th','',x)))));return h('div','br-tabel',t)};
+const sisaBayar=p=>p.status=='Batal'?0:Math.max(0,(+p.total||0)-(+p.bayar||0));
+const baris=(p,i)=>[String(i+1),tg(p.mulai),p.nama,p.unit,hari(p)+' hari',rup(p.total),rup(+p.bayar),rup(sisaBayar(p))];
+const GRUP=[['Sudah selesai',['Selesai']],['Masih disewa',['Jalan']],['Belum berjalan',['Menunggu','Dikonfirmasi']],['Dibatalkan',['Batal']]];let grup=0;
+const ringkasGrup=x=>`${x.length} pesanan, total ${rup(x.reduce((a,p)=>a+(+p.total||0),0))}, sisa belum dibayar ${rup(x.reduce((a,p)=>a+sisaBayar(p),0))}`;
+const diGrup=(l,i)=>l.filter(p=>GRUP[i][1].includes(p.status));
 const uangLap=l=>{const sah=l.filter(p=>p.status!='Batal'),jml=(x,f)=>x.reduce((a,p)=>a+f(p),0),selesai=l.filter(p=>p.status=='Selesai');
   const g={};selesai.forEach(p=>{const u=g[p.unit]||(g[p.unit]=[p.unit,jenis(p.unit),0,0]);u[2]++;u[3]+=+p.total||0});
   const unit=Object.values(g).sort((a,b)=>b[3]-a[3]);
@@ -64,22 +68,24 @@ function isi(){const a=dari.value,z=sampai.value;if(!a||!z||a>z){hasil.replaceCh
   let s=0;const warna=Object.entries(ST).map(([k,[,w]])=>{const awal=s;s+=l.filter(p=>p.status==k).length/(l.length||1)*100;return `${w} ${awal}% ${s}%`});
   const donat=h('div','br-donat',h('b','',l.length+' total'));donat.style.background=l.length?`conic-gradient(${warna})`:'#e5e9f2';
   const legenda=h('ul','br-leg',...Object.entries(ST).map(([k,[nama,w]])=>{const j=l.filter(p=>p.status==k).length,li=h('li','',h('span','',nama),h('b','',`${j} (${Math.round(j/(l.length||1)*100)}%)`));li.style.setProperty('--w',w);return li}));
-  const PER=5,maks=Math.max(1,Math.ceil(l.length/PER));halaman=Math.min(halaman,maks-1);
-  const rinci=tabel(l.slice(halaman*PER,halaman*PER+PER).map((p,i)=>baris(p,halaman*PER+i)));
-  [...rinci.querySelectorAll('tr')].forEach((r,i)=>r.append(h(i?'td':'th','',i?tombol('Detail',()=>window.amBukaPesanan(l[halaman*PER+i-1].kode),'btn'):'Aksi')));
+  const isiGrup=diGrup(l,grup),PER=5,maks=Math.max(1,Math.ceil(isiGrup.length/PER));halaman=Math.min(halaman,maks-1);
+  const rinci=tabel(isiGrup.slice(halaman*PER,halaman*PER+PER).map((p,i)=>baris(p,halaman*PER+i)));
+  [...rinci.querySelectorAll('tr')].forEach((r,i)=>r.append(h(i?'td':'th','',i?tombol('Detail',()=>window.amBukaPesanan(isiGrup[halaman*PER+i-1].kode),'btn'):'Aksi')));
   hasil.replaceChildren(h('div','br-c',uangLap(l)),kartu(l,saring(geser(a,-n),geser(a,-1))),
     h('div','br-dua',h('div','br-c',h('div','br-baris',judul('lap','Grafik Omset'),cepat),grafik(seri)),h('div','br-c',judul('donat','Status Pesanan'),donat,legenda)),
-    h('div','br-c',judul('isi','Detail Laporan'),h('p','',`${tg(a)} sampai ${tg(z)}: ${l.length} pesanan, omset selesai ${rup(omset(l))}`),l.length?rinci:h('p','','Belum ada pesanan pada periode ini.'),
+    h('div','br-c',judul('isi','Detail Laporan'),h('div','br-cepat',...GRUP.map(([n],i)=>tombol(`${n} (${diGrup(l,i).length})`,()=>{grup=i;halaman=0;isi()},'in'+(i==grup?' on':'')))),h('p','',ringkasGrup(isiGrup)),isiGrup.length?rinci:h('p','','Tidak ada pesanan di bagian ini pada periode tersebut.'),
       nav(halaman,maks,k=>{halaman=k;isi()})))}
 function nav(i,n,ke){if(n<2)return null;const a=tombol('‹ Sebelumnya',()=>ke(i-1),'in'),b=tombol('Berikutnya ›',()=>ke(i+1),'in');a.disabled=!i;b.disabled=i>=n-1;return h('div','br-hal',a,h('span','',`${i+1} / ${n}`),b)}
 
 /* pratinjau dulu, baru unduh */
 function pratinjau(){const l=saring(dari.value,sampai.value);
-  const doc=h('div','br-doc',h('div','br-kop',h('h2','','Malinau Prestige Rent Car'),h('p','','Laporan pendapatan sewa kendaraan')),h('p','',`${fj.value||'Semua jenis'}, ${fk.value||'semua kendaraan'}. Dicetak ${tg(iso(new Date()))}.`),uangLap(l),h('h3','','Rincian pesanan'),l.length?tabel(l.map(baris)):h('p','','Tidak ada pesanan pada periode ini.'));
+  const doc=h('div','br-doc',h('div','br-kop',h('h2','','Malinau Prestige Rent Car'),h('p','','Laporan pendapatan sewa kendaraan')),h('p','',`${fj.value||'Semua jenis'}, ${fk.value||'semua kendaraan'}. Dicetak ${tg(iso(new Date()))}.`),uangLap(l),...GRUP.flatMap(([n],i)=>{const x=diGrup(l,i);return x.length?[h('h3','',n),h('p','',ringkasGrup(x)),tabel(x.map(baris))]:[]}),l.length?null:h('p','','Tidak ada pesanan pada periode ini.'));
   const d=h('dialog','br-lihat'),info=h('span'),unduh=tombol('Unduh PDF',async()=>{unduh.disabled=true;info.textContent='Membuat PDF…';
     try{await html2pdf().set({margin:10,filename:`laporan-${dari.value}-sd-${sampai.value}.pdf`,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:{format:'a4',unit:'mm'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(doc.cloneNode(true)).save();info.textContent='PDF sudah diunduh.'}
     catch(e){console.error(e);info.textContent='Gagal membuat PDF. Periksa internet, lalu coba lagi.'}unduh.disabled=false},'btn');
-  d.append(h('div','br-baris',h('h3','','Pratinjau laporan'),tombol('Tutup',()=>d.close(),'in')),h('div','br-kertas',doc),h('div','br-baris',info,unduh));
+  d.append(h('div','br-baris',h('h3','','Pratinjau laporan'),tombol('Tutup',()=>d.close(),'in')),h('div','br-kertas',doc),h('div','br-baris',info,h('div','br-cepat',tombol('Cetak',()=>{document.getElementById('br-cetak')?.remove();
+    const c=h('div','',doc.cloneNode(true));c.id='br-cetak';document.body.append(c);document.body.classList.add('br-print');
+    addEventListener('afterprint',()=>{c.remove();document.body.classList.remove('br-print')},{once:true});print()},'in'),unduh)));
   d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 lap.append(h('div','br-c br-filter',label('Periode dari',dari),label('Sampai',sampai),label('Jenis Laporan',fj),label('Kendaraan',fk),(()=>{const b=tombol('Tampilkan Laporan',()=>{halaman=0;isi();if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn');b.prepend(ikon('cari'));return b})(),tombol('Export PDF',()=>{if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn br-ekspor')),hasil);
 lap.querySelector('.br-ekspor').prepend(ikon('unduh'));
