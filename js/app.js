@@ -1057,8 +1057,83 @@ Ada yang ingin ditanyakan?|Have a question?
 Jawaban singkat soal syarat dan cara sewa. Kalau belum terjawab, chat kami lewat WhatsApp.|Quick answers about requirements and renting. Still unsure? Chat with us on WhatsApp.
 Reset|Reset`.split("\n").map(x=>x.split("|")));
 for(const k in EN2)if(!EN[k])EN[k]=EN2[k];
-const POLA=[[/^Masih ada (\d+) isian yang perlu dilengkapi\.$/,"$1 field(s) still need to be filled in."],[/^(.+) sudah disewa pada jadwal itu\. Pilih kendaraan lain\.$/,"$1 is already rented for those dates. Choose another vehicle."],[/^Jam (\d\d)$/,"Hour $1"],[/^Menit (\d\d)$/,"Minute $1"],[/^(\d) bintang$/,"$1 stars"],[/^(\d) dari 5 bintang$/,"$1 out of 5 stars"],[/^Terima kasih, (.+)!$/,"Thank you, $1!"],[/^Lokasi terpasang \(akurasi ± (\d+) m\)\. .*$/,'Location set (accuracy ± $1 m). Tap "Check on Maps" to confirm the point.'],[/^Lokasi masih kasar \(± (\d+) m\)\. .*$/,"Location is still rough (± $1 m). Drag the pin to the right spot."],[/^Menajamkan lokasi… \(± (\d+) m\)/,"Improving location accuracy… (± $1 m)"],[/^(\d+) tempat ditemukan\. .*$/,"$1 places found. Tap a blue dot or choose from the list."],[/^Kartu kode booking /,"Booking code card "],[/^Antar motor ke: /,"Deliver motorbike to: "],[/^Uang muka: /,"Deposit: "],[/^Cara bayar: /,"How to pay: "],[/^Jadwal: /,"Dates: "],[/^Bisa disewa lagi: /,"Available again: "],[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
-const ubahKata=s=>{const t=s.trim();if(!t)return s;let e=EN[t]||(baca("terjemah",{})||{})[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
+const EN3=Object.fromEntries(`Temukan Kendaraan Pilihan Anda|Find the Vehicle for Your Trip
+Jelajahi seluruh armada Malinau Prestige Rent untuk menemani perjalanan Anda.|Browse the whole Malinau Prestige Rent fleet for your journey.
+Lihat semua armada|View the full fleet
+Semua Armada|All Vehicles
+Mobil|Car
+Semua harga|All prices
+Di bawah Rp 200.000|Under Rp 200.000
+Di atas Rp 750.000|Over Rp 750.000
+Semua status|All statuses
+Disewa / tidak tersedia|Rented / unavailable
+Urutan rekomendasi|Recommended order
+Harga termurah|Lowest price
+Harga termahal|Highest price
+Cari nama kendaraan|Search vehicle name
+Harga sewa|Rental price
+Ketersediaan|Availability
+Urutan|Sort order
+Lengkapi tanggal mulai dan selesai. Selesai harus setelah mulai.|Fill in both start and end dates. The end must be after the start.
+Tidak ada kendaraan yang cocok. Ubah pencarian atau filter.|No matching vehicles. Change your search or filters.
+Sedang disewa|Currently rented
+Tidak tersedia|Unavailable
+Tersedia|Available
+Kembali|Back
+Hubungi Kami|Contact Us
+Harga Sewa|Rental Price
+/ Hari|/ Day
+Untuk setiap 24 jam|For every 24 hours
+Detail Kendaraan|Vehicle Details
+Transmisi|Transmission
+Automatic|Automatic
+Manual|Manual
+Bensin|Petrol
+Solar|Diesel
+Listrik|Electric
+Bahan Bakar|Fuel
+Kapasitas Penumpang|Passenger Capacity
+Tahun Kendaraan|Vehicle Year
+Tipe Kendaraan|Vehicle Type
+Foto motor|Motorbike photos
+Foto mobil|Car photos
+Informasi motor|Motorbike information
+Informasi mobil|Car information
+Ketentuan Waktu Sewa|Rental Period Terms
+1 Hari = 24 Jam|1 Day = 24 Hours
+Waktu sewa dihitung sejak kendaraan diserahkan.|The rental period starts when the vehicle is handed over.
+Perpanjangan|Extension
+Hubungi admin sebelum masa sewa berakhir.|Contact our admin before the rental period ends.
+Keterlambatan|Late Return
+Dikenakan biaya tambahan sesuai ketentuan.|An extra fee applies according to our terms.
+Persyaratan Sewa|Rental Requirements
+Identitas diri (KTP)|Personal ID (KTP)
+Konfirmasi jadwal pemesanan|Booking schedule confirmation
+Ketentuan lain sesuai jenis penyewaan|Other terms depending on the rental type
+Informasi Tambahan|Additional Information
+sesuai kesepakatan|as agreed
+jika ada pelanggaran ketentuan|if the terms are breached
+Pesan Kendaraan Ini|Book This Vehicle
+Lakukan pemesanan secara online|Book online
+dengan mudah dan cepat.|quickly and easily.
+Pesan Sekarang via WhatsApp|Book Now via WhatsApp
+Belum ada foto|No photo yet
+Lihat|Show
+Tutup|Close
+MPV terbaik untuk perjalanan keluarga dan perjalanan bisnis Anda.|The best MPV for your family and business trips.
+Depan|Front
+Kanan|Right
+Belakang|Back
+Interior|Interior
+Utama|Main
+Kendaraan ini sedang tidak tersedia.|This vehicle is currently unavailable.
+Instagram belum tersedia|Instagram is not available yet
+Facebook belum tersedia|Facebook is not available yet
+YouTube belum tersedia|YouTube is not available yet
+TikTok belum tersedia|TikTok is not available yet`.split("\n").map(x=>x.split("|")));
+for(const k in EN3)if(!EN[k])EN[k]=EN3[k];
+const POLA=[[/^(\d+) kendaraan, (\d+) tersedia (sekarang|di jadwal pilihan)$/,(x,a,b,c)=>a+" vehicles, "+b+" available "+(c=="sekarang"?"now":"for your dates")],[/^Mobil · (.+) · (\d+) (?:kursi|seats)$/,"Car · $1 · $2 seats"],[/^(Rp [\d.]+) \/ hari$/,"$1 / day"],[/^(\d+) Kursi$/,"$1 Seats"],[/^(\d+) Penumpang$/,"$1 Passengers"],[/^Lihat detail (.+)$/,"View details of $1"],[/^Foto (Depan|Kanan|Belakang|Interior|Utama)$/,(x,a)=>EN[a]+" photo"],[/^(Ketentuan BBM|Lokasi pengambilan|Biaya tambahan) ?: (.+)$/,(x,a,b)=>({"Ketentuan BBM":"Fuel policy","Lokasi pengambilan":"Pick-up location","Biaya tambahan":"Extra fees"})[a]+": "+ubahKata(b)],[/^(Dengan sopir|Lepas kunci): (.+)$/,(x,a,b)=>(a=="Dengan sopir"?"With driver: ":"Self-drive: ")+ubahKata(b)],[/^(.+) • (Perpanjangan) • (Keterlambatan)$/,(x,a)=>ubahKata(a)+" • Extension • Late Return"],[/^Masih ada (\d+) isian yang perlu dilengkapi\.$/,"$1 field(s) still need to be filled in."],[/^(.+) sudah disewa pada jadwal itu\. Pilih kendaraan lain\.$/,"$1 is already rented for those dates. Choose another vehicle."],[/^Jam (\d\d)$/,"Hour $1"],[/^Menit (\d\d)$/,"Minute $1"],[/^(\d) bintang$/,"$1 stars"],[/^(\d) dari 5 bintang$/,"$1 out of 5 stars"],[/^Terima kasih, (.+)!$/,"Thank you, $1!"],[/^Lokasi terpasang \(akurasi ± (\d+) m\)\. .*$/,'Location set (accuracy ± $1 m). Tap "Check on Maps" to confirm the point.'],[/^Lokasi masih kasar \(± (\d+) m\)\. .*$/,"Location is still rough (± $1 m). Drag the pin to the right spot."],[/^Menajamkan lokasi… \(± (\d+) m\)/,"Improving location accuracy… (± $1 m)"],[/^(\d+) tempat ditemukan\. .*$/,"$1 places found. Tap a blue dot or choose from the list."],[/^Kartu kode booking /,"Booking code card "],[/^Antar motor ke: /,"Deliver motorbike to: "],[/^Uang muka: /,"Deposit: "],[/^Cara bayar: /,"How to pay: "],[/^Jadwal: /,"Dates: "],[/^Bisa disewa lagi: /,"Available again: "],[/^Motor, /,"Motorbike, "],[/(\d+) kursi/g,"$1 seats"],[/\/hari/g,"/day"],[/^Mulai (?=Rp)/,"From "],[/^(\d+) hari$/,"$1 days"],[/ s\.d\. /g," to "],[/ · perkiraan /," · estimated "],[/ · Dibatalkan$/," · Cancelled"],[/^Foto (.+) belum tersedia$/,"Photo of $1 not available yet"],[/^Armada: (\d+) kendaraan, (\d+) tersedia\.$/,"Fleet: $1 vehicles, $2 available."],[/^(.+) tersimpan\. Status pembayaran: /,(x,n)=>(EN[n]||n)+" saved. Payment status: "],[/^Status pembayaran: /,"Payment status: "],[/Belum bayar$/,"Unpaid"],[/Lunas$/,"Paid"]];
+const ubahKata=s=>{const t=s.trim();if(!t)return s;if(t.includes("\n")&&!EN[t]&&!(baca("terjemah",{})||{})[t])return s.replace(t,()=>t.split("\n").map(ubahKata).join("\n"));let e=EN[t]||(baca("terjemah",{})||{})[t];if(!e){const b=t.split(", ");e=b.length==2&&EN[b[0]]&&EN[b[1]]?EN[b[0]]+", "+EN[b[1]]:POLA.reduce((x,[a,c])=>x.replace(a,c),t)}return s.replace(t,()=>e)};
 const simpanAttr=new WeakMap();
 function terapkanAttr(r,aktif){[r,...r.querySelectorAll("*")].forEach(x=>["placeholder","aria-label","title","alt"].forEach(a=>{const v=x.getAttribute(a);if(v==null)return;const m=simpanAttr.get(x)||{};let c=m[a];if(!c||v!=c.out)c=m[a]={id:v,en:ubahKata(v)};c.out=c[aktif];simpanAttr.set(x,m);if(v!=c.out)x.setAttribute(a,c.out)}))}
 let bahasa=baca("bahasa","id");const simpanan=new WeakMap();
@@ -1256,54 +1331,105 @@ document.querySelector('#jenisF button[value="Mobil"]').addEventListener("click"
 //@@
 (()=>{const h=document.querySelector("header.hero"),set=document.querySelector('#admin [data-p="set"]');
 const buat=(t,x)=>Object.assign(document.createElement(t),x);
-const d=buat("details",{className:"lipat",open:true}),isi=buat("div",{className:"c"}),lihat=buat("img",{alt:"Pratinjau foto latar"}),
-lihatV=buat("video",{muted:true,loop:true,autoplay:true,playsInline:true,controls:true}),
-pilih=buat("input",{type:"file",multiple:true,accept:"image/*,video/mp4,video/webm",className:"in wide"}),hapus=buat("button",{type:"button",className:"in",textContent:"Hapus semua"}),daftarV=buat("div"),info=buat("p");
-pilih.setAttribute("aria-label","Pilih foto atau video latar atas");info.setAttribute("role","status");lihat.style.cssText=lihatV.style.cssText="display:block;width:100%;max-width:520px;border-radius:12px;margin-bottom:12px";
-isi.append(buat("p",{textContent:"Bisa satu foto, atau video sebanyak yang dimau (MP4, masing-masing maksimal 50 MB, sebaiknya di bawah 10 MB). Video diputar bergantian sesuai urutan. Pakai yang mendatar. Kendaraan atau sopir sebaiknya di sisi kanan, karena sisi kiri tertutup tulisan."}),lihat,lihatV,daftarV,pilih,hapus,info);
+const gaya=document.createElement("style");gaya.textContent=`
+.vlatar.vlatar :is(video,img){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;transition:opacity 1.2s ease;object-fit:var(--fp,cover);object-position:var(--xp,50%) var(--yp,50%);transform-origin:var(--xp,50%) var(--yp,50%);scale:var(--zp,1)}
+.vlatar.vlatar :is(video,img).aktif{opacity:1}
+@media(max-width:700px){.vlatar.vlatar :is(video,img){object-fit:var(--fh,cover);object-position:var(--xh,50%) var(--yh,50%);transform-origin:var(--xh,50%) var(--yh,50%);scale:var(--zh,1)}}
+#aturHero{display:flex;flex-direction:column;gap:10px}#aturHero[hidden]{display:none}
+#aturHero .pil2{display:flex;flex-direction:row;gap:8px}#aturHero .pil2 button{flex:1;min-height:44px}#aturHero .pilih-on{background:#0b63d1;color:#fff}
+#aturHero .kotakHero{display:block;position:relative;overflow:hidden;align-self:center;width:100%;border-radius:12px;background:#0a1a2e;touch-action:none;cursor:grab}
+#aturHero .kotakHero.hp{width:min(100%,320px);aspect-ratio:390/600}#aturHero .kotakHero.pc{max-width:1000px;aspect-ratio:1360/560}
+#aturHero .kotakHero :is(video,img){position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;user-select:none}
+#aturHero .kotakHero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#07182cf2 0%,#07182cb8 45%,#07182c26 100%)}
+#aturHero label{display:flex;flex-direction:column;gap:4px}#aturHero label.centang{flex-direction:row;align-items:center;gap:8px}#aturHero input[type=range]{width:100%}
+#admin .baris2 .tmbl{display:flex;flex-direction:row;gap:6px;flex-wrap:wrap}`;document.head.append(gaya);
+const d=buat("details",{className:"lipat",open:true}),isi=buat("div",{className:"c"}),
+pilih=buat("input",{type:"file",multiple:true,accept:"image/*,video/mp4,video/webm",className:"in wide"}),hapus=buat("button",{type:"button",className:"in",textContent:"Hapus semua"}),daftarV=buat("div"),atur=buat("div",{id:"aturHero",hidden:true}),info=buat("p");
+pilih.setAttribute("aria-label","Tambah foto atau video latar atas");info.setAttribute("role","status");
+isi.append(buat("p",{textContent:"Tambahkan foto dan video sebanyak yang dimau, boleh dicampur. Video MP4 maksimal 50 MB (sebaiknya di bawah 10 MB). Tekan Atur posisi untuk menggeser tampilan di HP dan laptop."}),buat("label",{textContent:"Tambah foto atau video"}),pilih,daftarV,atur,info,hapus);
 d.append(buat("summary",{textContent:"Foto latar atas (beranda)"}),isi);(set.querySelector(".petunjuk")||set.firstElementChild).after(d);
-/* video disimpan di Supabase Storage supaya tampil di semua perangkat */
+/* foto dan video disimpan di Supabase Storage supaya tampil di semua perangkat */
 const kepalaAuth=()=>{const S=JSON.parse(sessionStorage.getItem("sesi")||"{}");return{apikey:window.SUPA.key,Authorization:"Bearer "+S.access_token}};
 const berkas=p=>window.SUPA.url+"/storage/v1/object/rental-video/"+p;
-let alamat="",contoh=null;
+let contoh=null;
 /* banner halaman menu, dibuat di sini supaya bisa diisi video latar yang sama dengan Tentang Kami */
 const spanduk=document.createElement("div");spanduk.id="spanduk";spanduk.className="tkepala";spanduk.hidden=true;
 spanduk.innerHTML='<div class="w"><p><a href="#beranda">← Kembali ke Beranda</a></p><h1></h1><p></p></div>';document.querySelector("main").prepend(spanduk);
+const AWAL={x:50,y:50,z:100,utuh:false};
+const posisi=(f,dv)=>Object.assign({},AWAL,f.atur&&f.atur[dv]);
+const pasangPosisi=(e,f)=>{for(const [dv,s] of [["hp","h"],["pc","p"]]){const v=posisi(f,dv);e.style.setProperty("--x"+s,v.x+"%");e.style.setProperty("--y"+s,v.y+"%");e.style.setProperty("--z"+s,v.z/100);e.style.setProperty("--f"+s,v.utuh?"contain":"cover")}};
+const elemen=f=>{if(f.foto)return buat("img",{alt:""});const x=buat("video",{muted:true,playsInline:true,preload:"none"});x.setAttribute("muted","");x.setAttribute("playsinline","");return x};
 const pemutar=[],putarDi=(wadah,list)=>{const kotak=buat("div",{className:"vlatar"});
-const v=[0,1].map(()=>{const x=buat("video",{muted:true,playsInline:true,preload:"auto",loop:list.length==1});x.setAttribute("muted","");x.setAttribute("playsinline","");kotak.append(x);return x});
-const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(awalan.dataset.u==list[0].url){v[0].replaceWith(awalan);v[0]=awalan;awalan.autoplay=false}window.videoAwal=null;induk.remove()}
+const e=list.map(f=>{const x=elemen(f);x.dataset.u=f.url;pasangPosisi(x,f);if(!f.foto)x.loop=list.length==1;kotak.append(x);return x});
+const awalan=window.videoAwal;if(wadah==h&&awalan){const induk=awalan.parentElement;if(!list[0].foto&&awalan.dataset.u==list[0].url){pasangPosisi(awalan,list[0]);awalan.loop=list.length==1;awalan.autoplay=false;e[0].replaceWith(awalan);e[0]=awalan}window.videoAwal=null;induk.remove()}
 wadah.prepend(kotak);
-let n=0,aktif=0,pindah=false,mulai=false;
-const acak=()=>(n+1+Math.floor(Math.random()*(list.length-1)))%list.length;let berikut=list.length>1?acak():0;
-const siapkan=()=>{if(list.length<2)return;const x=v[1-aktif],u=list[berikut].url;if(x.dataset.u!=u){x.dataset.u=u;x.src=u;x.load()}else x.currentTime=0};
-const ganti=()=>{if(pindah||list.length<2)return;pindah=true;const lama=v[aktif],baru=v[1-aktif];n=berikut;berikut=acak();if(baru.dataset.u!=list[n].url){baru.dataset.u=list[n].url;baru.src=list[n].url}
-baru.onplaying=()=>{baru.onplaying=null;baru.classList.add("aktif");lama.classList.remove("aktif");aktif=1-aktif;setTimeout(()=>{lama.pause();pindah=false;siapkan()},1300)};baru.play().catch(()=>{pindah=false})};
-v.forEach(x=>{x.ontimeupdate=()=>{if(x==v[aktif]&&x.duration-x.currentTime<1.4)ganti()};x.onended=()=>{if(x==v[aktif])ganti()};x.onerror=()=>{pindah=false;if(x!=v[aktif])n=n%list.length}});
-const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=v[aktif];if(!mulai){mulai=true;if(x.dataset.u!=list[0].url){x.dataset.u=list[0].url;x.src=list[0].url}x.loop=list.length==1;x.classList.add("aktif");x.paused?x.addEventListener("playing",siapkan,{once:true}):siapkan()}if(x.paused&&!x.ended)x.play().catch(()=>{})},300);
-return()=>{clearInterval(cek);v.forEach(x=>{x.ontimeupdate=x.onended=x.onplaying=null;x.pause()});kotak.remove()}};
+let n=0,sejak=0;
+const muat=i=>{const x=e[i];if(!x.getAttribute("src")){if(x.tagName=="VIDEO")x.preload="auto";x.src=list[i].url}};
+const acak=()=>list.length<2?0:(n+1+Math.floor(Math.random()*(list.length-1)))%list.length;let berikut=acak();
+const ganti=()=>{const lama=e[n];n=berikut;berikut=acak();muat(n);const baru=e[n];sejak=Date.now();if(baru.tagName=="VIDEO"){baru.currentTime=0;baru.play().catch(()=>{})}baru.classList.add("aktif");lama.classList.remove("aktif");muat(berikut);if(lama.tagName=="VIDEO")setTimeout(()=>{if(e[n]!=lama)lama.pause()},1300)};
+const cek=setInterval(()=>{if(!kotak.offsetParent)return;const x=e[n];
+if(!sejak){sejak=Date.now();muat(0);x.classList.add("aktif");muat(berikut)}
+if(list.length>1&&Date.now()-sejak>1500&&(x.tagName=="IMG"?Date.now()-sejak>6000:x.error||x.ended||x.duration-x.currentTime<1.4||(x.paused&&Date.now()-sejak>8000)))ganti();
+else if(x.tagName=="VIDEO"&&x.paused&&!x.ended)x.play().catch(()=>{})},300);
+return()=>{clearInterval(cek);e.forEach(x=>x.pause&&x.pause());kotak.remove()}};
 const ambilVideo=async()=>{try{return JSON.parse(localStorage.getItem("video"))||[]}catch(e){return[]}};
 const simpanVideo=async l=>localStorage.setItem("video",JSON.stringify(l));
-const buang=async l=>{for(const f of l)await fetch(berkas(f.path),{method:"DELETE",headers:kepalaAuth()}).catch(()=>{})};
-async function pasang(){let v="",list=[];try{v=localStorage.getItem("fotoLatar")||""}catch(e){}
-try{list=await ambilVideo()}catch(e){}
-if(contoh===null)contoh=v?"":h.style.backgroundImage;h.style.backgroundImage=v?`url("${v}")`:contoh;if(v)lihat.src=v;
-pemutar.splice(0).forEach(stop=>stop());lihatV.removeAttribute("src");lihatV.load();
+const buang=async l=>{for(const f of l)if(f.path)await fetch(berkas(f.path),{method:"DELETE",headers:kepalaAuth()}).catch(()=>{})};
+const fotoLama=()=>{try{return localStorage.getItem("fotoLatar")||""}catch(e){return""}};
+const aturLatar=()=>{try{return JSON.parse(localStorage.getItem("latarAtur"))||{}}catch(e){return{}}};
+/* foto tunggal versi lama tetap tampil dan bisa diatur posisinya */
+const semuaItem=async()=>{const l=await ambilVideo(),v=fotoLama();return l.length||!v?l:[{name:"Foto latar",url:v,foto:1,lama:1,atur:aturLatar().beranda}]};
+
+/* ---- editor posisi ---- */
+let dipilih=null,draf={},dv=innerWidth<=700?"hp":"pc",media=null,awal=null;
+const pil=buat("div",{className:"pil2"}),kotakHero=buat("div",{}),zoom=buat("input",{type:"range",min:100,max:300}),sx=buat("input",{type:"range",min:0,max:100}),sy=buat("input",{type:"range",min:0,max:100}),utuh=buat("input",{type:"checkbox"}),judulAtur=buat("strong",{}),statusAtur=buat("p",{});statusAtur.setAttribute("role","status");
+const tombolDv=[["hp","Atur untuk HP"],["pc","Atur untuk laptop"]].map(([k,t])=>{const b=buat("button",{type:"button",textContent:t,onclick:()=>{dv=k;gambarAtur()}});b.dataset.d=k;pil.append(b);return b});
+const geserL=(t,x)=>{const l=buat("label",{textContent:t});l.append(x);return l};
+const lUtuh=buat("label",{className:"centang"});lUtuh.append(utuh,"Tampilkan utuh (tidak dipotong)");
+const simpanPos=buat("button",{type:"button",className:"btn",textContent:"Simpan posisi"}),reset=buat("button",{type:"button",className:"in",textContent:"Kembalikan ke tengah"});
+const aksiPos=buat("div",{className:"pil2"});aksiPos.append(simpanPos,reset);
+atur.append(judulAtur,pil,kotakHero,buat("small",{textContent:"Geser gambar di kotak dengan jari atau mouse. Bagian gelap di kiri adalah tempat tulisan. Pratinjau ini perkiraan."}),lUtuh,geserL("Perbesar",zoom),geserL("Kiri ↔ kanan",sx),geserL("Atas ↔ bawah",sy),aksiPos,statusAtur);
+function gambarAtur(){const v=draf[dv];kotakHero.className="kotakHero "+dv;tombolDv.forEach(b=>b.className=b.dataset.d==dv?"in pilih-on":"in");zoom.value=v.z;sx.value=v.x;sy.value=v.y;utuh.checked=v.utuh;
+if(media)Object.assign(media.style,{objectFit:v.utuh?"contain":"cover",objectPosition:v.x+"% "+v.y+"%",transformOrigin:v.x+"% "+v.y+"%",scale:String(v.z/100)})}
+const berubah=()=>{gambarAtur();statusAtur.textContent="Belum disimpan."};
+zoom.oninput=()=>{draf[dv].z=+zoom.value;berubah()};sx.oninput=()=>{draf[dv].x=+sx.value;berubah()};sy.oninput=()=>{draf[dv].y=+sy.value;berubah()};utuh.onchange=()=>{draf[dv].utuh=utuh.checked;berubah()};
+kotakHero.onpointerdown=e=>{awal=[e.clientX,e.clientY];kotakHero.setPointerCapture(e.pointerId)};
+kotakHero.onpointerup=kotakHero.onpointercancel=()=>awal=null;
+kotakHero.onpointermove=e=>{if(!awal||!media)return;const nw=media.videoWidth||media.naturalWidth,nh=media.videoHeight||media.naturalHeight;if(!nw)return;const v=draf[dv],W=kotakHero.clientWidth,H=kotakHero.clientHeight,c=(v.utuh?Math.min:Math.max)(W/nw,H/nh)*v.z/100;
+const g=(k,selisih,sisa)=>{if(Math.abs(sisa)>1)v[k]=Math.round(Math.max(0,Math.min(100,v[k]-selisih/sisa*100))*10)/10};
+g("x",e.clientX-awal[0],nw*c-W);g("y",e.clientY-awal[1],nh*c-H);awal=[e.clientX,e.clientY];berubah()};
+function buka2(f){dipilih=f.url;draf={hp:posisi(f,"hp"),pc:posisi(f,"pc")};media=elemen(f);if(!f.foto){media.loop=media.autoplay=true;media.preload="auto"}media.src=f.url;kotakHero.replaceChildren(media);if(!f.foto)media.play().catch(()=>{});judulAtur.textContent="Atur posisi: "+(f.name||"Video");statusAtur.textContent="";atur.hidden=false;gambarAtur();atur.scrollIntoView({block:"nearest"})}
+const tutupAtur=()=>{dipilih=media=null;kotakHero.replaceChildren();atur.hidden=true};
+reset.onclick=()=>{draf[dv]={...AWAL};berubah()};
+simpanPos.onclick=async()=>{const list=await ambilVideo(),f=list.find(x=>x.url==dipilih),pos={hp:draf.hp,pc:draf.pc};
+if(f){f.atur=pos;await simpanVideo(list)}else localStorage.setItem("latarAtur",JSON.stringify({...aturLatar(),beranda:pos}));
+await pasang();statusAtur.textContent="Posisi disimpan."};
+
+async function pasang(){const v=fotoLama(),list=await semuaItem();
+if(contoh===null)contoh=v?"":h.style.backgroundImage;h.style.backgroundImage=v?`url("${v}")`:contoh;
+pemutar.splice(0).forEach(stop=>stop());
 const hal=$("halTentang"),kepala=hal.querySelector(".tkepala");hal.style.setProperty("--foto",h.style.backgroundImage||"none");
-if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());pemutar.push(putarDi(h,list),putarDi(kepala,list),putarDi($("spanduk"),list));lihatV.src=list[0].url}
-daftarV.replaceChildren(...list.map((f,n)=>{const r=buat("div",{className:"baris2"});
-r.append(buat("span",{textContent:(n+1)+". "+(f.name||"Video")}),dua(buat("button",{type:"button",className:"in",textContent:"Hapus video",onclick:async()=>{try{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x);await pasang();info.textContent="Video dihapus."}catch(e){info.textContent="Gagal menghapus."}}})));return r}));
-lihat.hidden=!v||!!list.length;lihatV.hidden=!list.length;hapus.hidden=!v&&!list.length}
+if(list.length){h.querySelectorAll(":scope>video").forEach(x=>x.remove());h.style.backgroundImage="none";pemutar.push(putarDi(h,list),putarDi(kepala,list),putarDi($("spanduk"),list))}
+if(dipilih&&!list.some(f=>f.url==dipilih))tutupAtur();
+daftarV.replaceChildren(...list.map((f,n)=>{const r=buat("div",{className:"baris2"}),t=buat("div",{className:"tmbl"});
+const naik=buat("button",{type:"button",className:"in",textContent:"↑",disabled:!n,onclick:async()=>{const l=await ambilVideo();[l[n-1],l[n]]=[l[n],l[n-1]];await simpanVideo(l);await pasang()}});naik.setAttribute("aria-label","Naikkan urutan");
+const buangB=dua(buat("button",{type:"button",className:"in",textContent:"Hapus",onclick:async()=>{try{if(f.lama)localStorage.removeItem("fotoLatar");else{const l=await ambilVideo(),x=l.splice(n,1);await simpanVideo(l);await buang(x)}await pasang();info.textContent="Dihapus."}catch(e){info.textContent="Gagal menghapus."}}}));
+t.append(buat("button",{type:"button",className:"btn",textContent:"Atur posisi",onclick:()=>buka2(f)}),naik,buangB);
+r.append(buat("span",{textContent:(n+1)+". "+(f.foto?"Foto: ":"Video: ")+(f.name||"")}),t);return r}));
+hapus.hidden=!list.length}
 const bisaDiputar=f=>new Promise(ok=>{const t=buat("video",{muted:true,preload:"auto"}),u=URL.createObjectURL(f),selesai=x=>{URL.revokeObjectURL(u);ok(x)};t.onloadeddata=()=>selesai(t.videoWidth>0);t.onerror=()=>selesai(false);t.src=u});
-pilih.onchange=async()=>{const files=[...pilih.files];if(!files.length)return;info.textContent="Menyimpan…";
-try{const video=files.filter(f=>f.type.startsWith("video/"));
-if(video.length){const list=await ambilVideo(),gagal=[];let baru=0;
-for(const f of video){if(f.size>50e6)gagal.push(f.name+" (lebih dari 50 MB)");else if(!await bisaDiputar(f))gagal.push(f.name+" (format tidak didukung, ubah ke MP4 H.264)");else{const path=Date.now()+"-"+baru+(f.type=="video/webm"?".webm":".mp4"),r=await fetch(berkas(path),{method:"POST",headers:{...kepalaAuth(),"Content-Type":f.type,"cache-control":"max-age=31536000"},body:f});if(!r.ok){gagal.push(f.name+" (gagal diunggah, muat ulang halaman lalu coba lagi)");continue}list.push({name:f.name,path,url:window.SUPA.url+"/storage/v1/object/public/rental-video/"+path});baru++}}
-if(baru){await simpanVideo(list);localStorage.removeItem("fotoLatar");await pasang()}
-info.textContent=(baru?baru+" video ditambahkan. ":"")+(gagal.length?"Tidak masuk: "+gagal.join(", "):"")}
-else{const g=await createImageBitmap(files[0]),k=Math.min(1,1600/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);
-if((await ambilVideo()).length&&!confirm("Memasang foto akan menghapus semua video latar. Lanjutkan?")){info.textContent="Dibatalkan, video tetap ada.";pilih.value="";return}
-localStorage.setItem("fotoLatar",c.toDataURL("image/webp",.8));const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas);await pasang();info.textContent="Foto tersimpan. Buka beranda untuk melihat."}
-}catch(e){info.textContent="Gagal menyimpan. Coba file yang lebih kecil."}pilih.value=""};
+const kecilkan=async f=>{const g=await createImageBitmap(f),k=Math.min(1,1920/g.width),c=buat("canvas",{width:g.width*k,height:g.height*k});c.getContext("2d").drawImage(g,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),"image/jpeg",.85))};
+let urutan=0;
+const unggah=async(isiBerkas,tipe,akhiran)=>{const path=Date.now()+"-"+urutan+++akhiran,r=await fetch(berkas(path),{method:"POST",headers:{...kepalaAuth(),"Content-Type":tipe,"cache-control":"max-age=31536000"},body:isiBerkas});if(!r.ok)throw new Error(await r.text());return{path,url:window.SUPA.url+"/storage/v1/object/public/rental-video/"+path}};
+pilih.onchange=async()=>{const files=[...pilih.files];if(!files.length)return;info.textContent="Menyimpan…";pilih.disabled=true;const gagal=[];let baru=0;
+const list=await ambilVideo(),v=fotoLama();
+/* foto lama ikut dipindah ke daftar supaya tidak hilang saat menambah */
+if(v&&!list.length)try{list.push({name:"Foto latar",foto:1,atur:aturLatar().beranda,...await unggah(await(await fetch(v)).blob(),"image/webp",".webp")})}catch(e){gagal.push("foto lama")}
+for(const f of files){try{if(f.type.startsWith("video/")){if(f.size>50e6)gagal.push(f.name+" (lebih dari 50 MB)");else if(!await bisaDiputar(f))gagal.push(f.name+" (format tidak didukung, ubah ke MP4 H.264)");else{list.push({name:f.name,...await unggah(f,f.type,f.type=="video/webm"?".webm":".mp4")});baru++}}
+else{let b;try{b=await kecilkan(f)}catch(e){gagal.push(f.name+" (foto tidak terbaca, pakai JPG, PNG, atau WebP)");continue}list.push({name:f.name,foto:1,...await unggah(b,"image/jpeg",".jpg")});baru++}}
+catch(e){console.error(e);gagal.push(f.name+" (gagal diunggah, muat ulang halaman lalu coba lagi)")}}
+if(baru){try{await simpanVideo(list);if(v&&!gagal.includes("foto lama"))localStorage.removeItem("fotoLatar");await pasang()}catch(e){gagal.push("penyimpanan daftar")}}
+info.textContent=(baru?baru+" berkas ditambahkan. ":"")+(gagal.length?"Tidak masuk: "+gagal.join(", "):"");pilih.value="";pilih.disabled=false};
 hapus.onclick=async()=>{try{localStorage.removeItem("fotoLatar");const bekas=await ambilVideo();await simpanVideo([]);await buang(bekas)}catch(e){}await pasang();info.textContent="Foto dan video dihapus."};
 dua(hapus);
 addEventListener("storage",e=>{if(e.key!="pesanan")pasang()});pasang()})();
@@ -1465,6 +1591,7 @@ const p=baca("profil",{});[p.visi,p.misi,p.cerita,p.kaki].forEach(tambah);(p.jal
 const semua=v=>{if(typeof v=="string"){if(!/^(data:|https?:|url\()/.test(v))tambah(v)}else if(v&&typeof v=="object")Object.values(v).forEach(semua)};semua(baca("spanduk",{}));
 /* keterangan mobil disimpan utuh (bisa beberapa baris), sama seperti yang tampil di halaman */
 M.forEach(m=>{const k=String(m[8]||"").trim();if(isNaN(k)&&/\p{L}{3}/u.test(k))l.add(k)});
+M.forEach(m=>{const x=m[10]||{};["deskripsi","fasilitas","info","bbm","ambil","durasi","durasiKet","panjang","telat","biaya","dokumen","sopir","lepas"].forEach(k=>tambah(x[k]))});
 const sudah=baca("terjemah",{});return [...l].filter(t=>!sudah[t]&&!window.adaEN(t))}
 /* layanan membatasi panjang tiap permintaan, jadi teks panjang dipotong per kalimat atau kata */
 const potong=t=>t.match(/[\s\S]{1,400}(?=\s|$)|[\s\S]{1,400}/g).map(x=>x.trim()).filter(Boolean);

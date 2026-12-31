@@ -137,7 +137,7 @@ let terbuka='';
 adm.querySelector('aside').addEventListener('click',()=>{terbuka='';adm.querySelectorAll('.pk.buka').forEach(c=>c.classList.remove('buka'))});
 
 /* halaman Detail Pesanan */
-const IKON={dok:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',mobil:'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2',kal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',uang:'M3 6h18v12H3zM3 10h18',awas:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v6M12 16v1',orang:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0',cetak:'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z',mata:'M2 12q10-14 20 0q-10 14-20 0zM12 9a3 3 0 100 6 3 3 0 000-6z',simpan:'M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7'};
+const IKON={dok:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',motor:'M5 14a3 3 0 100 6 3 3 0 000-6zM19 14a3 3 0 100 6 3 3 0 000-6zM5 17l4-5h5l2 4M14 12l2-8h2M16 5l3 12M6 10h6',mobil:'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2',kal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',uang:'M3 6h18v12H3zM3 10h18',awas:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v6M12 16v1',orang:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-10 16-10 16 0',cetak:'M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z',mata:'M2 12q10-14 20 0q-10 14-20 0zM12 9a3 3 0 100 6 3 3 0 000-6z',simpan:'M5 3h12l3 3v15H4V3zM8 3v5h7V3M8 21v-7h8v7'};
 const ikon=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','am-ikon');s.setAttribute('aria-hidden','true');p.setAttribute('d',IKON[n]);s.append(p);return s};
 function detail(c){if(c.querySelector('.am-judul'))return;
   const p=P.find(x=>x.kode==c.querySelector('.pk-kepala small').textContent.split(' · ')[0]);if(!p)return;
@@ -148,7 +148,7 @@ function detail(c){if(c.querySelector('.am-judul'))return;
   ringkas.append(buat('span','am-status '+p.status,NAMA[p.status]),baris);
   const sel=(n,label,nilai,ket,cls)=>{const d=buat('div','am-sel '+(cls||'')),h=buat('small');h.append(ikon(n),label);d.append(h,buat('b','',nilai));if(ket)d.append(buat('span','',ket));baris.append(d)};
   sel('orang','Penyewa',p.nama,p.kode+' · '+(p.hp||'-'),'penyewa');
-  sel('mobil','Kendaraan',p.unit,[p.jenis,p.plat].filter(Boolean).join(' · '));
+  sel((M.find(m=>m[0]==p.unit)||[])[1]=='Motor'?'motor':'mobil','Kendaraan',p.unit,[p.jenis,p.plat].filter(Boolean).join(' · '));
   sel('kal','Jadwal Sewa · '+hari+' hari','');
   const jadwalSel=baris.lastChild;jadwalSel.querySelector('b').remove();
   [['Mulai (kendaraan diambil)',p.mulai],['Harus kembali',p.akhir]].forEach(([t,x])=>{const w=buat('div','am-waktu');w.append(buat('span','',t),buat('b','',new Date(x).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})),buat('strong','','Pukul '+x.slice(11,16)+' WITA'));jadwalSel.append(w)});
