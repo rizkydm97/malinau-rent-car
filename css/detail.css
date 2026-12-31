@@ -166,3 +166,5 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 }
 @media(max-width:359px){.vp header .hc{margin-top:-8px;width:80%}.vp header .lg{width:128px}.vp header .lg b{font-size:14px}.vp header .hub{font-size:11px;padding:0 8px;gap:5px}}
 @media(max-width:359px){.vp .meta{font-size:13px}.vp .meta span{padding:0 8px;gap:5px;white-space:nowrap}.vp .meta svg{width:18px;height:18px}.vp .hg{font-size:20px;white-space:nowrap}.vp .hg b{font-size:30px}}
+/* isian "1 Hari = 24 Jam" tanpa ikon: ikon jam cukup satu di judul */
+@media(max-width:999px){.vp .tm>div>div:first-child{padding-left:58px}}

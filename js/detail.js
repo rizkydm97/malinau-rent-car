@@ -49,7 +49,7 @@ new MutationObserver(()=>{if($("lapis").hidden)pulang()}).observe($("lapis"),{at
 detail=(m,asal)=>{
   const g=galeri(m),[st,cls]=cekSedia(m),off=st=="Tidak tersedia",status=off?st:sewaNanti(m)?"Sedang disewa":st;
   let i=Math.max(0,g.findIndex(x=>x.src==m[5]));
-  const li=(n,t)=>`<li>${ic(n)}<span>${esc(t)}</span></li>`,term=(n,a,b)=>`<div>${ic(n)}<p><b>${a}</b>${esc(b)}</p></div>`;
+  const li=(n,t)=>`<li>${ic(n)}<span>${esc(t)}</span></li>`,term=(n,a,b)=>`<div>${n?ic(n):""}<p><b>${a}</b>${esc(b)}</p></div>`;
   const meta=`<span>${ic("car")}${esc(m[1])}</span>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span>`;
   const p=el("div","","vp");
   p.innerHTML=`<a data-kembali href="#" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M11 5l1.4 1.4L7.8 11H20v2H7.8l4.6 4.6L11 19l-7-7z"/></svg><span>Kembali</span></a>
@@ -65,7 +65,7 @@ detail=(m,asal)=>{
   <div class="sp"><div class="sj"><h3>${ic("car")}Detail Kendaraan</h3><button type="button" class="si" aria-expanded="false">${ic("i")}Informasi ${m[1]=="Motor"?"motor":"mobil"}<i></i></button></div>
   <dl>${[["gir","Transmisi",val(m,"transmisi")||"-"],["bbm","Bahan Bakar",val(m,"bahan")||"-"],["org","Kapasitas Penumpang",m[1]=="Motor"?"":m[2]+" Penumpang"],["cal","Tahun Kendaraan",val(m,"tahun")||"-"],["car","Tipe Kendaraan",m[1]]].filter(x=>x[2]).map(([n,a,b])=>`<div>${ic(n)}<dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
   <p class="sd">${esc([val(m,"deskripsi"),...baris(val(m,"fasilitas"))].join("\n"))}</p></div>
-  <div class="tm"><h3>${ic("jam")}Ketentuan Waktu Sewa</h3><div>${term("jam",esc(val(m,"durasi")),val(m,"durasiKet"))}${term("cal","Perpanjangan",val(m,"panjang"))}${term("awas","Keterlambatan",val(m,"telat"))}</div></div></div></section>
+  <div class="tm"><h3>${ic("jam")}Ketentuan Waktu Sewa</h3><div>${term("",esc(val(m,"durasi")),val(m,"durasiKet"))}${term("cal","Perpanjangan",val(m,"panjang"))}${term("awas","Keterlambatan",val(m,"telat"))}</div></div></div></section>
   <section class="bw"><article><h3>${ic("dok")}Persyaratan Sewa</h3><ul>${[...baris(val(m,"dokumen")),...baris(val(m,"sopir")).map(x=>"Dengan sopir: "+x),...baris(val(m,"lepas")).map(x=>"Lepas kunci: "+x)].map(x=>li("ok",x)).join("")}</ul></article>
   <article><h3>${ic("i")}Informasi Tambahan</h3><ul>${[["bbm","Ketentuan BBM : "+val(m,"bbm")],["pin","Lokasi pengambilan : "+val(m,"ambil")],["i","Biaya tambahan : "+val(m,"biaya")],...baris(val(m,"fasilitas")).map(x=>["ok",x]),...baris(val(m,"info")).map(x=>["i",x])].map(x=>li(...x)).join("")}</ul></article>
   <article class="ps"><h3>${ic("cal")}Pesan Kendaraan Ini</h3><p>Lakukan pemesanan secara online<br>dengan mudah dan cepat.</p><button ${off?"disabled":""}>${ic("wa")}${off?"Tidak tersedia":"Pesan Sekarang via WhatsApp"}<i>›</i></button></article></section></main>`;
@@ -144,7 +144,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=8";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=9";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();
