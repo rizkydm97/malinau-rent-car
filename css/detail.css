@@ -66,3 +66,19 @@
 @media(max-width:999px){.vp .hc{left:0;top:0}}
 .vp .hc{touch-action:pan-y;cursor:grab;user-select:none}.vp .hc:active{cursor:grabbing}.vp .hc img{pointer-events:none;object-position:50% 100%}
 .vp .hc .tt{position:absolute;z-index:2;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:8px}.vp .tt button{width:9px;height:9px;border:0;border-radius:50%;background:#fff6;cursor:pointer}.vp .tt button.on{background:#fff}
+
+.vp .bs{touch-action:pan-y;user-select:none}.vp .bs>img{-webkit-user-drag:none}
+.vp .hc{cursor:default}
+@media(max-width:999px){
+.vp header{padding-bottom:36px}
+.vp .hub{width:auto;height:38px;padding:0 14px}
+.vp nav{justify-content:space-between;gap:12px}
+.vp .hc{cursor:default;height:210px}
+.vp.satu .gl{display:none}
+.vp .jj{flex-wrap:wrap;align-items:center}
+.vp .jj strong{white-space:nowrap;height:36px}.vp .jj strong svg{width:22px;height:22px}
+.vp article{min-height:0;padding:16px}
+.vp .ps{padding:18px 14px}
+.vp .ps button{font-size:15px;gap:8px;padding:0 12px;white-space:nowrap}
+.vp .ps button svg{width:22px;height:22px}.vp .ps button i{display:none}
+}

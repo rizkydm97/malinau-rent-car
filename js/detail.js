@@ -35,20 +35,15 @@ const ic=n=>`<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${P_[n]}"/></
 /* animasi mobil: terbang dari foto yang diklik ke header, lalu kembali saat ditutup */
 let balik=null;
 const fotoAsal=m=>[...document.querySelectorAll("#foto img,.sa-foto img")].find(x=>{const r=x.getBoundingClientRect();return x.alt==m[0]&&x.naturalWidth&&r.width&&r.bottom>0&&r.top<innerHeight});
-function geserHero(m,list){const area=$("lapis").querySelector(".hc"),img=area.querySelector("img");if(!img||list.length<2)return;
-  const titik=el("div","","tt");let n=Math.max(0,list.findIndex(f=>f.src==img.getAttribute("src"))),x0=null;
-  const tampil=i=>{n=(i+list.length)%list.length;img.src=list[n].src;[...titik.children].forEach((b,j)=>b.classList.toggle("on",j==n));if(!anim.diam.matches)img.animate([{opacity:0},{opacity:1}],250)};
-  list.forEach((f,i)=>{const b=tbl(["",()=>tampil(i),i==n?"on":" "]);b.setAttribute("aria-label","Foto "+(i+1));titik.append(b)});area.append(titik);
-  area.onpointerdown=e=>{x0=e.target.closest(".tt")?null:e.clientX};area.onpointercancel=()=>x0=null;
-  area.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)tampil(n+(d<0?1:-1))}}
 function masuk(m){balik=null;const h=$("lapis").querySelector(".hc img"),a=fotoAsal(m);if(!h||!a||anim.diam.matches)return;
   const awal=a.getBoundingClientRect();h.style.visibility="hidden";$("lapis").querySelector(".vp").animate([{opacity:0},{opacity:1}],300);
   h.decode().then(()=>{const q=m[1]=="Motor"?{src:h.src,w:h.naturalWidth,h:h.naturalHeight,x:0,y:0,lw:1,lh:1}:anim.pangkas(h),r=h.getBoundingClientRect(),c=getComputedStyle(h),z=+$("lapis").querySelector(".vp").style.zoom||1,n=k=>parseFloat(c[k])*z;
     const f=anim.muat({left:r.left+n("paddingLeft"),top:r.top+n("paddingTop"),width:r.width-n("paddingLeft")-n("paddingRight"),height:r.height-n("paddingTop")-n("paddingBottom")},h.naturalWidth,h.naturalHeight,m[1]!="Motor");
     const ke={left:f.left+q.x*f.width,top:f.top+q.y*f.height,width:q.lw*f.width,height:q.lh*f.height};
     balik={m,q,dari:ke};anim.terbang(q.src,anim.muat(awal,q.w,q.h),ke,false,()=>h.style.visibility="")}).catch(()=>h.style.visibility="")}
-new MutationObserver(()=>{if(!$("lapis").hidden||!balik)return;const{m,q,dari}=balik;balik=null;
-  setTimeout(()=>{const a=fotoAsal(m);if(!a)return;a.style.visibility="hidden";anim.terbang(q.src,dari,anim.muat(a.getBoundingClientRect(),q.w,q.h),true,()=>a.style.visibility="")},60)}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
+function pulang(){if(!balik)return;const{m,q,dari}=balik;balik=null;
+  setTimeout(()=>{const a=fotoAsal(m);if(!a)return;a.style.visibility="hidden";anim.terbang(q.src,dari,anim.muat(a.getBoundingClientRect(),q.w,q.h),true,()=>a.style.visibility="")},60)}
+new MutationObserver(()=>{if($("lapis").hidden)pulang()}).observe($("lapis"),{attributes:true,attributeFilter:["hidden"]});
 
 detail=(m,asal)=>{
   const g=galeri(m),[st,cls]=cekSedia(m),off=st=="Tidak tersedia",status=off?st:sewaNanti(m)?"Sedang disewa":st;
@@ -57,7 +52,7 @@ detail=(m,asal)=>{
   const meta=`<span>${ic("car")}${esc(m[1])}</span>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span>`;
   const p=el("div","","vp");
   p.innerHTML=`<header><a class="lg" data-go=""><svg viewBox="0 0 140 30"><path d="M4 28C35 4 90-4 136 24M28 24C55 8 90 8 112 18" fill="none" stroke="#fff" stroke-width="3"/></svg><b>MALINAU</b><small>PRESTIGE RENT</small></a>
-  <nav><a data-go="">${ic("home")}Beranda</a><a data-go="semua-armada">${ic("car")}Daftar Kendaraan</a><a data-go="cek">${ic("cal")}Pesanan Saya</a><a data-go="tentang">${ic("i")}Tentang Kami</a></nav>
+  <nav><a data-kembali href="#">‹ Kembali</a><a data-go="semua-armada">${ic("car")}Daftar Kendaraan</a></nav>
   <a class="hub" target="_blank" href="https://wa.me/${WA}">${ic("wa")}Hubungi Kami</a>
   <div class="jd"><em>${esc(m[1])}</em><h1>${esc(m[0])}</h1><p>${esc(val(m,"deskripsi"))}</p><div>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span><span class="${off?"no":""}">${ic("ok")}${status}</span></div></div>
   <div class="hc">${hero(m)||m[5]||g[0]?`<img alt="${esc(m[0])}" src="${hero(m)||m[5]||g[0].src}">`:""}</div></header>
@@ -81,8 +76,12 @@ detail=(m,asal)=>{
   p.querySelectorAll("[data-go]").forEach(a=>{a.href="#"+a.dataset.go;a.onclick=e=>{e.preventDefault();const h=a.dataset.go;
     if(h=="semua-armada"&&asal)return daftar(true);tutup();if(!h)return scrollTo(0,0);
     const l=document.querySelector(`.menu>a[href="#${h}"]`);l?l.click():location.hash=h}});
+  q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else tutup()};
+  if(g.length<2)p.classList.add("satu");
+  let x0=null;q(".bs").onpointerdown=e=>x0=e.clientX;q(".bs").onpointercancel=()=>x0=null;
+  q(".bs").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));besar.onclick=null;setTimeout(()=>besar.onclick=()=>p.querySelector(".vz").showModal(),50)}};
   q(".ps button").onclick=()=>ambil(m);
-  p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);geserHero(m,g);if(asal)mundur=()=>daftar(true)};
+  p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);if(asal)mundur=()=>daftar(true)};
 const skala=()=>{const p=document.querySelector(".vp");if(p){const w=$("lapis").clientWidth;p.style.zoom=w>=1000?w/1536:1}};
 addEventListener("resize",skala);
 
@@ -116,7 +115,7 @@ window.kelolaDetail=m=>{
   d.append(el("h2","Detail kendaraan: "+m[0]),f);d.onclose=()=>d.remove();document.body.append(d);gambarF();d.showModal()};
 if(location.pathname.replace(/\/$/,"").endsWith("/admin")){const t=$("tambah"),a=t.onclick;t.onclick=e=>{const n=M.length;a.call(t,e);if(M.length>n)kelolaDetail(M.at(-1))}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=2";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=3";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 })();
