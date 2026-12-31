@@ -1392,7 +1392,8 @@ else if(document.querySelector("header.hero").hidden&&peta[h])aktif=peta[h];
 else{const batas=document.querySelector(".bar").offsetHeight+120;
 Object.keys(peta).forEach(id=>{const e=document.getElementById(id);if(e&&e.offsetParent&&e.getBoundingClientRect().top<=batas)aktif=peta[id]});
 const f=document.getElementById("faq");if(f.offsetParent&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)aktif="faq"}
-links.forEach(a=>{const on=a.getAttribute("href")=="#"+aktif;a.classList.toggle("aktif",on);on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}
+if(h=="semua-armada")aktif="armada";else if(!aktif&&h!="pesan"&&!document.querySelector("header.hero").hidden)aktif="beranda";
+links.forEach(a=>{const on=a.getAttribute("href").replace("semua-armada","armada")=="#"+aktif;a.classList.toggle("aktif",on);on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})}
 ["scroll","resize","hashchange","click"].forEach(e=>addEventListener(e,()=>setTimeout(tandai,30),{passive:true}));tandai()})();
 //@@
 (()=>{document.querySelectorAll("#isiHal details.lipat").forEach(d=>{d.open=false;kotakkan(d,d.querySelector("summary").textContent.replace(/^\d+\.\s*/,""))});

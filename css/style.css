@@ -1177,3 +1177,11 @@ body.diadmin #admin [data-p=set]>details>summary::before{content:"⚙";display:i
 
 #saringK .saringjenis[hidden]{display:none!important}
 .semua-kendaraan{display:block;margin:6px auto 0;border:0;background:none;color:var(--blue);font-weight:700;font-size:.85rem;text-decoration:underline;cursor:pointer}
+
+/* tanda bisa diklik: sama untuk semua tombol, di situs dan admin */
+:is(button:not(:disabled),a.btn,summary,select,label.up,.va .up,.menu a,[data-kembali],.vp .hub,#admin aside a){cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate .15s,scale .12s,filter .15s,box-shadow .15s}
+@media(hover:hover){:is(button:not(:disabled),a.btn,summary,label.up,.va .up,.menu a,[data-kembali],.vp .hub,#admin aside a):hover{translate:0 -2px;filter:brightness(1.1) drop-shadow(0 5px 8px #0a3f9e55)}}
+:is(button:not(:disabled),a.btn,summary,label.up,.va .up,.menu a,[data-kembali],.vp .hub,#admin aside a):active{scale:.93;filter:brightness(.85)}
+:is(button,a,summary):focus-visible{outline:3px solid #48b4ff;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){:is(button,a,summary,label){transition:none}}

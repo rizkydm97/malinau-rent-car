@@ -99,7 +99,7 @@ Storage.prototype.removeItem=function(k){if(this===localStorage)mem.delete(k);de
 for(const bagian of (await (await fetch('/js/app.js',{cache:'no-cache'})).text()).split('\n//@@\n')){
   const s=document.createElement('script');s.textContent=bagian;document.body.append(s);
 }
-{const s=document.createElement('script');s.src='/js/detail.js?v=8';s.async=false;document.body.append(s)}
+{const s=document.createElement('script');s.src='/js/detail.js?v=9';s.async=false;document.body.append(s)}
 {const s=document.createElement('script');s.src='/js/armada.js?v=2';s.async=false;document.body.append(s)}
 if(ADM){const s=document.createElement('script');s.src='/js/admin.js?v=11';s.async=false;document.body.append(s)}
 /* tombol keluar admin */
