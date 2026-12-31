@@ -1,8 +1,3 @@
-.geser{position:fixed;z-index:999;overflow:hidden;pointer-events:none;display:grid;place-items:center;text-align:center}
-.geser span{display:grid;place-items:center;width:100%;height:100%;background:#0866df;color:#fff;animation:geser .5s ease}
-.geser.merah span{background:#b3261e}
-@keyframes geser{0%{transform:translateY(100%)}45%,75%{transform:none}100%{transform:none;opacity:0}}
-@media(prefers-reduced-motion:reduce){.geser{display:none}}
 .br-umpet{display:none!important}
 .br-hal{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
 [data-p=dash] #ring,[data-p=dash] .lp-omset,[data-p=dash] .c:has(#grafik){display:none!important}
@@ -92,3 +87,19 @@
 .br-ring{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 @media(max-width:1280px){.br-stat{grid-template-columns:repeat(2,minmax(0,1fr))}.br-dua{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.br-stat{grid-template-columns:minmax(0,1fr)}.br-info>div{width:100%}.br-info>.btn{width:100%}}
+.br-kop{border-bottom:3px solid #0866df;margin-bottom:10px}.br-kop h2{margin:0;color:#061a52}.br-kop p{margin:4px 0 8px}
+.br-ringkas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.br-ringkas div{display:grid;border:1px solid #bcd3f5;border-radius:8px;padding:8px}.br-ringkas span{font-size:11px}
+.br-kertas .br-doc{margin:auto}
+@media(max-width:760px){.br-kertas .br-doc{zoom:.48}}
+
+/* klik: warna mengisi dari bawah di dalam tombol, tanpa lapisan tambahan */
+.ditekan.ditekan{scale:.97!important;filter:none!important;box-shadow:none!important;background-image:linear-gradient(#0752ad,#0752ad)!important;background-repeat:no-repeat!important;background-position:bottom!important;color:#fff!important;animation:isi .25s ease}
+.ditekan.ditekan *{color:#fff!important}
+@keyframes isi{from{background-size:100% 0}to{background-size:100% 100%}}
+.br-utama{display:grid;gap:4px;padding:18px 20px;border-radius:12px;background:#061a52;color:#fff}.br-utama strong{font-size:2.4rem;line-height:1.15}
+.br-uang .br-ringkas b{font-size:1.15rem}.br-uang h3{margin:14px 0 8px}
+.br-tabel td:last-child,.br-tabel th:last-child{text-align:right}
+.br-tabel .br-total td{font-weight:800;background:#eef5ff}
+.br-doc .br-utama{background:#eef5ff;color:#061a52;border:1px solid #bcd3f5}.br-doc .br-utama strong{font-size:1.8rem}
+@media(max-width:700px){.br-uang .br-ringkas{grid-template-columns:1fr 1fr}.br-doc .br-ringkas{grid-template-columns:repeat(4,1fr)}.br-utama strong{font-size:1.8rem}}
+.br-atas{grid-column:1/-1}

@@ -1,13 +1,5 @@
 /* Tampilan baru: beranda, laporan + pratinjau PDF, halaman data, animasi tombol */
 (()=>{
-/* animasi sentuh: teks geser ke atas. Lapisan terpisah, isi tombol asli tidak diubah */
-addEventListener('pointerdown',e=>{const t=e.target.closest('button:not(:disabled),a.btn,a.tl,summary,label.up,.va .up,.menu a,#admin aside a');if(!t)return;
-  const teks=t.innerText.trim().split('\n')[0].slice(0,32);if(!teks||t.offsetHeight>400)return;
-  const r=t.getBoundingClientRect(),g=getComputedStyle(t),d=document.createElement('div'),s=document.createElement('span');
-  d.className='geser'+(/^(Hapus|Batalkan|Keluar)/i.test(teks)?' merah':'');s.textContent=teks;d.append(s);
-  Object.assign(d.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:g.borderRadius,font:g.font});
-  (t.closest('dialog')||document.body).append(d);setTimeout(()=>d.remove(),550)},{passive:true});
-
 const IK={"home": "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> <polyline points=\"9 22 9 12 15 12 15 22\" />", "mobil": "<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /> <path d=\"M7 14h.01\" /> <path d=\"M17 14h.01\" /> <rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /> <path d=\"M5 18v2\" /> <path d=\"M19 18v2\" />", "cek": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\" /> <circle cx=\"7\" cy=\"17\" r=\"2\" /> <path d=\"M9 17h6\" /> <circle cx=\"17\" cy=\"17\" r=\"2\" />", "order": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" />", "kal": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" />", "lap": "<path d=\"M3 3v18h18\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "isi": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "set": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "ok": "<path d=\"M20 6 9 17l-5-5\" />", "jam": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "selesai": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "batal": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "orang": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "bintang": "<polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\" />", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\" /> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\" /> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\" />", "cari": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "unduh": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "kilat": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />", "donat": "<path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" /> <path d=\"M22 12A10 10 0 0 0 12 2v10z\" />", "kanan": "<path d=\"m9 18 6-6-6-6\" />"};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[k]}</svg>`;
 const ikon=k=>{const i=document.createElement('i');i.className='br-ik';i.innerHTML=svg(k);return i};
@@ -58,6 +50,13 @@ const label=(t,e)=>h('label','',t,e);let halaman=0;
 const saring=(a,z)=>antara(a,z).filter(p=>(!fj.value||jenis(p.unit)==fj.value)&&(!fk.value||p.unit==fk.value)).sort((a,b)=>b.mulai.localeCompare(a.mulai));
 const tabel=l=>{const t=h('table');[['No','Tanggal','Pelanggan','Kendaraan','Jenis','Durasi','Total','Status'],...l].forEach((b,i)=>t.append(h('tr','',...b.map(x=>h(i?'td':'th','',x)))));return h('div','br-tabel',t)};
 const baris=(p,i)=>[String(i+1),tg(p.mulai),p.nama,p.unit,jenis(p.unit),hari(p)+' hari',rup(p.total),(ST[p.status]||[p.status])[0]];
+const uangLap=l=>{const sah=l.filter(p=>p.status!='Batal'),jml=(x,f)=>x.reduce((a,p)=>a+f(p),0),selesai=l.filter(p=>p.status=='Selesai');
+  const g={};selesai.forEach(p=>{const u=g[p.unit]||(g[p.unit]=[p.unit,jenis(p.unit),0,0]);u[2]++;u[3]+=+p.total||0});
+  const unit=Object.values(g).sort((a,b)=>b[3]-a[3]);
+  const t=h('table');[['Kendaraan','Jenis','Disewa','Pendapatan'],...unit.map(u=>[u[0],u[1],u[2]+' kali',rup(u[3])]),['Total pendapatan','',selesai.length+' kali',rup(omset(l))]].forEach((b,i,A)=>t.append(h('tr',i==A.length-1?'br-total':'',...b.map(x=>h(i?'td':'th','',x)))));
+  return h('div','br-uang',h('div','br-utama',h('span','','Total pendapatan (sewa selesai)'),h('strong','',rup(omset(l))),h('small','',`${selesai.length} sewa selesai, periode ${tg(dari.value)} sampai ${tg(sampai.value)}`)),
+    h('div','br-ringkas',...[['Pendapatan mobil',omset(l.filter(p=>jenis(p.unit)=='Mobil'))],['Pendapatan motor',omset(l.filter(p=>jenis(p.unit)=='Motor'))],['Uang sudah dibayar',jml(sah,p=>+p.bayar||0)],['Belum dibayar',jml(sah,p=>Math.max(0,(+p.total||0)-(+p.bayar||0)))]].map(([n,v])=>h('div','',h('span','',n),h('b','',rup(v))))),
+    h('h3','','Pendapatan per kendaraan'),h('div','br-tabel',t))};
 function isi(){const a=dari.value,z=sampai.value;if(!a||!z||a>z){hasil.replaceChildren(h('p','br-c','Periksa lagi tanggal periodenya.'));return}
   const l=saring(a,z),n=Math.round((new Date(z)-new Date(a))/864e5)+1,geser=(s,k)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+k);return iso(d)};
   const titik=Math.min(6,n),seri=[...Array(titik)].map((_,i)=>{const x=geser(a,Math.floor(i*n/titik)),y=geser(a,Math.floor((i+1)*n/titik)-1);return[new Date(x+'T12:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'}),omset(l.filter(p=>p.mulai.slice(0,10)>=x&&p.mulai.slice(0,10)<=y))]});
@@ -68,7 +67,7 @@ function isi(){const a=dari.value,z=sampai.value;if(!a||!z||a>z){hasil.replaceCh
   const PER=5,maks=Math.max(1,Math.ceil(l.length/PER));halaman=Math.min(halaman,maks-1);
   const rinci=tabel(l.slice(halaman*PER,halaman*PER+PER).map((p,i)=>baris(p,halaman*PER+i)));
   [...rinci.querySelectorAll('tr')].forEach((r,i)=>r.append(h(i?'td':'th','',i?tombol('Detail',()=>window.amBukaPesanan(l[halaman*PER+i-1].kode),'btn'):'Aksi')));
-  hasil.replaceChildren(kartu(l,saring(geser(a,-n),geser(a,-1))),
+  hasil.replaceChildren(h('div','br-c',uangLap(l)),kartu(l,saring(geser(a,-n),geser(a,-1))),
     h('div','br-dua',h('div','br-c',h('div','br-baris',judul('lap','Grafik Omset'),cepat),grafik(seri)),h('div','br-c',judul('donat','Status Pesanan'),donat,legenda)),
     h('div','br-c',judul('isi','Detail Laporan'),h('p','',`${tg(a)} sampai ${tg(z)}: ${l.length} pesanan, omset selesai ${rup(omset(l))}`),l.length?rinci:h('p','','Belum ada pesanan pada periode ini.'),
       nav(halaman,maks,k=>{halaman=k;isi()})))}
@@ -76,15 +75,19 @@ function nav(i,n,ke){if(n<2)return null;const a=tombol('‹ Sebelumnya',()=>ke(i
 
 /* pratinjau dulu, baru unduh */
 function pratinjau(){const l=saring(dari.value,sampai.value);
-  const doc=h('div','br-doc',h('h2','','Malinau Prestige Rent Car'),h('p','',`Laporan ${tg(dari.value)} sampai ${tg(sampai.value)}, ${fj.value||'semua jenis'}, ${fk.value||'semua kendaraan'}`),h('p','',`${l.length} pesanan, omset selesai ${rup(omset(l))}`),tabel(l.map(baris)));
+  const doc=h('div','br-doc',h('div','br-kop',h('h2','','Malinau Prestige Rent Car'),h('p','','Laporan pendapatan sewa kendaraan')),h('p','',`${fj.value||'Semua jenis'}, ${fk.value||'semua kendaraan'}. Dicetak ${tg(iso(new Date()))}.`),uangLap(l),h('h3','','Rincian pesanan'),l.length?tabel(l.map(baris)):h('p','','Tidak ada pesanan pada periode ini.'));
   const d=h('dialog','br-lihat'),info=h('span'),unduh=tombol('Unduh PDF',async()=>{unduh.disabled=true;info.textContent='Membuat PDF…';
     try{await html2pdf().set({margin:10,filename:`laporan-${dari.value}-sd-${sampai.value}.pdf`,html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:{format:'a4',unit:'mm'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(doc.cloneNode(true)).save();info.textContent='PDF sudah diunduh.'}
     catch(e){console.error(e);info.textContent='Gagal membuat PDF. Periksa internet, lalu coba lagi.'}unduh.disabled=false},'btn');
   d.append(h('div','br-baris',h('h3','','Pratinjau laporan'),tombol('Tutup',()=>d.close(),'in')),h('div','br-kertas',doc),h('div','br-baris',info,unduh));
   d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
-lap.append(h('div','br-c br-filter',label('Periode dari',dari),label('Sampai',sampai),label('Jenis Laporan',fj),label('Kendaraan',fk),(()=>{const b=tombol('Tampilkan Laporan',()=>{halaman=0;isi();hasil.lastElementChild.scrollIntoView({behavior:'smooth',block:'start'})},'btn');b.prepend(ikon('cari'));return b})(),tombol('Export PDF',()=>{if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn br-ekspor')),hasil);
+lap.append(h('div','br-c br-filter',label('Periode dari',dari),label('Sampai',sampai),label('Jenis Laporan',fj),label('Kendaraan',fk),(()=>{const b=tombol('Tampilkan Laporan',()=>{halaman=0;isi();if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn');b.prepend(ikon('cari'));return b})(),tombol('Export PDF',()=>{if(dari.value&&sampai.value&&dari.value<=sampai.value)pratinjau()},'btn br-ekspor')),hasil);
 lap.querySelector('.br-ekspor').prepend(ikon('unduh'));
-[dari,sampai,fj,fk].forEach(e=>e.onchange=()=>{halaman=0;isi()});
+const cepatAtas=h('div','br-cepat br-atas',...['Hari ini','Kemarin','Bulan ini','Bulan lalu'].map((t,i)=>tombol(t,()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth(),n=d.getDate();
+  const [x,z]=[[d,d],[new Date(y,m,n-1),new Date(y,m,n-1)],[new Date(y,m,1),d],[new Date(y,m-1,1),new Date(y,m,0)]][i];
+  dari.value=iso(x);sampai.value=iso(z);halaman=0;isi();cepatAtas.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j))},'in')));
+lap.querySelector('.br-filter').prepend(cepatAtas);
+[dari,sampai,fj,fk].forEach(e=>e.onchange=()=>{cepatAtas.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));halaman=0;isi()});
 
 /* ikon menu, tombol menu, banner laporan */
 const url=k=>`url("data:image/svg+xml,${encodeURIComponent(svg(k).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"').replace('currentColor','black'))}")`;
@@ -100,6 +103,6 @@ function bagi(id,per){const w=typeof id=='string'?adm.querySelector(id):id;if(!w
     a.forEach((c,j)=>c.classList.toggle('br-umpet',j<i*per||j>=(i+1)*per));const v=nav(i,n,x=>{i=x;atur();w.scrollIntoView()});kaki.replaceChildren(...(v?[v]:[]))};
   new MutationObserver(atur).observe(w,{childList:true});atur()}
 const ingat=adm.querySelector('.am-ingat');if(ingat)br.after(ingat);
-bagi('#pesanan',5);bagi('#dekat',3);bagi('#kelola',6);bagi('.am-ingat',2);bagi('#tbl',8);
+bagi('#kelola',6);bagi('.am-ingat',2);bagi('#tbl',8);
 const sedia=adm.querySelector('#sedia');if(sedia){const cek=()=>sedia.querySelectorAll('table:not([data-bagi])').forEach(t=>{t.dataset.bagi=1;bagi(t,5)});new MutationObserver(cek).observe(sedia,{childList:true,subtree:true});cek()}
 })();
