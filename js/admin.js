@@ -54,15 +54,6 @@ document.addEventListener('focusout',e=>{if(['swa','wh'].includes(e.target.id))e
 document.getElementById('bh')?.addEventListener('input',e=>{const n=e.target.value.replace(/\D/g,'');e.target.type='text';e.target.inputMode='numeric';e.target.value=n?(+n).toLocaleString('id-ID'):''});
 const bh=document.getElementById('bh');if(bh){bh.type='text';bh.inputMode='numeric'}
 
-/* 6. kartu ringkasan laporan */
-const lap=document.getElementById('lap');
-function ringkas(){if(!lap||lap.querySelector('.am-ringkas'))return;
-  const d=P.filter(p=>p.status=='Selesai'&&p.mulai.startsWith(document.getElementById('bln').value)),total=d.reduce((a,p)=>a+p.total,0),n={};
-  d.forEach(p=>n[p.unit]=(n[p.unit]||0)+1);const laris=Object.keys(n).sort((a,b)=>n[b]-n[a])[0],rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
-  const r=buat('div','am-ringkas');[['Pendapatan bulan ini',rp(total)],['Sewa selesai',String(d.length)],['Rata-rata per sewa',rp(d.length?total/d.length:0)],['Paling sering disewa',laris||'Belum ada']].forEach(([t,v])=>{const k=buat('div');k.append(buat('span','',t),buat('strong','',v));r.append(k)});
-  lap.prepend(r)}
-if(lap){new MutationObserver(ringkas).observe(lap,{childList:true});ringkas()}
-
 /* tambah kendaraan: lengkap dengan foto */
 const nama=document.getElementById('bn');if(!nama)return;
 const kat=document.getElementById('bk'),kursi=document.getElementById('bs'),harga=document.getElementById('bh'),tambah=document.getElementById('tambah');
@@ -185,16 +176,11 @@ const dash=adm.querySelector('[data-p=dash]'),halo=buat('div','am-halo');
 halo.append(buat('span','','Selamat Datang,'),buat('strong','','Admin Rental'),buat('p','','Kelola pesanan dan pengaturan website dengan mudah.'));dash.querySelector('h2').after(halo);
 
 /* foto kecil kendaraan di Cek Kendaraan dan Jadwal; status pesanan di Laporan */
-const lap=document.getElementById('lap'),isi=adm.querySelector('.isiadm');
+const isi=adm.querySelector('.isiadm');
 const pantau=new MutationObserver(()=>hias()),amati=()=>pantau.observe(isi,{childList:true,subtree:true});
 function hias(){pantau.disconnect();
   adm.querySelectorAll('[data-p=cek] td:first-child,#tbl td:first-child').forEach(td=>{const m=M.find(m=>m[0]==td.textContent.trim());
     if(!m||!m[5]||td.querySelector('img'))return;const g=buat('img','am-mini');g.src=m[5];g.alt='';td.prepend(g)});
-  if(lap&&!lap.querySelector('.am-donat')){const n=['Selesai','Jalan','Menunggu'].map(s=>P.filter(p=>p.status==s).length),j=n[0]+n[1]+n[2]||1;
-    const k=buat('div','am-donat c'),o=buat('div','',String(n[0]+n[1]+n[2])),ul=buat('ul');
-    o.style.background=`radial-gradient(#fff 55%,transparent 56%),conic-gradient(#35a66a 0 ${n[0]/j*100}%,#1677f0 0 ${(n[0]+n[1])/j*100}%,#f5a623 0 ${(n[0]+n[1]+n[2])/j*100}%,#e3ebf7 0)`;
-    ['Selesai','Sedang Disewa','Menunggu'].forEach((t,i)=>ul.append(buat('li','s'+i,`${t}: ${n[i]}`)));
-    k.append(buat('h3','','Status Pesanan'),o,ul);lap.append(k)}
   amati()}
 hias()})();
 

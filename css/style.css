@@ -1312,3 +1312,17 @@ body.diadmin #admin.adm aside button.am-keluar::before{content:"";width:20px;hei
 @media(hover:hover){body.diadmin #admin.adm aside button.am-keluar:hover{background:#b92318;translate:0}}
 @media(min-width:801px){body.diadmin #admin.adm aside button.am-keluar{margin-top:auto;flex:none}}
 @media(max-width:800px){body.diadmin #admin.adm aside button.am-keluar{grid-column:1/-1;flex-direction:row;font-size:.9rem}}
+/* laporan dan omset */
+.lp-filter{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px;background:#fff;border:1px solid #dbe6f7;border-radius:16px;padding:14px}
+.lp-filter label{display:grid;gap:4px;font-weight:700;font-size:.85rem;color:#0b1f4d;flex:1 1 150px}.lp-filter label input{margin:0;width:100%;min-width:0;box-sizing:border-box}
+.lp-jenis,.lp-cepat{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.lp-jenis button,.lp-cepat button{min-height:44px;padding:0 20px;border:2px solid #1668dc;border-radius:12px;background:#fff;color:#1052b5;font:700 .95rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.lp-jenis button{flex:1}.lp-jenis button.on{background:#0866df;color:#fff;border-color:#063f9c;box-shadow:0 4px 0 #063f9c}
+.lp-info{width:100%;margin:0;color:#b3261e;font-weight:700}.lp-info:empty{display:none}
+.lp-kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.lp-kartu div{display:grid;gap:4px;align-content:start;padding:12px;border:1px solid #dbe6f7;border-radius:12px;background:#f5f9ff;color:#0b1f4d}
+.lp-kartu span{font-size:.82rem;color:#4a5b80}.lp-kartu strong{font-size:1.05rem}
+.lp-tabel{overflow-x:auto;background:#fff;border:1px solid #dbe6f7;border-radius:12px}
+.lp-tabel table{width:100%;border-collapse:collapse;font-size:.88rem;color:#0d2250}.lp-tabel :is(th,td){padding:9px 10px;text-align:left;border-bottom:1px solid #e5edf9}.lp-tabel th{background:#f1f6ff}
+.lp-kosong{color:#4a5b80;font-size:.85rem}
+.lp-cetak{width:700px;background:#fff;color:#0d2250;font-family:"Plus Jakarta Sans",Arial,sans-serif}.lp-cetak h2{margin:0}.lp-cetak .lp-kartu{grid-template-columns:repeat(2,1fr)}.lp-cetak .lp-tabel{overflow:visible}

@@ -233,10 +233,7 @@ if(p.status=="Dikonfirmasi")a.append(tbl(["Serahkan mobil",()=>{if(!p.scan)retur
 if(p.status=="Jalan"){const l=el("label"," Mobil sudah dikembalikan"),c=el("input");c.type="checkbox";c.onchange=()=>{p.status="Selesai";p.kembali=hariIni(0);ubahP()};l.prepend(c);a.append(l)}
 r.append(a);if(p.status!="Batal"){const d=el("div","","alat");[["nik","NIK penyewa"],["alamat","Alamat penyewa"]].forEach(([k,t])=>{const i=el("input","","in");i.placeholder=t;i.setAttribute("aria-label",t);i.value=p[k]||"";i.onchange=()=>{p[k]=i.value.trim();simpan("pesanan",P)};d.append(i)});r.append(d)}}
 function alertKecil(a,t){a.append(el("b",t))}
-function laporan(){if(!$("bln").value)$("bln").value=hariIni(0).slice(0,7);const d=P.filter(p=>p.status=="Selesai"&&p.mulai.startsWith($("bln").value)),g={};d.forEach(p=>{const x=g[p.unit]||(g[p.unit]=[0,0]);x[0]++;x[1]+=p.total});
-const urut=Object.entries(g).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]);
-$("lap").replaceChildren(el("h3","Pendapatan: "+rp(d.reduce((a,p)=>a+p.total,0))),el("p",urut.length?"Paling sering disewa: "+urut[0][0]:"Belum ada sewa selesai di bulan ini."),...urut.map(([u,[j,t]])=>{const r=el("div","","row");r.append(el("span",u),el("b",`${j}x sewa · ${rp(t)}`));return r}))}
-$("bln").onchange=laporan;
+function laporan(){window.gambarLaporan?.()}
 function kantor(){const c=$("kantor");if(CFG.alamat)c.querySelector("strong").textContent=CFG.alamat;if(/^https:\/\//.test(CFG.maps||""))c.querySelector("a").href=CFG.maps;["cc","chat","wa"].forEach(i=>$(i).href="https://wa.me/"+WA)}
 document.querySelectorAll("[data-t]").forEach(x=>x.onclick=()=>{tab=x.dataset.t;admin()});$("q").oninput=$("fs").onchange=()=>admin();
 $("swa").value=CFG.wa||"";$("salamat").value=CFG.alamat||"";$("smaps").value=CFG.maps||"";$("swakil").value=CFG.wakil||"";$("sdenda").value=CFG.denda||"";
@@ -410,7 +407,7 @@ const segar=()=>{gambar();$("cariMobil").dispatchEvent(new Event("input"))};
 ["mulai","akhir"].forEach(i=>$(i).addEventListener("change",segar));addEventListener("hashchange",segar);addEventListener("storage",segar);segar()})();
 //@@
 (()=>{const adm=$("admin"),q=s=>adm.querySelector(s),buat=(t,x)=>Object.assign(document.createElement(t),x);
-const info={dash:["Beranda","Ringkasan pesanan dan omset."],order:["Pesanan","Setujui pesanan, catat pembayaran, lihat berkas."],kal:["Jadwal Mobil","Lihat mobil mana yang terpakai."],lap:["Laporan","Pendapatan per bulan."],arm:["Mobil","Ubah harga, foto, nama, atau tambah mobil."],set:["Pengaturan","Ketuk salah satu bagian untuk membukanya."]};
+const info={dash:["Beranda","Ringkasan pesanan dan omset."],order:["Pesanan","Setujui pesanan, catat pembayaran, lihat berkas."],kal:["Jadwal Mobil","Lihat mobil mana yang terpakai."],lap:["Laporan","Omset menurut tanggal, mobil atau motor."],arm:["Mobil","Ubah harga, foto, nama, atau tambah mobil."],set:["Pengaturan","Ketuk salah satu bagian untuk membukanya."]};
 for(const [k,[n,p]] of Object.entries(info)){q(`[data-t=${k}]`).textContent=n;const h=q(`[data-p=${k}] h2`);if(h){h.textContent=n;h.after(buat("p",{className:"petunjuk",textContent:p}))}}
 const lipat=(judul,isi,induk,buka)=>{const d=buat("details",{className:"lipat",open:!!buka});d.append(buat("summary",{textContent:judul}),isi);induk.append(d)};
 const set=q('[data-p=set]'),kontak=$("swa").closest(".c"),teks=$("tmbTeks").closest(".c"),biaya=[...set.querySelectorAll(".c")].find(c=>c.querySelector("h3")?.textContent.startsWith("Biaya"));
@@ -1312,7 +1309,7 @@ function pilihV(v){V=v;k=v=="Motor"?"Motor":"Semua";n=0;if($("unit").value&&moto
 const form=()=>{const m=V=="Motor";document.querySelector("#f .pilihan").hidden=m};
 ["click","change"].forEach(e=>document.addEventListener(e,()=>setTimeout(form)));pilihV("Mobil")})();
 //@@
-(()=>{const rapikan=()=>{const w=document.createTreeWalker($("admin"),4),x=document.createTreeWalker($("lapis"),4);[w,x].forEach(j=>{let t;while(t=j.nextNode()){if(t.parentElement.closest("select,.surat,.db,.dh,script,style,#tabK")||(j==x&&!$("lapis").querySelector("form.langsung")))continue;
+(()=>{const rapikan=()=>{const w=document.createTreeWalker($("admin"),4),x=document.createTreeWalker($("lapis"),4);[w,x].forEach(j=>{let t;while(t=j.nextNode()){if(t.parentElement.closest("select,.surat,.db,.dh,script,style,#tabK,[data-p=lap],.lp-omset")||(j==x&&!$("lapis").querySelector("form.langsung")))continue;
 const u=t.nodeValue.replace(/Motor(,| ·) 2 kursi/g,"Motor$1 matic").replace(/\bMobil\b/g,"Kendaraan").replace(/\bmobil\b/g,"kendaraan");if(u!=t.nodeValue)t.nodeValue=u}})};
 [$("admin"),$("lapis")].forEach(r=>new MutationObserver(rapikan).observe(r,{childList:true,subtree:true,characterData:true}));rapikan()})();
 //@@

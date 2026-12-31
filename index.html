@@ -9,7 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/api/gambar?jenis=ikon&v=2">
 <link rel="apple-touch-icon" href="/api/gambar?jenis=ikon&v=2">
-<link rel="stylesheet" href="/css/style.css?v=63">
+<link rel="stylesheet" href="/css/style.css?v=64">
 <meta name="claude:search" content="Contoh website rental mobil mewah di Malinau dengan latar video, daftar armada, dan formulir pesan lewat WhatsApp. Bertema gelap dengan aksen emas.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -59,7 +59,7 @@ if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?se
 <div data-p="dash"><h2>Dashboard</h2><div class="g" id="ring"></div><div class="c blk"><h3>Omset 6 bulan (pesanan selesai)</h3><div class="grafik" id="grafik"></div></div><div class="c blk"><h3>Perlu dikerjakan</h3><div id="dekat"></div></div></div>
 <div data-p="order"><h2>Pesanan</h2><button class="btn" id="walk" type="button">+ Pelanggan datang langsung</button><div class="alat"><input class="in" id="q" placeholder="Cari nama, kode, kendaraan" aria-label="Cari pesanan"><select class="in" id="fs" aria-label="Filter status"><option>Semua</option><option>Menunggu</option><option>Dikonfirmasi</option><option>Jalan</option><option>Selesai</option><option>Batal</option></select></div><div id="pesanan"></div></div>
 <div data-p="kal"><h2>Ketersediaan 14 Hari</h2><div style="overflow-x:auto"><table id="tbl"></table></div><p class="note">Biru = terpakai, kosong = tersedia.</p></div>
-<div data-p="lap"><h2>Laporan Bulanan</h2><input class="in" type="month" id="bln" aria-label="Bulan"><div id="lap"></div></div>
+<div data-p="lap"><h2>Laporan</h2></div>
 <div data-p="arm"><h2>Armada</h2><div class="g" id="kelola"></div><div class="c blk"><h3>Tambah mobil</h3><div class="alat"><input class="in" id="bn" placeholder="Nama kendaraan"><select class="in" id="bk" aria-label="Kategori"><option>MPV</option><option>SUV</option><option>4x4</option><option>Motor</option></select><input class="in" id="bs" type="number" min="1" placeholder="Kursi"><input class="in" id="bh" type="number" min="1" placeholder="Harga per hari"><button class="btn" id="tambah">Tambah</button></div></div></div>
 <div data-p="set"><h2>Pengaturan</h2><div class="c"><label>Nomor WhatsApp (62…)<input class="in wide" id="swa"></label><label>Alamat kantor<input class="in wide" id="salamat"></label><label>Tautan Google Maps kantor<input class="in wide" id="smaps"></label><label>Nama penanda tangan rental<input class="in wide" id="swakil"></label><label>Denda terlambat per jam (Rp)<input class="in wide" id="sdenda" type="number" min="0"></label><button class="btn" id="sset">Simpan</button> <span id="sinfo" role="status"></span></div></div></div></section>
 <a class="btn wa" id="wa" href="#pesan">Butuh bantuan?</a>
@@ -99,7 +99,7 @@ if(c)pasangAwal(c);else if(window.SUPA)fetch(SUPA.url+'/rest/v1/rental_konten?se
 
 
 
-<script src="/js/cloud.js?v=75"></script>
+<script src="/js/cloud.js?v=76"></script>
 
 <script>/* efek tekan: tetap terlihat walau sentuhan sangat singkat */
 addEventListener('pointerdown',e=>{const t=e.target.closest('button:not(:disabled),a.btn,summary,label.up,.va .up,.menu a,#admin aside a');if(!t)return;
