@@ -59,13 +59,13 @@ detail=(m,asal)=>{
   <a class="hub" target="_blank" href="https://wa.me/${WA}">${ic("wa")}Hubungi Kami</a>
   <div class="jd"><em>${esc(m[1])}</em><h1>${esc(m[0])}</h1><p>${esc(val(m,"deskripsi"))}</p><div>${m[1]=="Motor"?"":`<span>${ic("org")}${m[2]} Kursi</span>`}<span>${ic("pin")}${esc(lokasi(m))}</span><span class="${off?"no":""}">${ic("ok")}${status}</span></div></div>
   <div class="hc">${hero(m)||m[5]||g[0]?`<img alt="${esc(m[0])}" src="${hero(m)||m[5]||g[0].src}">`:""}</div></header>
-  <main><section class="atas"><div class="gl"><div class="bs"><img><button class="pv" aria-label="Foto sebelumnya">‹</button><button class="nx" aria-label="Foto berikutnya">›</button></div>
+  <main><section class="atas"><div class="gl"><h3>${ic("car")}Foto ${m[1]=="Motor"?"motor":"mobil"}</h3><div class="bs"><img><button class="pv" aria-label="Foto sebelumnya">‹</button><button class="nx" aria-label="Foto berikutnya">›</button></div>
   <div class="th">${g.map((x,j)=>`<button data-j="${j}" aria-label="Foto ${esc(x.t)}"><img src="${x.src}" alt=""></button>`).join("")}</div></div>
   <div class="ket"><div class="jj"><h2>${esc(m[0])}</h2><strong class="${off?"no":""}">${ic("ok")}${status}</strong></div><div class="meta">${meta}</div>
   <small>Harga Sewa</small><div class="hg"><b>${rp(m[3])}</b> / Hari</div><div class="chip">${ic("jam")}Untuk setiap 24 jam</div>${sewaNanti(m)&&!off?`<small>${esc(teksKosong(m))}</small>`:""}
-  <div class="sp"><div class="sj"><h3>${ic("car")}Detail Kendaraan</h3><button type="button" class="si" aria-expanded="false">${ic("i")}Informasi ${m[1]=="Motor"?"motor":"mobil"}<i></i></button></div>
+  <div class="sp"><div class="sj"><h3>${ic("car")}Detail Kendaraan</h3></div>
   <dl>${[["gir","Transmisi",val(m,"transmisi")||"-"],["bbm","Bahan Bakar",val(m,"bahan")||"-"],["org","Kapasitas Penumpang",m[1]=="Motor"?"":m[2]+" Penumpang"],["cal","Tahun Kendaraan",val(m,"tahun")||"-"],["car","Tipe Kendaraan",m[1]]].filter(x=>x[2]).map(([n,a,b])=>`<div>${ic(n)}<dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-  <p class="sd">${esc([val(m,"deskripsi"),...baris(val(m,"fasilitas"))].join("\n"))}</p></div>
+  <div class="sd"><h3>${ic("i")}Informasi ${m[1]=="Motor"?"motor":"mobil"}</h3><p>${esc([val(m,"deskripsi"),...baris(val(m,"fasilitas"))].join("\n"))}</p></div></div>
   <div class="tm"><h3>${ic("jam")}Ketentuan Waktu Sewa</h3><div>${term("",esc(val(m,"durasi")),val(m,"durasiKet"))}${term("cal","Perpanjangan",val(m,"panjang"))}${term("awas","Keterlambatan",val(m,"telat"))}</div></div></div></section>
   <section class="bw"><article><h3>${ic("dok")}Persyaratan Sewa</h3><ul>${[...baris(val(m,"dokumen")),...baris(val(m,"sopir")).map(x=>"Dengan sopir: "+x),...baris(val(m,"lepas")).map(x=>"Lepas kunci: "+x)].map(x=>li("ok",x)).join("")}</ul></article>
   <article><h3>${ic("i")}Informasi Tambahan</h3><ul>${[["bbm","Ketentuan BBM : "+val(m,"bbm")],["pin","Lokasi pengambilan : "+val(m,"ambil")],["i","Biaya tambahan : "+val(m,"biaya")],...baris(val(m,"fasilitas")).map(x=>["ok",x]),...baris(val(m,"info")).map(x=>["i",x])].map(x=>li(...x)).join("")}</ul></article>
@@ -84,14 +84,13 @@ detail=(m,asal)=>{
     if(h=="beranda"){location.hash=h;return setTimeout(()=>scrollTo(0,0))}
     const l=document.querySelector(`.menu>a[href="#${h}"]`);l?l.click():location.hash=h}});
   q("[data-kembali]").onclick=e=>{e.preventDefault();if(asal){daftar(true);pulang()}else if(history.state?.l)history.back();else tutup()}; /* kembali ke halaman asal, posisi gulir tetap */
-  if(g.length<2)p.classList.add("satu");
+  if(g.length<2)p.classList.add("satu");if(!g.length)p.classList.add("tanpa");
   let x0=null;q(".bs").onpointerdown=e=>x0=e.clientX;q(".bs").onpointercancel=()=>x0=null;
   q(".bs").onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){tampil(i+(d<0?1:-1));besar.onclick=null;setTimeout(()=>besar.onclick=()=>p.querySelector(".vz").showModal(),50)}};
   q(".ps button").onclick=()=>ambil(m);
   const asli=document.querySelector(".bar .logo"),lg=q(".lg");
   if(asli?.classList.contains("gambar")){lg.classList.add("gambar");lg.style.backgroundImage=asli.style.backgroundImage}
   else{lg.innerHTML="<i></i><b>Malinau Prestige</b><small>— Rent Car —</small>";if(asli)lg.firstChild.style.backgroundImage=getComputedStyle(asli,"::before").backgroundImage}
-  const si=q(".si");si.onclick=()=>si.setAttribute("aria-expanded",p.classList.toggle("info-buka"));
   const th3=q(".tm h3");th3.insertAdjacentHTML("beforeend",`<small>${esc(val(m,"durasi"))} • Perpanjangan • Keterlambatan</small><i></i>`);
   th3.tabIndex=0;th3.onclick=()=>q(".tm").classList.toggle("buka");th3.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();th3.onclick()}};
   p.append(d);buka(p);$("lapis").className="penuh vd";skala();tampil(i);masuk(m);if(asal)mundur=()=>daftar(true)};
@@ -145,7 +144,7 @@ window.spekAdmin=m=>{const d=el("div","","am-spek");d.append(el("h4","Detail Ken
 /* + Tambah kendaraan memakai form yang sama dengan Kelola detail */
 {const s=$("tambah")?.closest("details")?.querySelector("summary");if(s)s.onclick=e=>{e.preventDefault();kelolaDetail()}}
 
-const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=11";document.head.append(css);
+const css=document.createElement("link");css.rel="stylesheet";css.href="/css/detail.css?v=12";document.head.append(css);
 window.sampul=m=>m[5]||galeri(m)[0]?.src||m[4]+".webp";
 gambar();
 if($("kelola")?.children.length)admin();

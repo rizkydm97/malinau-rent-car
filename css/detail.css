@@ -177,3 +177,14 @@ html:has(#lapis.vd:not([hidden])),html:has(#lapis.vd:not([hidden])) body{overflo
 .vp [data-kembali]::after{content:"";position:absolute;inset:-6px}
 .vp header .lg{margin-left:40px}
 }
+/* HP: informasi dan foto kendaraan langsung terlihat, tanpa tombol lipat */
+.vp .gl>h3{display:none}
+@media(max-width:700px){
+.vp .sd{display:block;margin-top:14px;padding:14px;border-radius:12px;background:#edf2fd}
+.vp .sd h3,.vp .gl>h3{display:flex;gap:10px;font-size:17px}
+.vp .sd h3 svg,.vp .gl>h3 svg{width:24px;height:24px;color:#0a3f9e}
+.vp .sd p{margin-top:8px;font-size:14.5px;line-height:1.6}
+.vp .atas .gl{display:block;margin-top:18px}.vp .gl>h3{margin-bottom:10px}
+.vp.satu .gl .th,.vp.satu .bs button{display:none}
+.vp.tanpa .atas .gl{display:none}
+}
